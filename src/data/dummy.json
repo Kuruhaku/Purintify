@@ -1,0 +1,159 @@
+{
+  "project": {
+    "id": "10001",
+    "key": "CURS",
+    "name": "Cursor Web Platform",
+    "lead": "amara.diallo"
+  },
+
+  "issueTypes": ["Epic", "Story", "Task", "Bug", "Subtask"],
+  "priorities": ["Highest", "High", "Medium", "Low", "Lowest"],
+  "statuses": ["To Do", "In Progress", "In Review", "Blocked", "Done"],
+
+  "users": [
+    {
+      "accountId": "u-1001",
+      "displayName": "Amara Diallo",
+      "username": "amara.diallo",
+      "email": "amara.diallo@example.com"
+    },
+    { "accountId": "u-1002", "displayName": "Ben Okafor", "username": "ben.okafor", "email": "ben.okafor@example.com" },
+    { "accountId": "u-1003", "displayName": "Priya Nair", "username": "priya.nair", "email": "priya.nair@example.com" },
+    {
+      "accountId": "u-1004",
+      "displayName": "Leo Marchetti",
+      "username": "leo.marchetti",
+      "email": "leo.marchetti@example.com"
+    },
+    {
+      "accountId": "u-1005",
+      "displayName": "Sofia Reyes",
+      "username": "sofia.reyes",
+      "email": "sofia.reyes@example.com"
+    }
+  ],
+
+  "issues": [
+    {
+      "id": "20001",
+      "key": "CURS-101",
+      "issueType": "Epic",
+      "summary": "Launch dark mode across marketing site",
+      "description": "Roll out a class-based dark theme for the marketing site, covering all components in the design system.",
+      "status": "In Progress",
+      "priority": "High",
+      "assignee": "u-1001",
+      "reporter": "u-1003",
+      "labels": ["design-system", "frontend"],
+      "components": ["Web"],
+      "storyPoints": 21,
+      "created": "2026-06-02T09:15:00Z",
+      "updated": "2026-07-05T14:22:00Z",
+      "dueDate": "2026-07-20",
+      "sprint": "Sprint 34",
+      "subtasks": ["CURS-102", "CURS-103"],
+      "comments": [
+        {
+          "author": "u-1003",
+          "body": "Let's make sure timeline pastels stay untouched per the design doc.",
+          "created": "2026-06-10T11:00:00Z"
+        }
+      ]
+    },
+
+    {
+      "id": "20002",
+      "key": "CURS-102",
+      "issueType": "Task",
+      "summary": "Add .dark class overrides to theme.css",
+      "description": "Define dark-mode color tokens for canvas, ink, hairlines, and semantic colors.",
+      "status": "Done",
+      "priority": "High",
+      "assignee": "u-1002",
+      "reporter": "u-1001",
+      "labels": ["css", "design-system"],
+      "components": ["Web"],
+      "storyPoints": 5,
+      "created": "2026-06-03T10:00:00Z",
+      "updated": "2026-07-01T16:45:00Z",
+      "dueDate": "2026-07-01",
+      "sprint": "Sprint 33",
+      "parent": "CURS-101",
+      "comments": []
+    },
+
+    {
+      "id": "20003",
+      "key": "CURS-103",
+      "issueType": "Bug",
+      "summary": "Button contrast fails WCAG AA in dark mode",
+      "description": "The secondary button border is nearly invisible against the dark canvas background. Needs a contrast pass.",
+      "status": "To Do",
+      "priority": "Medium",
+      "assignee": "u-1004",
+      "reporter": "u-1002",
+      "labels": ["accessibility", "bug"],
+      "components": ["Web"],
+      "storyPoints": 3,
+      "created": "2026-07-02T08:30:00Z",
+      "updated": "2026-07-06T09:12:00Z",
+      "dueDate": "2026-07-15",
+      "sprint": "Sprint 34",
+      "parent": "CURS-101",
+      "comments": [
+        {
+          "author": "u-1004",
+          "body": "Testing with axe DevTools now, will report contrast ratios shortly.",
+          "created": "2026-07-06T09:12:00Z"
+        }
+      ]
+    },
+
+    {
+      "id": "20004",
+      "key": "CURS-104",
+      "issueType": "Story",
+      "summary": "As a user, I want the IDE mockup to collapse to a single pane on mobile",
+      "description": "On viewports under 640px, the multi-pane IDE mockup should collapse to a single primary pane preview.",
+      "status": "In Review",
+      "priority": "Medium",
+      "assignee": "u-1005",
+      "reporter": "u-1001",
+      "labels": ["responsive", "frontend"],
+      "components": ["Web", "Mobile"],
+      "storyPoints": 8,
+      "created": "2026-06-20T13:00:00Z",
+      "updated": "2026-07-04T17:30:00Z",
+      "dueDate": "2026-07-18",
+      "sprint": "Sprint 34",
+      "comments": [
+        {
+          "author": "u-1001",
+          "body": "PR is up, waiting on design review before merge.",
+          "created": "2026-07-04T17:30:00Z"
+        }
+      ]
+    },
+
+    {
+      "id": "20005",
+      "key": "CURS-105",
+      "issueType": "Task",
+      "summary": "Swap CursorGothic for Inter fallback in build pipeline",
+      "description": "Add @font-face rule and update font stack to fall back gracefully when CursorGothic license isn't present.",
+      "status": "Blocked",
+      "priority": "Low",
+      "assignee": "u-1003",
+      "reporter": "u-1004",
+      "labels": ["typography"],
+      "components": ["Web"],
+      "storyPoints": 2,
+      "created": "2026-06-25T09:00:00Z",
+      "updated": "2026-07-03T10:15:00Z",
+      "dueDate": null,
+      "sprint": "Sprint 34",
+      "blockedReason": "Waiting on legal sign-off for font licensing",
+      "comments": []
+    }
+  ]
+}
