@@ -1,20 +1,15 @@
 import BoardColumn from "../components/BoardColumn";
+import DashboardHeader from "../components/DashboardHeader";
 
 export default function Dashboard() {
   return (
     <section className="dashboard-container flex flex-col gap-5 p-10">
-      <div className="dashboard-header flex flex-row justify-between">
-        <h1 className="text-display-lg">Board</h1>
-        <div>
-          <button className="btn-primary">Release</button>
-        </div>
-      </div>
+      <DashboardHeader />
 
       <div className="dashboard-query flex flex-row items-center justify-between">
         <div className="query-leftside flex flex-row items-center gap-10">
           <input className="text-input" type="text" />
           <p>Member</p>
-          <p>Epic</p>
           <p>Type</p>
         </div>
 

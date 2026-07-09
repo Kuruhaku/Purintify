@@ -1,4 +1,4 @@
-import { Astroid, ChevronDown, Eye, Lock, Share, Sparkle, X, Zap } from "lucide-react";
+import { ChevronDown, Eye, Lock, Share, Sparkle, X, Zap } from "lucide-react";
 import SubtasksSections from "./SubtaskSection";
 
 export default function BoardTask() {
@@ -12,20 +12,6 @@ export default function BoardTask() {
     },
     {
       subtaskKey: "SCRUM-5",
-      summary: "Subtask 2.1",
-      priority: "None",
-      assigneeInitials: "U",
-      status: "To do",
-    },
-    {
-      subtaskKey: "SCRUM-6",
-      summary: "Subtask 2.1",
-      priority: "None",
-      assigneeInitials: "U",
-      status: "To do",
-    },
-    {
-      subtaskKey: "SCRUM-7",
       summary: "Subtask 2.1",
       priority: "None",
       assigneeInitials: "U",
@@ -61,17 +47,17 @@ export default function BoardTask() {
         <div className="ticket-modal-breadcrumb">
           <h1>Add epic / SCRUM-1</h1>
         </div>
-        <div className="ticket-modal-actions flex gap-4">
-          <button className="rounded border p-1.5">
+        <div className="ticket-modal-actions text-muted flex gap-4">
+          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <Lock size={18} />
           </button>
-          <button className="rounded border p-1.5">
+          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <Eye size={18} />
           </button>
-          <button className="rounded border p-1.5">
+          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <Share size={18} />
           </button>
-          <button className="rounded border p-1.5">
+          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <X size={18} />
           </button>
         </div>
@@ -117,17 +103,13 @@ export default function BoardTask() {
 
         <div className="ticket-panel-sidebar flex-1">
           <div className="status-bar flex items-center gap-2">
-            <button className="border-hairline-stong text-body-ssm text-ink hover:bg-canvas-sfot flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-medium transition-colors">
+            <button className="border-hairline text-body-sm text-ink hover:bg-canvas-soft flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-medium transition-colors">
               To Do
               <ChevronDown size={14} className="text-muted" />
             </button>
 
             <button className="border-hairline text-muted hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
               <Zap size={16} />
-            </button>
-
-            <button className="border-hairline text-body-sm text-body hover:bg-canvas-soft hover:text-ink ml-auto flex items-center gap-1.5 rounded-md border px-3 py-1.5 transition-colors">
-              <Sparkle size={14} /> Improve Story
             </button>
           </div>
 
