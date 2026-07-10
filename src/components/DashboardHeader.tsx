@@ -1,5 +1,12 @@
-import { Maximize2, PanelRight, Share2, Zap, Circle, Rows3, LayoutGrid, GanttChartIcon, Icon } from "lucide-react";
+import { Maximize2, PanelRight, Share2, Zap, Circle, Rows3, LayoutGrid, GanttChartIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { NavLink } from "react-router";
+
+interface NavTabValue {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+}
 
 export default function DashboardHeader() {
   const tabs = [
@@ -9,7 +16,7 @@ export default function DashboardHeader() {
     { to: "timeline", label: "timeline", icon: GanttChartIcon },
   ];
 
-  function NavTab({ to, label, icon: Icon }) {
+  function NavTab({ to, label, icon: Icon }: NavTabValue) {
     return (
       <NavLink
         to={to}
@@ -28,19 +35,19 @@ export default function DashboardHeader() {
         </div>
 
         <div className="text-muted flex items-center gap-3">
-          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
+          <button className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <Share2 size={18} />
           </button>
 
-          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
+          <button className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <Zap size={18} />
           </button>
 
-          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
+          <button className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <PanelRight size={18} />
           </button>
 
-          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
+          <button className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <Maximize2 size={18} />
           </button>
         </div>

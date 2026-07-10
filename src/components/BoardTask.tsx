@@ -1,5 +1,11 @@
-import { ChevronDown, Eye, Lock, Share, Sparkle, X, Zap } from "lucide-react";
+import { ChevronDown, Eye, Lock, Share, X, Zap } from "lucide-react";
 import SubtasksSections from "./SubtaskSection";
+
+interface DetailRowParam {
+  label: string;
+  value: string;
+  muted: boolean;
+}
 
 export default function BoardTask() {
   const subtask = [
@@ -32,7 +38,7 @@ export default function BoardTask() {
     { label: "Reporter", value: "ChunChun Maru", muted: false },
   ];
 
-  function DetailRow({ label, value, muted = false }) {
+  function DetailRow({ label, value, muted = false }: DetailRowParam) {
     return (
       <div className="border-hairline flex items-start justify-between gap-4 border-b py-2.5 last:border-b-0">
         <span className="text-body-sm text-muted shrink-0">{label}</span>

@@ -1,6 +1,7 @@
 import data from "./data/dummy.json";
 import Dashboard from "./routes/Dashboard";
 import BoardTask from "./components/BoardTask";
+import Summary from "./routes/Summary";
 
 export default function App() {
   console.log(data.issues);
@@ -8,6 +9,7 @@ export default function App() {
     <>
       <Dashboard />
       <BoardTask />
+      <Summary />
     </>
   );
 }

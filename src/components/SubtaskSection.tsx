@@ -1,11 +1,11 @@
 import { Link2, List, MoreHorizontal, Plus } from "lucide-react";
 
 function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }) {
-  const statusStyles = {
-    "To do": "bg-hairline-soft text-ink",
-    "In progress": "bg-primary/10 text-primary",
-    Done: "bg-semantic-success/10 text-semantic-success",
-  };
+  // const statusStyles = {
+  //   "To do": "bg-hairline-soft text-ink",
+  //   "In progress": "bg-primary/10 text-primary",
+  //   Done: "bg-semantic-success/10 text-semantic-success",
+  // };
 
   return (
     <tr className="border-hairline border-b last:border-b-0">

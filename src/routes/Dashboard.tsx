@@ -3,7 +3,7 @@ import DashboardHeader from "../components/DashboardHeader";
 
 export default function Dashboard() {
   return (
-    <section className="dashboard-container flex flex-col gap-5 p-10">
+    <section className="dashboard-container flex flex-col gap-5 px-20 py-10">
       <DashboardHeader />
 
       <div className="dashboard-query flex flex-row items-center justify-between">
