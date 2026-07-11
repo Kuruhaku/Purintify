@@ -13,14 +13,14 @@ export default function BoardTask() {
       subtaskKey: "SCRUM-4",
       summary: "Subtask 2.1",
       priority: "None",
-      assigneeInitials: "U",
+      assigneeIntials: "U",
       status: "To do",
     },
     {
       subtaskKey: "SCRUM-5",
       summary: "Subtask 2.1",
       priority: "None",
-      assigneeInitials: "U",
+      assigneeIntials: "U",
       status: "To do",
     },
   ];

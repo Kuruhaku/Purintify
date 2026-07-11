@@ -1,6 +1,18 @@
 import { Link2, List, MoreHorizontal, Plus } from "lucide-react";
 
-function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }) {
+interface SubtaskRowParams {
+  subtaskKey: string;
+  summary: string;
+  priority: string;
+  assigneeIntials: string;
+  status: string;
+}
+
+interface SubtaskSectionProps {
+  subtask: SubtaskRowParams[];
+}
+
+function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }: SubtaskRowParams) {
   // const statusStyles = {
   //   "To do": "bg-hairline-soft text-ink",
   //   "In progress": "bg-primary/10 text-primary",
@@ -34,7 +46,7 @@ function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }) 
   );
 }
 
-export default function SubtasksSections({ subtask }) {
+export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
   const total = subtask.length;
   console.log(total);
 

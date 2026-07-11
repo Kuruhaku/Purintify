@@ -1,6 +1,6 @@
 import { Pie, PieChart, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
-export default function SummaryCircleChart() {
+export default function SummaryDonutChart() {
   const statusOverview = [
     {
       label: "To Do",

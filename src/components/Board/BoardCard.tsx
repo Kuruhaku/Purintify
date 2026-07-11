@@ -1,4 +1,4 @@
-export default function Cards() {
+export default function BoardCard() {
   return (
     <>
       <div className="card-container card-feature flex flex-col gap-2">

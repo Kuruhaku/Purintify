@@ -1,8 +1,9 @@
-import SummaryStatCard from "../components/SummaryStatsCard";
-import SummaryCircleChart from "../components/SummaryCircleChart";
-import SummaryBarChart from "../components/PriorityBarChart";
-import WorkBarChart from "../components/WorkBarChart";
+import SummaryStatCard from "../components/Summary/SummaryStatsCard";
+import SummaryDonutChart from "../components/Summary/SummaryCircleChart";
+import SummaryBarChart from "../components/Summary/PriorityBarChart";
+import WorkBarChart from "../components/Summary/WorkBarChart";
 import { CircleCheck } from "lucide-react";
+import TeamBarChart from "../components/Summary/TeamBarChart";
 
 export default function Summary() {
   return (
@@ -15,7 +16,7 @@ export default function Summary() {
       </div>
 
       <div className="grid-rows mt-5 grid grid-cols-2 gap-5">
-        <SummaryCircleChart />
+        <SummaryDonutChart />
         <SummaryBarChart />
         <WorkBarChart
           data={[
@@ -23,6 +24,14 @@ export default function Summary() {
             { type: "Story", percentage: 20 },
             { type: "Subtask", percentage: 20 },
             { type: "Epic", percentage: 0 },
+          ]}
+        />
+
+        <TeamBarChart
+          data={[
+            { name: "John", percentage: 60 },
+            { name: "Jim", percentage: 20 },
+            { name: "Dwitght", percentage: 20 },
           ]}
         />
       </div>

@@ -1,4 +1,4 @@
-import BoardColumn from "../components/BoardColumn";
+import BoardColumn from "../components/Board/BoardColumn";
 import DashboardHeader from "../components/DashboardHeader";
 
 export default function Dashboard() {

@@ -48,7 +48,7 @@ export default function WorkBarChart({ data }: WorkBarChartProps) {
         <p className="text-body-sm text-muted">Get a holistic view of how work is being prioritized.</p>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_2fr] gap-4 pb-2">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_2fr] gap-4 pb-2">
         <span className="text-caption-uppercase text-muted">Type</span>
         <span className="text-caption-uppercase text-muted">Distribution</span>
       </div>
