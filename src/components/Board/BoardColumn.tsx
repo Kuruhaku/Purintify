@@ -1,5 +1,5 @@
-import Cards from "./BoardCards";
-import type { BoardColumnProps } from "../types";
+import BoardCard from "./BoardCard";
+import type { BoardColumnProps } from "../../types";
 
 export default function BoardColumn({ title }: BoardColumnProps) {
   return (
@@ -9,11 +9,11 @@ export default function BoardColumn({ title }: BoardColumnProps) {
       </div>
 
       <div className="column-card flex flex-col gap-4">
-        <Cards />
-        <Cards />
-        <Cards />
-        <Cards />
-        <Cards />
+        <BoardCard />
+        <BoardCard />
+        <BoardCard />
+        <BoardCard />
+        <BoardCard />
       </div>
     </div>
   );

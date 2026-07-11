@@ -1,11 +1,23 @@
 import { Link2, List, MoreHorizontal, Plus } from "lucide-react";
 
-function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }) {
-  const statusStyles = {
-    "To do": "bg-hairline-soft text-ink",
-    "In progress": "bg-primary/10 text-primary",
-    Done: "bg-semantic-success/10 text-semantic-success",
-  };
+interface SubtaskRowParams {
+  subtaskKey: string;
+  summary: string;
+  priority: string;
+  assigneeIntials: string;
+  status: string;
+}
+
+interface SubtaskSectionProps {
+  subtask: SubtaskRowParams[];
+}
+
+function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }: SubtaskRowParams) {
+  // const statusStyles = {
+  //   "To do": "bg-hairline-soft text-ink",
+  //   "In progress": "bg-primary/10 text-primary",
+  //   Done: "bg-semantic-success/10 text-semantic-success",
+  // };
 
   return (
     <tr className="border-hairline border-b last:border-b-0">
@@ -34,7 +46,7 @@ function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }) 
   );
 }
 
-export default function SubtasksSections({ subtask }) {
+export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
   const total = subtask.length;
   console.log(total);
 
@@ -70,11 +82,11 @@ export default function SubtasksSections({ subtask }) {
           <col className="w-[15%]" />
         </colgroup>
         <thead>
-          <tr className="border-hairline border-b">
-            <th className="text-muted px-2 py-1.5 text-left text-sm font-medium">Work</th>
-            <th className="text-muted px-2 py-1.5 text-left text-sm font-medium">Priority</th>
-            <th className="text-muted px-2 py-1.5 text-left text-sm font-medium">Asssignee</th>
-            <th className="text-muted px-2 py-1.5 text-left text-sm font-medium">Status</th>
+          <tr className="border-hairline text-muted border-b text-left text-sm font-medium">
+            <th className="py-1.5">Work</th>
+            <th className="py-1.5">Priority</th>
+            <th className="py-1.5">Assignee</th>
+            <th className="py-1.5">Status</th>
           </tr>
         </thead>
 

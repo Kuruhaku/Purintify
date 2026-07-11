@@ -1,0 +1,14 @@
+{
+  "teamWorkload": [
+    {
+      "name": "Unassigned",
+      "count": 4,
+      "percentage": 80
+    },
+    {
+      "name": "ChunChun Maru",
+      "count": 1,
+      "percentage": 20
+    }
+  ]
+}
