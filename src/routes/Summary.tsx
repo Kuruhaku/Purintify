@@ -1,5 +1,5 @@
-import SummaryStatCard from "../components/Summary/SummaryStatsCard";
-import SummaryDonutChart from "../components/Summary/SummaryCircleChart";
+import SummaryStatCard from "../components/Summary/StatsCard";
+import SummaryDonutChart from "../components/Summary/TypeDonutChart";
 import SummaryBarChart from "../components/Summary/PriorityBarChart";
 import WorkBarChart from "../components/Summary/WorkBarChart";
 import { CircleCheck } from "lucide-react";
