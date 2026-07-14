@@ -1,11 +1,9 @@
 import BoardColumn from "../components/Board/BoardColumn";
-import DashboardHeader from "../components/DashboardHeader";
+import BoardTask from "../components/Board/BoardTask";
 
 export default function Dashboard() {
   return (
-    <section className="dashboard-container flex flex-col gap-5 px-20 py-10">
-      <DashboardHeader />
-
+    <section className="dashboard-container flex flex-col gap-5 py-10">
       <div className="dashboard-query flex flex-row items-center justify-between">
         <div className="query-leftside flex flex-row items-center gap-10">
           <input className="text-input" type="text" />
@@ -29,6 +27,8 @@ export default function Dashboard() {
 
         <BoardColumn title="DONE" />
       </div>
+
+      <BoardTask />
     </section>
   );
 }
