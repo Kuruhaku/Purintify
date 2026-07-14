@@ -7,7 +7,7 @@ import TeamBarChart from "../components/Summary/TeamBarChart";
 
 export default function Summary() {
   return (
-    <section className="summary-container my-10 px-20">
+    <section className="summary-container mt-5">
       <div className="stats-bar flex flex-row gap-5">
         <SummaryStatCard value={0} label="completed" icon={CircleCheck} />
         <SummaryStatCard value={5} label="updated" icon={CircleCheck} />

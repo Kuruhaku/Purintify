@@ -13,7 +13,7 @@ export default function DashboardHeader() {
     { to: "summary", label: "Summary", icon: Circle },
     { to: "backlog", label: "Backlog", icon: Rows3 },
     { to: "board", label: "Board", icon: LayoutGrid },
-    { to: "timeline", label: "timeline", icon: GanttChartIcon },
+    { to: "timeline", label: "Timeline", icon: GanttChartIcon },
   ];
 
   function NavTab({ to, label, icon: Icon }: NavTabValue) {
