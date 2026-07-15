@@ -1,159 +1,442 @@
 {
-  "project": {
-    "id": "10001",
-    "key": "CURS",
-    "name": "Cursor Web Platform",
-    "lead": "amara.diallo"
-  },
-
-  "issueTypes": ["Epic", "Story", "Task", "Bug", "Subtask"],
-  "priorities": ["Highest", "High", "Medium", "Low", "Lowest"],
-  "statuses": ["To Do", "In Progress", "In Review", "Blocked", "Done"],
-
   "users": [
     {
-      "accountId": "u-1001",
-      "displayName": "Amara Diallo",
-      "username": "amara.diallo",
-      "email": "amara.diallo@example.com"
-    },
-    { "accountId": "u-1002", "displayName": "Ben Okafor", "username": "ben.okafor", "email": "ben.okafor@example.com" },
-    { "accountId": "u-1003", "displayName": "Priya Nair", "username": "priya.nair", "email": "priya.nair@example.com" },
-    {
-      "accountId": "u-1004",
-      "displayName": "Leo Marchetti",
-      "username": "leo.marchetti",
-      "email": "leo.marchetti@example.com"
+      "id": "u1",
+      "name": "John Smith",
+      "initials": "JS",
+      "avatar_color": "#378ADD",
+      "email": "john.smith@company.com"
     },
     {
-      "accountId": "u-1005",
-      "displayName": "Sofia Reyes",
-      "username": "sofia.reyes",
-      "email": "sofia.reyes@example.com"
+      "id": "u2",
+      "name": "Jim Halpert",
+      "initials": "JH",
+      "avatar_color": "#6FCF97",
+      "email": "jim.halpert@company.com"
+    },
+    {
+      "id": "u3",
+      "name": "Dwight Schrute",
+      "initials": "DS",
+      "avatar_color": "#B48CE0",
+      "email": "dwight.schrute@company.com"
+    },
+    {
+      "id": "u4",
+      "name": "Pam Beesly",
+      "initials": "PB",
+      "avatar_color": "#8B5CF6",
+      "email": "pam.beesly@company.com"
+    },
+    {
+      "id": "u5",
+      "name": "ChunChun Maru",
+      "initials": "CM",
+      "avatar_color": "#F2994A",
+      "email": "chunchun.maru@company.com"
+    }
+  ],
+
+  "projects": [
+    { "id": "p1", "key": "SCRUM", "name": "Scrum Project", "description": "Main product development board." }
+  ],
+
+  "sprints": [
+    {
+      "id": "s0",
+      "project_id": "p1",
+      "name": "SCRUM Sprint 0",
+      "start_date": "2026-05-18",
+      "end_date": "2026-05-31",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "s1",
+      "project_id": "p1",
+      "name": "SCRUM Sprint 1",
+      "start_date": "2026-06-01",
+      "end_date": "2026-06-14",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "s2",
+      "project_id": "p1",
+      "name": "SCRUM Sprint 2",
+      "start_date": "2026-06-15",
+      "end_date": "2026-06-28",
+      "status": "PLANNED"
     }
   ],
 
   "issues": [
     {
-      "id": "20001",
-      "key": "CURS-101",
-      "issueType": "Epic",
-      "summary": "Launch dark mode across marketing site",
-      "description": "Roll out a class-based dark theme for the marketing site, covering all components in the design system.",
-      "status": "In Progress",
+      "id": "i1",
+      "key": "SCRUM-1",
+      "project_id": "p1",
+      "sprint_id": null,
+      "parent_id": null,
+      "title": "User Authentication Epic",
+      "description": "Cover login, signup, and password reset flows.",
+      "type": "Epic",
+      "status": "TO DO",
       "priority": "High",
-      "assignee": "u-1001",
-      "reporter": "u-1003",
-      "labels": ["design-system", "frontend"],
-      "components": ["Web"],
-      "storyPoints": 21,
-      "created": "2026-06-02T09:15:00Z",
-      "updated": "2026-07-05T14:22:00Z",
-      "dueDate": "2026-07-20",
-      "sprint": "Sprint 34",
-      "subtasks": ["CURS-102", "CURS-103"],
-      "comments": [
-        {
-          "author": "u-1003",
-          "body": "Let's make sure timeline pastels stay untouched per the design doc.",
-          "created": "2026-06-10T11:00:00Z"
-        }
-      ]
+      "assignee_id": null,
+      "reporter_id": "u5",
+      "team": "Platform",
+      "story_point_estimate": null,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-05-15T09:00:00Z",
+      "updated_at": "2026-06-02T10:00:00Z"
     },
 
     {
-      "id": "20002",
-      "key": "CURS-102",
-      "issueType": "Task",
-      "summary": "Add .dark class overrides to theme.css",
-      "description": "Define dark-mode color tokens for canvas, ink, hairlines, and semantic colors.",
-      "status": "Done",
+      "id": "i2",
+      "key": "SCRUM-2",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": "i1",
+      "title": "User can log in with email and password",
+      "description": "Basic email/password auth flow.",
+      "type": "Story",
+      "status": "IN PROGRESS",
       "priority": "High",
-      "assignee": "u-1002",
-      "reporter": "u-1001",
-      "labels": ["css", "design-system"],
-      "components": ["Web"],
-      "storyPoints": 5,
-      "created": "2026-06-03T10:00:00Z",
-      "updated": "2026-07-01T16:45:00Z",
-      "dueDate": "2026-07-01",
-      "sprint": "Sprint 33",
-      "parent": "CURS-101",
-      "comments": []
+      "assignee_id": "u2",
+      "reporter_id": "u5",
+      "team": "Platform",
+      "story_point_estimate": 8,
+      "start_date": "2026-06-01",
+      "due_date": "2026-06-10",
+      "due_date_flag": null,
+      "created_at": "2026-05-20T09:00:00Z",
+      "updated_at": "2026-06-05T14:20:00Z"
     },
 
     {
-      "id": "20003",
-      "key": "CURS-103",
-      "issueType": "Bug",
-      "summary": "Button contrast fails WCAG AA in dark mode",
-      "description": "The secondary button border is nearly invisible against the dark canvas background. Needs a contrast pass.",
-      "status": "To Do",
+      "id": "i3",
+      "key": "SCRUM-3",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": "i2",
+      "title": "Design login UI",
+      "description": "Figma mockups for the login screen.",
+      "type": "Task",
+      "status": "DONE",
       "priority": "Medium",
-      "assignee": "u-1004",
-      "reporter": "u-1002",
-      "labels": ["accessibility", "bug"],
-      "components": ["Web"],
-      "storyPoints": 3,
-      "created": "2026-07-02T08:30:00Z",
-      "updated": "2026-07-06T09:12:00Z",
-      "dueDate": "2026-07-15",
-      "sprint": "Sprint 34",
-      "parent": "CURS-101",
-      "comments": [
-        {
-          "author": "u-1004",
-          "body": "Testing with axe DevTools now, will report contrast ratios shortly.",
-          "created": "2026-07-06T09:12:00Z"
-        }
-      ]
+      "assignee_id": "u4",
+      "reporter_id": "u2",
+      "team": "Design",
+      "story_point_estimate": 3,
+      "start_date": "2026-06-01",
+      "due_date": "2026-06-04",
+      "due_date_flag": null,
+      "created_at": "2026-05-21T09:00:00Z",
+      "updated_at": "2026-06-04T16:00:00Z"
     },
 
     {
-      "id": "20004",
-      "key": "CURS-104",
-      "issueType": "Story",
-      "summary": "As a user, I want the IDE mockup to collapse to a single pane on mobile",
-      "description": "On viewports under 640px, the multi-pane IDE mockup should collapse to a single primary pane preview.",
-      "status": "In Review",
+      "id": "i4",
+      "key": "SCRUM-4",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": "i2",
+      "title": "Subtask 2.1: Build login form component",
+      "description": null,
+      "type": "Subtask",
+      "status": "TO DO",
+      "priority": "None",
+      "assignee_id": null,
+      "reporter_id": "u2",
+      "team": "Platform",
+      "story_point_estimate": 1,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-06-01T10:00:00Z",
+      "updated_at": "2026-06-01T10:00:00Z"
+    },
+
+    {
+      "id": "i5",
+      "key": "SCRUM-5",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": "i2",
+      "title": "Subtask 2.2: Wire up form validation",
+      "description": null,
+      "type": "Subtask",
+      "status": "TO DO",
+      "priority": "None",
+      "assignee_id": null,
+      "reporter_id": "u2",
+      "team": "Platform",
+      "story_point_estimate": 1,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-06-01T10:05:00Z",
+      "updated_at": "2026-06-01T10:05:00Z"
+    },
+
+    {
+      "id": "i6",
+      "key": "SCRUM-6",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": null,
+      "title": "When requesting user details, the service should return priority info",
+      "description": "API response for GET /users/:id is missing the priority field.",
+      "type": "Task",
+      "status": "TO DO",
       "priority": "Medium",
-      "assignee": "u-1005",
-      "reporter": "u-1001",
-      "labels": ["responsive", "frontend"],
-      "components": ["Web", "Mobile"],
-      "storyPoints": 8,
-      "created": "2026-06-20T13:00:00Z",
-      "updated": "2026-07-04T17:30:00Z",
-      "dueDate": "2026-07-18",
-      "sprint": "Sprint 34",
-      "comments": [
-        {
-          "author": "u-1001",
-          "body": "PR is up, waiting on design review before merge.",
-          "created": "2026-07-04T17:30:00Z"
-        }
-      ]
+      "assignee_id": "u3",
+      "reporter_id": "u1",
+      "team": "Backend",
+      "story_point_estimate": 2,
+      "start_date": null,
+      "due_date": "2026-06-12",
+      "due_date_flag": "DUE_SOON",
+      "created_at": "2026-05-28T09:00:00Z",
+      "updated_at": "2026-05-28T09:00:00Z"
     },
 
     {
-      "id": "20005",
-      "key": "CURS-105",
-      "issueType": "Task",
-      "summary": "Swap CursorGothic for Inter fallback in build pipeline",
-      "description": "Add @font-face rule and update font stack to fall back gracefully when CursorGothic license isn't present.",
-      "status": "Blocked",
+      "id": "i7",
+      "key": "SCRUM-7",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": null,
+      "title": "Set up CI pipeline for backend",
+      "description": "GitHub Actions build + test on PR.",
+      "type": "Task",
+      "status": "IN REVIEW",
+      "priority": "High",
+      "assignee_id": "u1",
+      "reporter_id": "u1",
+      "team": "Backend",
+      "story_point_estimate": 5,
+      "start_date": "2026-06-02",
+      "due_date": "2026-06-09",
+      "due_date_flag": "OVERDUE",
+      "created_at": "2026-05-22T09:00:00Z",
+      "updated_at": "2026-06-08T11:00:00Z"
+    },
+
+    {
+      "id": "i8",
+      "key": "SCRUM-8",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": null,
+      "title": "Add rate limiting to public API",
+      "description": null,
+      "type": "Story",
+      "status": "TO DO",
+      "priority": "Highest",
+      "assignee_id": "u3",
+      "reporter_id": "u5",
+      "team": "Backend",
+      "story_point_estimate": 5,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-05-30T09:00:00Z",
+      "updated_at": "2026-05-30T09:00:00Z"
+    },
+
+    {
+      "id": "i9",
+      "key": "SCRUM-9",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": null,
+      "title": "Fix flaky checkout test",
+      "description": null,
+      "type": "Task",
+      "status": "DONE",
       "priority": "Low",
-      "assignee": "u-1003",
-      "reporter": "u-1004",
-      "labels": ["typography"],
-      "components": ["Web"],
-      "storyPoints": 2,
-      "created": "2026-06-25T09:00:00Z",
-      "updated": "2026-07-03T10:15:00Z",
-      "dueDate": null,
-      "sprint": "Sprint 34",
-      "blockedReason": "Waiting on legal sign-off for font licensing",
-      "comments": []
+      "assignee_id": "u4",
+      "reporter_id": "u2",
+      "team": "QA",
+      "story_point_estimate": 2,
+      "start_date": "2026-06-01",
+      "due_date": "2026-06-03",
+      "due_date_flag": null,
+      "created_at": "2026-05-25T09:00:00Z",
+      "updated_at": "2026-06-03T09:30:00Z"
+    },
+
+    {
+      "id": "i10",
+      "key": "SCRUM-10",
+      "project_id": "p1",
+      "sprint_id": "s2",
+      "parent_id": null,
+      "title": "Design onboarding checklist widget",
+      "description": null,
+      "type": "Story",
+      "status": "TO DO",
+      "priority": "Medium",
+      "assignee_id": "u4",
+      "reporter_id": "u5",
+      "team": "Design",
+      "story_point_estimate": 5,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-06-10T09:00:00Z",
+      "updated_at": "2026-06-10T09:00:00Z"
+    },
+
+    {
+      "id": "i11",
+      "key": "SCRUM-11",
+      "project_id": "p1",
+      "sprint_id": "s2",
+      "parent_id": null,
+      "title": "Migrate database to new hosting provider",
+      "description": null,
+      "type": "Task",
+      "status": "TO DO",
+      "priority": "High",
+      "assignee_id": "u1",
+      "reporter_id": "u1",
+      "team": "Platform",
+      "story_point_estimate": 8,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-06-11T09:00:00Z",
+      "updated_at": "2026-06-11T09:00:00Z"
+    },
+
+    {
+      "id": "i12",
+      "key": "SCRUM-12",
+      "project_id": "p1",
+      "sprint_id": null,
+      "parent_id": null,
+      "title": "Explore dark mode support",
+      "description": "Backlog idea, not yet scheduled.",
+      "type": "Story",
+      "status": "TO DO",
+      "priority": "Lowest",
+      "assignee_id": null,
+      "reporter_id": "u5",
+      "team": "Design",
+      "story_point_estimate": null,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z"
+    },
+
+    {
+      "id": "i13",
+      "key": "SCRUM-13",
+      "project_id": "p1",
+      "sprint_id": null,
+      "parent_id": null,
+      "title": "Investigate slow dashboard load time",
+      "description": null,
+      "type": "Task",
+      "status": "TO DO",
+      "priority": "Medium",
+      "assignee_id": null,
+      "reporter_id": "u3",
+      "team": "Platform",
+      "story_point_estimate": null,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-06-03T09:00:00Z",
+      "updated_at": "2026-06-03T09:00:00Z"
+    },
+
+    {
+      "id": "i14",
+      "key": "SCRUM-14",
+      "project_id": "p1",
+      "sprint_id": "s1",
+      "parent_id": null,
+      "title": "Add epic",
+      "description": "Placeholder ticket used to test the ticket modal.",
+      "type": "Epic",
+      "status": "TO DO",
+      "priority": "None",
+      "assignee_id": null,
+      "reporter_id": "u5",
+      "team": null,
+      "story_point_estimate": null,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z"
+    },
+
+    {
+      "id": "i15",
+      "key": "SCRUM-15",
+      "project_id": "p1",
+      "sprint_id": "s0",
+      "parent_id": null,
+      "title": "Add epic",
+      "description": "Placeholder ticket used to test the ticket modal.",
+      "type": "Epic",
+      "status": "TO DO",
+      "priority": "None",
+      "assignee_id": null,
+      "reporter_id": "u5",
+      "team": null,
+      "story_point_estimate": null,
+      "start_date": null,
+      "due_date": null,
+      "due_date_flag": null,
+      "created_at": "2026-06-01T09:00:00Z",
+      "updated_at": "2026-06-01T09:00:00Z"
+    }
+  ],
+
+  "labels": [
+    { "id": "l1", "name": "frontend", "color": "#378ADD" },
+    { "id": "l2", "name": "backend", "color": "#6FCF97" },
+    { "id": "l3", "name": "bug", "color": "#EB5757" },
+    { "id": "l4", "name": "design", "color": "#B48CE0" }
+  ],
+
+  "issue_labels": [
+    { "issue_id": "i3", "label_id": "l1" },
+    { "issue_id": "i3", "label_id": "l4" },
+    { "issue_id": "i6", "label_id": "l2" },
+    { "issue_id": "i6", "label_id": "l3" },
+    { "issue_id": "i7", "label_id": "l2" },
+    { "issue_id": "i9", "label_id": "l3" }
+  ],
+
+  "comments": [
+    {
+      "id": "c1",
+      "issue_id": "i2",
+      "author_id": "u1",
+      "body": "Should we support OAuth here too, or keep it email/password only for v1?",
+      "created_at": "2026-06-02T13:00:00Z"
+    },
+    {
+      "id": "c2",
+      "issue_id": "i2",
+      "author_id": "u2",
+      "body": "Let's keep it email/password for v1, OAuth can be a fast-follow.",
+      "created_at": "2026-06-02T13:15:00Z"
+    },
+    {
+      "id": "c3",
+      "issue_id": "i7",
+      "author_id": "u3",
+      "body": "Pipeline is green now, just waiting on one more reviewer.",
+      "created_at": "2026-06-08T11:05:00Z"
     }
   ]
 }
