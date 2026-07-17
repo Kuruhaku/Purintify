@@ -34,9 +34,9 @@ export function getBacklogIssues(projectId: string) {
 export function getIssuesByStatus(sprintId: string) {
   const issues = data.issues.filter((i) => i.sprint_id === sprintId);
   return {
-    "TO DO": issues.filter((i) => i.status === "TO DO"),
-    "IN PROGRESS": issues.filter((i) => i.status === "IN PROGRESS"),
-    "IN REVIEW": issues.filter((i) => i.status === "IN REVIEW"),
-    DONE: issues.filter((i) => i.status === "DONE"),
+    "TO DO": issues.filter((i) => i.status === "TO DO").map(resolveIssue),
+    "IN PROGRESS": issues.filter((i) => i.status === "IN PROGRESS").map(resolveIssue),
+    "IN REVIEW": issues.filter((i) => i.status === "IN REVIEW").map(resolveIssue),
+    DONE: issues.filter((i) => i.status === "DONE").map(resolveIssue),
   };
 }

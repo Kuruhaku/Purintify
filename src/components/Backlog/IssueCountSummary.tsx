@@ -1,8 +1,4 @@
-interface IssueCountSummaryProps {
-  todo: number;
-  inProgress: number;
-  done: number;
-}
+import type { IssueCountSummaryProps } from "../../types/Index";
 
 export default function IssueCountSummary({ todo, inProgress, done }: IssueCountSummaryProps) {
   return (
