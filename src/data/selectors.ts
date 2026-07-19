@@ -16,6 +16,47 @@ function resolveIssue(issue) {
   };
 }
 
+// Every the summary of the specific project sprint
+export function getSummarySprint() {
+  // Priority
+  const priorityOrder = ["None", "Low", "Medium", "High", "Highest"];
+
+  const priorityCounts = data.issues.reduce<Record<string, number>>((accumulator, issue) => {
+    accumulator[issue.priority] = (accumulator[issue.priority] ?? 0) + 1;
+    return accumulator;
+  }, {});
+
+  const priorityChartData = priorityOrder.map((priority) => ({
+    priority: priority,
+    count: priorityCounts[priority] ?? 0,
+  }));
+
+  // Status
+  const STATUS_CONFIG = [
+    { key: "TO DO", label: "To Do", fill: "#9fbbe0" },
+    { key: "IN PROGRESS", label: "In Progress", fill: "#9fc9a2" },
+    { key: "IN REVIEW", label: "In Review", fill: "#e0c99f" },
+    { key: "DONE", label: "Done", fill: "#c9a2e0" },
+  ];
+
+  const statusCounts = data.issues.reduce<Record<string, number>>((accumulator, issue) => {
+    accumulator[issue.status] = (accumulator[issue.status] ?? 0) + 1;
+    return accumulator;
+  }, {});
+
+  const workTypeChart = STATUS_CONFIG.map(({ key, label, fill }) => ({
+    label: label,
+    value: statusCounts[key] ?? 0,
+    fill: fill,
+  }));
+
+  return {
+    Priority: priorityChartData,
+    WorkType: workTypeChart,
+  };
+}
+
+// Get Issue that is part with specfic sprint
 export function getSprintWithIssues(projectId: string) {
   return data.sprints
     .filter((s) => s.project_id === projectId)

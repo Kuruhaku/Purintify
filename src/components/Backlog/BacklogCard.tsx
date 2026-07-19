@@ -1,7 +1,14 @@
 import { Ellipsis } from "lucide-react";
 import IssueCountSummary from "./IssueCountSummary";
 import IssueRow from "./IssueRow";
-import type { BacklogCardProps } from "../../types/Index";
+import type { Issues } from "../../types/Index";
+
+interface BacklogCardProps {
+  name: string;
+  endDate: string;
+  startDate: string;
+  issues: Issues[];
+}
 
 export default function BacklogCard({ name, startDate, endDate, issues }: BacklogCardProps) {
   const counts = {
@@ -31,20 +38,7 @@ export default function BacklogCard({ name, startDate, endDate, issues }: Backlo
       </div>
 
       {issues.map((issue) => {
-        return (
-          <IssueRow
-            key={issue.key}
-            id={issue.key}
-            title={issue.title}
-            type={issue.type}
-            status={issue.status}
-            estimate={issue.estimate}
-            priority={issue.priority}
-            dueDateFlag={issue.dueDateFlag}
-            dueDate={issue.dueDate}
-            assignee={issue.assignee}
-          />
-        );
+        return <IssueRow {...issue} />;
       })}
     </div>
   );

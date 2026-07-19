@@ -1,18 +1,7 @@
 import { Pie, PieChart, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
-export default function SummaryDonutChart() {
-  const statusOverview = [
-    {
-      label: "To Do",
-      value: 2,
-      fill: "#9fbbe0",
-    },
-    {
-      label: "In Progress",
-      value: 3,
-      fill: "#9fc9a2",
-    },
-  ];
+export default function SummaryDonutChart({ data }) {
+  console.log("data in Pie chart" + data);
 
   return (
     <div className="card-container bg-surface-card border-hairline rounded-lg border p-5">
@@ -25,7 +14,7 @@ export default function SummaryDonutChart() {
         <ResponsiveContainer width={"100%"} height={"100%"}>
           <PieChart>
             <Tooltip />
-            <Pie data={statusOverview} dataKey="value" nameKey="label" innerRadius={55} paddingAngle={2} />
+            <Pie data={data} dataKey="value" nameKey="label" innerRadius={55} paddingAngle={2} />
             <Legend verticalAlign="middle" align="right" layout="vertical" />
           </PieChart>
         </ResponsiveContainer>

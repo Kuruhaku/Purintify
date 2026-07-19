@@ -1,6 +1,11 @@
 import { ChevronDown, Eye, Lock, Share, X, Zap } from "lucide-react";
 import SubtasksSections from "./SubtaskSection";
-import type { DetailRowParam } from "../../types/Index";
+
+interface DetailRowParam {
+  label: string;
+  value: string;
+  muted: boolean;
+}
 
 export default function BoardTask() {
   const subtask = [

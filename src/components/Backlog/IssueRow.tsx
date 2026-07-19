@@ -1,21 +1,5 @@
 import { CheckSquare, Bookmark, GitFork, Zap, type LucideIcon, TriangleAlert, User } from "lucide-react";
-
-interface IssueRowProps {
-  id: string;
-  key: string;
-  title: string;
-  type: string;
-  status: string;
-  priority: string;
-  estimate: number | null;
-  dueDate: string | null;
-  dueDateFlag: string | null;
-  assignee: {
-    id: string;
-    initials: string;
-    avatarColor: string;
-  } | null;
-}
+import type { Issues } from "../../types/Index";
 
 export default function IssueRow({
   id,
@@ -27,7 +11,7 @@ export default function IssueRow({
   dueDateFlag,
   dueDate,
   assignee,
-}: IssueRowProps) {
+}: Issues) {
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },

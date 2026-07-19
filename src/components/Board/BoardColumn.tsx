@@ -1,22 +1,8 @@
 import BoardCard from "./BoardCard";
+import type { Issues } from "../../types/Index";
 interface BoardColumnProps {
   title: string;
-  data: {
-    id: string;
-    key: string;
-    title: string;
-    type: string;
-    status: string;
-    priority: string;
-    estimate: number | null;
-    dueDate: string | null;
-    dueDateFlag: string | null;
-    assignee: {
-      id: string;
-      initials: string;
-      avatarColor: string;
-    } | null;
-  }[];
+  data: Issues[];
 }
 
 export default function BoardColumn({ title, data }: BoardColumnProps) {
