@@ -1,17 +1,20 @@
 import BacklogCard from "../components/Backlog/BacklogCard";
-import backLogData from "../data/backlog.json";
+import { getBacklogIssues } from "../data/selectors";
+import { getSprintWithIssues } from "../data/selectors";
 
-const { backlog, sprints } = backLogData;
-console.log(backlog);
-console.log(sprints);
+// const { sprints } = backLogData;
+const getSprintIssues = getSprintWithIssues("p1");
+const getBacklog = getBacklogIssues("p1");
+console.log(getSprintIssues);
+console.log(getBacklog);
 
-const SprintCard = sprints.map((sprint) => {
+const SprintCard = getSprintIssues.map((sprint) => {
   return (
     <BacklogCard
       key={sprint.id}
       name={sprint.name}
-      startDate={sprint.startDate}
-      endDate={sprint.endDate}
+      startDate={sprint.start_date}
+      endDate={sprint.end_date}
       issues={sprint.issues}
     />
   );

@@ -4,6 +4,9 @@ import SummaryBarChart from "../components/Summary/PriorityBarChart";
 import WorkBarChart from "../components/Summary/WorkBarChart";
 import { CircleCheck } from "lucide-react";
 import TeamBarChart from "../components/Summary/TeamBarChart";
+import { getSummarySprint } from "../data/selectors";
+
+const sprintSummary = getSummarySprint();
 
 export default function Summary() {
   return (
@@ -16,8 +19,8 @@ export default function Summary() {
       </div>
 
       <div className="grid-rows mt-5 grid grid-cols-2 gap-5">
-        <SummaryDonutChart />
-        <SummaryBarChart />
+        <SummaryDonutChart data={sprintSummary.WorkType} />
+        <SummaryBarChart data={sprintSummary.Priority} />
         <WorkBarChart
           data={[
             { type: "Task", percentage: 60 },

@@ -1,14 +1,17 @@
-import { CheckSquare, Bookmark, GitFork, Zap, type LucideIcon } from "lucide-react";
+import { CheckSquare, Bookmark, GitFork, Zap, type LucideIcon, TriangleAlert, User } from "lucide-react";
+import type { Issues } from "../../types/Index";
 
-interface IssueRowProps {
-  id: string;
-  title: string;
-  type: string;
-  status: string;
-  priority: string;
-}
-
-export default function IssueRow({ id, title, type, status, priority }: IssueRowProps) {
+export default function IssueRow({
+  id,
+  title,
+  type,
+  status,
+  estimate,
+  priority,
+  dueDateFlag,
+  dueDate,
+  assignee,
+}: Issues) {
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
@@ -45,13 +48,38 @@ export default function IssueRow({ id, title, type, status, priority }: IssueRow
       </div>
 
       <div className="flex items-center justify-center gap-10">
+        {dueDateFlag && dueDate && (
+          <div className="border-semantic-error text-semantic-error text-body-sm flex items-center gap-1 rounded-md border px-2 py-1">
+            <TriangleAlert size={14} /> {dueDate}
+          </div>
+        )}
+
         <div className={`${statusStyle.bg} text-ink text-body-sm w-30 rounded-md px-2 py-2 text-center font-bold`}>
           {status}
         </div>
+
+        {estimate != null ? (
+          <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{estimate}</div>
+        ) : (
+          <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">-</div>
+        )}
+
         <div className={`${priorityStyle.bg} text-ink text-body-sm w-20 rounded-md px-2 py-2 text-center font-medium`}>
           {priority}
         </div>
-        <div className="bg-hairline-soft items-cent text-body flex h-8.5 w-8.5 justify-center rounded-full text-[10px] font-semibold"></div>
+
+        {assignee ? (
+          <div
+            className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
+            style={{ backgroundColor: assignee.avatarColor }}
+          >
+            {assignee.initials}
+          </div>
+        ) : (
+          <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">
+            <User size={14} />
+          </div>
+        )}
       </div>
     </div>
   );

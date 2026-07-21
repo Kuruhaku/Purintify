@@ -1,33 +1,7 @@
 import { BarChart, Bar, Tooltip, ResponsiveContainer, XAxis, YAxis } from "recharts";
 
-export default function SummaryBarChart() {
-  const priorityBreakdown = [
-    {
-      priority: "None",
-      count: 10,
-    },
-    {
-      priority: "Lowest",
-      count: 5,
-    },
-    {
-      priority: "Low",
-      count: 4,
-    },
-    {
-      priority: "Medium",
-      count: 3,
-    },
-    {
-      priority: "High",
-      count: 8,
-    },
-    {
-      priority: "Highest",
-      count: 4,
-    },
-  ];
-
+export default function SummaryBarChart({ data }) {
+  console.log("data inside PriorityBarChart" + data);
   return (
     <div className="card-container bg-surface-card border-hairline rounded-lg border p-5">
       <div className="card-header">
@@ -37,7 +11,7 @@ export default function SummaryBarChart() {
 
       <div className="card-chart mt-5 h-70">
         <ResponsiveContainer width={"100%"} height={"100%"}>
-          <BarChart data={priorityBreakdown}>
+          <BarChart data={data}>
             <Tooltip />
             <Bar dataKey="count" fill="#dfa88f" />
             <XAxis dataKey="priority" />
