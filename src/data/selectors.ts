@@ -16,21 +16,50 @@ function resolveIssue(issue) {
   };
 }
 
+function resolveUser(userId: string | null) {
+  if (!userId) return null;
+  const u = data.users.find((u) => u.id === userId);
+  return u ? { id: u.id, name: u.name, initials: u.initials, avatarColor: u.avatar_color } : null;
+}
+
+export function getIssueDetail(issueId: string) {
+  const issue = data.issues.find((i) => i.id === issueId);
+  if (!issue) return null;
+
+  const sprint = data.sprints.find((s) => s.id === issue.sprint_id) ?? null;
+  const parent = data.issues.find((i) => i.id === issue.parent_id) ?? null;
+  const subtasks = data.issues.filter((i) => i.parent_id === issue.id).map(resolveIssue);
+
+  const labelIds = data.issue_labels.filter((il) => il.issue_id === issue.id).map((il) => il.label_id);
+  const labels = data.labels.filter((l) => labelIds.includes(l.id));
+
+  const comments = data.comments.filter((c) => c.issue_id === issue.id).map((c) => ({ ...c, author: resolveUser(c.author_id) }));
+
+  return {
+    id: issue.id,
+    key: issue.key,
+    title: issue.title,
+    description: issue.description,
+    type: issue.type,
+    status: issue.status,
+    priority: issue.priority,
+    estimate: issue.story_point_estimate,
+    startDate: issue.start_date,
+    dueDate: issue.due_date,
+    dueDateFlag: issue.due_date_flag,
+    assignee: resolveUser(issue.assignee_id),
+    reporter: resolveUser(issue.reporter_id),
+    team: issue.team,
+    sprintName: sprint?.name ?? null,
+    parent: parent ? { id: parent.id, key: parent.key, title: parent.title } : null,
+    labels,
+    subtasks,
+    comments,
+  };
+}
+
 // Every the summary of the specific project sprint
 export function getSummarySprint() {
-  // Priority
-  const priorityOrder = ["None", "Low", "Medium", "High", "Highest"];
-
-  const priorityCounts = data.issues.reduce<Record<string, number>>((accumulator, issue) => {
-    accumulator[issue.priority] = (accumulator[issue.priority] ?? 0) + 1;
-    return accumulator;
-  }, {});
-
-  const priorityChartData = priorityOrder.map((priority) => ({
-    priority: priority,
-    count: priorityCounts[priority] ?? 0,
-  }));
-
   // Status
   const STATUS_CONFIG = [
     { key: "TO DO", label: "To Do", fill: "#9fbbe0" },
@@ -50,9 +79,41 @@ export function getSummarySprint() {
     fill: fill,
   }));
 
+  // Priority
+  const priorityOrder = ["None", "Low", "Medium", "High", "Highest"];
+
+  const priorityCounts = data.issues.reduce<Record<string, number>>((accumulator, issue) => {
+    accumulator[issue.priority] = (accumulator[issue.priority] ?? 0) + 1;
+    return accumulator;
+  }, {});
+
+  const priorityChartData = priorityOrder.map((priority) => ({
+    priority: priority,
+    count: priorityCounts[priority] ?? 0,
+  }));
+
+  // Work
+  const workTotalLength = data.issues.length;
+
+  const workTypeArray = ["Task", "Story", "Subtask", "Epic"];
+  const workPercentageChartData = workTypeArray.map((type) => ({
+    type: type,
+    percentage: Math.round((data.issues.filter((i) => i.type === type).length / workTotalLength) * 100),
+  }));
+
+  // TeamWorkLoad
+  const TeamWorkLoadPercentage = data.users.map((u) => ({
+    name: u.name,
+    initials: u.initials,
+    percentage: Math.round((data.issues.filter((i) => u.id === i.assignee_id).length / workTotalLength) * 100),
+    fill: u.avatar_color,
+  }));
+
   return {
     Priority: priorityChartData,
     WorkType: workTypeChart,
+    WorkPercentage: workPercentageChartData,
+    TeamPercentage: TeamWorkLoadPercentage,
   };
 }
 

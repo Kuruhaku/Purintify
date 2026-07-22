@@ -18,25 +18,11 @@ export default function Summary() {
         <SummaryStatCard value={1} label="due soon" icon={CircleCheck} />
       </div>
 
-      <div className="grid-rows mt-5 grid grid-cols-2 gap-5">
+      <div className="grid-rows mt-8 grid grid-cols-2 gap-8">
         <SummaryDonutChart data={sprintSummary.WorkType} />
         <SummaryBarChart data={sprintSummary.Priority} />
-        <WorkBarChart
-          data={[
-            { type: "Task", percentage: 60 },
-            { type: "Story", percentage: 20 },
-            { type: "Subtask", percentage: 20 },
-            { type: "Epic", percentage: 0 },
-          ]}
-        />
-
-        <TeamBarChart
-          data={[
-            { name: "John", percentage: 60 },
-            { name: "Jim", percentage: 20 },
-            { name: "Dwitght", percentage: 20 },
-          ]}
-        />
+        <WorkBarChart data={sprintSummary.WorkPercentage} />
+        <TeamBarChart data={sprintSummary.TeamPercentage} />
       </div>
     </section>
   );

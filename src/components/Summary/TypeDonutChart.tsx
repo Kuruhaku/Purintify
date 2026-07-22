@@ -1,6 +1,10 @@
 import { Pie, PieChart, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
-export default function SummaryDonutChart({ data }) {
+interface SummaryDonutChartProps {
+  data: { label: string; value: number; fill: string }[];
+}
+
+export default function SummaryDonutChart({ data }: SummaryDonutChartProps) {
   console.log("data in Pie chart" + data);
 
   return (

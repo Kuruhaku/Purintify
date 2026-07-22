@@ -1,17 +1,7 @@
 import { CheckSquare, Bookmark, GitFork, Zap, type LucideIcon, TriangleAlert, User } from "lucide-react";
 import type { Issues } from "../../types/Index";
 
-export default function IssueRow({
-  id,
-  title,
-  type,
-  status,
-  estimate,
-  priority,
-  dueDateFlag,
-  dueDate,
-  assignee,
-}: Issues) {
+export default function IssueRow({ id, title, type, status, estimate, priority, dueDateFlag, dueDate, assignee }: Issues) {
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
@@ -27,9 +17,11 @@ export default function IssueRow({
   };
 
   const PriorityStyle: Record<string, { bg: string }> = {
+    None: { bg: "bg-timeline-grep/10" },
     Low: { bg: "bg-timeline-grep/50" },
     Medium: { bg: "bg-timeline-done/50" },
     High: { bg: "bg-semantic-error/50" },
+    Highest: { bg: "bg-semantic-error/30" },
   };
 
   const { icon: Icon, color } = IconType[type] ?? {};
@@ -54,9 +46,7 @@ export default function IssueRow({
           </div>
         )}
 
-        <div className={`${statusStyle.bg} text-ink text-body-sm w-30 rounded-md px-2 py-2 text-center font-bold`}>
-          {status}
-        </div>
+        <div className={`${statusStyle.bg} text-ink text-body-sm w-30 rounded-md px-2 py-2 text-center font-bold`}>{status}</div>
 
         {estimate != null ? (
           <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{estimate}</div>

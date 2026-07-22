@@ -37,9 +37,7 @@
     }
   ],
 
-  "projects": [
-    { "id": "p1", "key": "SCRUM", "name": "Scrum Project", "description": "Main product development board." }
-  ],
+  "projects": [{ "id": "p1", "key": "SCRUM", "name": "Scrum Project", "description": "Main product development board." }],
 
   "sprints": [
     {
@@ -80,7 +78,7 @@
       "type": "Epic",
       "status": "TO DO",
       "priority": "High",
-      "assignee_id": null,
+      "assignee_id": "u5",
       "reporter_id": "u5",
       "team": "Platform",
       "story_point_estimate": null,

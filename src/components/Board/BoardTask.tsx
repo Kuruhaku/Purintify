@@ -1,5 +1,6 @@
 import { ChevronDown, Eye, Lock, Share, X, Zap } from "lucide-react";
 import SubtasksSections from "./SubtaskSection";
+import { getIssueDetail } from "../../data/selectors";
 
 interface DetailRowParam {
   label: string;
@@ -7,7 +8,16 @@ interface DetailRowParam {
   muted: boolean;
 }
 
-export default function BoardTask() {
+interface BoardTaskProps {
+  issueId: string;
+  onClose: () => void;
+}
+
+export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
+  const issue = getIssueDetail(issueId);
+  if (!issue) return null;
+  console.log(issue);
+
   const subtask = [
     {
       subtaskKey: "SCRUM-4",
@@ -16,26 +26,27 @@ export default function BoardTask() {
       assigneeIntials: "U",
       status: "To do",
     },
-    {
-      subtaskKey: "SCRUM-5",
-      summary: "Subtask 2.1",
-      priority: "None",
-      assigneeIntials: "U",
-      status: "To do",
-    },
   ];
 
   const details = [
-    { label: "Assignee", value: "Unassigned", muted: true },
-    { label: "Priority", value: "None", muted: true },
-    { label: "Parent", value: "None", muted: true },
-    { label: "Due date", value: "None", muted: true },
-    { label: "Labels", value: "None", muted: true },
-    { label: "Team", value: "None", muted: true },
-    { label: "Start date", value: "None", muted: true },
-    { label: "Sprint", value: "SCRUM Sprint 0", muted: false },
-    { label: "Story point estimate", value: "None", muted: true },
-    { label: "Reporter", value: "ChunChun Maru", muted: false },
+    { label: "Assignee", value: issue.assignee ? issue.assignee.name : "Unassigned", muted: !issue.assignee },
+    { label: "Priority", value: issue.priority ?? "None", muted: !issue.priority || issue.priority === "None" },
+    { label: "Parent", value: issue.parent ? issue.parent.title : "None", muted: !issue.parent },
+    { label: "Due date", value: issue.dueDate ?? "None", muted: !issue.dueDate },
+    {
+      label: "Labels",
+      value: issue.labels.length ? issue.labels.map((l) => l.name).join(", ") : "None",
+      muted: !issue.labels.length,
+    },
+    { label: "Team", value: issue.team ?? "None", muted: !issue.team },
+    { label: "Start date", value: issue.startDate ?? "None", muted: !issue.startDate },
+    { label: "Sprint", value: issue.sprintName ?? "None", muted: !issue.sprintName },
+    {
+      label: "Story point estimate",
+      value: issue.estimate != null ? String(issue.estimate) : "None",
+      muted: issue.estimate == null,
+    },
+    { label: "Reporter", value: issue.reporter ? issue.reporter.name : "Unassigned", muted: !issue.reporter },
   ];
 
   function DetailRow({ label, value, muted = false }: DetailRowParam) {
@@ -48,10 +59,12 @@ export default function BoardTask() {
   }
 
   return (
-    <div className="ticket-modal border-hairline mx-20 rounded-lg border p-10">
+    <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">
       <div className="ticket-modal-header flex flex-row items-center justify-between">
         <div className="ticket-modal-breadcrumb">
-          <h1>Add epic / SCRUM-1</h1>
+          <h1>
+            {issue.id} / {issue.key}
+          </h1>
         </div>
         <div className="ticket-modal-actions text-muted flex gap-4">
           <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
@@ -63,7 +76,10 @@ export default function BoardTask() {
           <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <Share size={18} />
           </button>
-          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
+          <button
+            onClick={onClose}
+            className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal"
+          >
             <X size={18} />
           </button>
         </div>
@@ -77,6 +93,8 @@ export default function BoardTask() {
               name="title"
               id="title"
               placeholder="Title"
+              value={issue.title}
+              readOnly
               className="font-display text-display-sm text-ink placeholder-muted w-full border-none bg-transparent p-0 outline-none focus:ring-0"
             ></input>
           </div>
@@ -87,7 +105,8 @@ export default function BoardTask() {
               type="text"
               name="description"
               id="description"
-              placeholder="Testing"
+              value={issue.description ? issue.description : "Testing"}
+              readOnly
               className="font-body text-body-md text-body placeholder-muted bg-canvas-soft border-hairline focus:border-hairline-strong w-full rounded-md border px-3 py-2 outline-none"
             ></input>
           </div>
