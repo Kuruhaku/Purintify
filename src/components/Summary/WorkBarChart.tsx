@@ -29,10 +29,7 @@ export default function WorkBarChart({ data }: WorkBarChartProps) {
 
         <div className="bg-canvas-soft relative h-6 w-full overflow-hidden rounded">
           {percentage > 0 && (
-            <div
-              className="bg-hairline-strong flex h-full items-center rounded px-2"
-              style={{ width: `${percentage}%` }}
-            >
+            <div className="bg-hairline-strong flex h-full items-center rounded px-2" style={{ width: `${percentage}%` }}>
               <span className="text-caption text-ink whitespace-nowrap">{percentage}%</span>
             </div>
           )}
@@ -44,8 +41,8 @@ export default function WorkBarChart({ data }: WorkBarChartProps) {
   return (
     <div className="card-container bg-surface-card border-hairline rounded-lg border p-5">
       <div className="card-header">
-        <h1 className="text-title-sm text-ink font-medium">Priority Breakdown</h1>
-        <p className="text-body-sm text-muted">Get a holistic view of how work is being prioritized.</p>
+        <h1 className="text-title-sm text-ink font-medium">Types of work</h1>
+        <p className="text-body-sm text-muted">Get a breakdown of work items by their types.</p>
       </div>
 
       <div className="mt-5 grid grid-cols-[minmax(0,1fr)_2fr] gap-4 pb-2">

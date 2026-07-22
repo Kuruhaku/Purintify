@@ -1,6 +1,10 @@
 import { BarChart, Bar, Tooltip, ResponsiveContainer, XAxis, YAxis } from "recharts";
 
-export default function SummaryBarChart({ data }) {
+interface SummaryBarChart {
+  data: { priority: string; count: number }[];
+}
+
+export default function SummaryBarChart({ data }: SummaryBarChart) {
   console.log("data inside PriorityBarChart" + data);
   return (
     <div className="card-container bg-surface-card border-hairline rounded-lg border p-5">

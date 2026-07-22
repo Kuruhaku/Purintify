@@ -1,17 +1,21 @@
+import { useState } from "react";
 import BoardColumn from "../components/Board/BoardColumn";
-import BoardTask from "../components/Board/BoardTask";
 import { getIssuesByStatus } from "../data/selectors";
+
+import BoardTask from "../components/Board/BoardTask";
 
 const getIssues = getIssuesByStatus("s1");
 console.log(getIssues);
 
 export default function Dashboard() {
+  const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null);
+
   const generateBoardColumn = Object.entries(getIssues).map(([status, issues]) => (
-    <BoardColumn key={status} title={status} data={issues} />
+    <BoardColumn key={status} title={status} data={issues} onCardClick={setSelectedIssueId} />
   ));
 
   return (
-    <section className="dashboard-container flex flex-col gap-5 py-10">
+    <section className="dashboard-container flex flex-col gap-5 py-5">
       <div className="dashboard-query flex flex-row items-center justify-between">
         <div className="query-leftside flex flex-row items-center gap-10">
           <input className="text-input" type="text" />
@@ -28,7 +32,13 @@ export default function Dashboard() {
 
       <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
 
-      <BoardTask />
+      {selectedIssueId && (
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={() => setSelectedIssueId(null)}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <BoardTask issueId={selectedIssueId} onClose={() => setSelectedIssueId(null)} />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,6 +1,8 @@
 interface DistributionRowParams {
   name: string;
+  initials: string;
   percentage: number;
+  fill: string;
 }
 
 interface TeamBarChartProps {
@@ -8,20 +10,21 @@ interface TeamBarChartProps {
 }
 
 export default function TeamBarChart({ data }: TeamBarChartProps) {
-  function DistributionRow({ percentage, name }: DistributionRowParams) {
+  function DistributionRow({ percentage, name, fill, initials }: DistributionRowParams) {
     return (
       <div className="grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 py-3">
-        <div className="text-body-sm text-ink flex items-center gap-2">
-          <div className="bg-hairline-soft items-cent text-body flex h-5.5 w-5.5 justify-center rounded-full text-[10px] font-semibold"></div>
+        <div className="text-body-sm text-ink flex items-center gap-5">
+          <div
+            className="flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-semibold text-white"
+            style={{ backgroundColor: fill }}
+          >
+            {initials}
+          </div>
           {name}
         </div>
-
         <div className="bg-canvas-soft relative h-6 w-full overflow-hidden rounded">
           {percentage > 0 && (
-            <div
-              className="bg-hairline-strong flex h-full items-center rounded px-2"
-              style={{ width: `${percentage}%` }}
-            >
+            <div className="bg-hairline-strong flex h-full items-center rounded px-2" style={{ width: `${percentage}%` }}>
               <span className="text-caption text-ink whitespace-nowrap">{percentage}%</span>
             </div>
           )}
@@ -33,8 +36,8 @@ export default function TeamBarChart({ data }: TeamBarChartProps) {
   return (
     <div className="card-container bg-surface-card border-hairline rounded-lg border p-5">
       <div className="card-header">
-        <h1 className="text-title-sm text-ink font-medium">Priority Breakdown</h1>
-        <p className="text-body-sm text-muted">Get a holistic view of how work is being prioritized.</p>
+        <h1 className="text-title-sm text-ink font-medium">Team workload</h1>
+        <p className="text-body-sm text-muted">Monitor the capacity of your team.</p>
       </div>
 
       <div className="mt-5 grid grid-cols-[minmax(0,1fr)_2fr] gap-4 pb-2">
