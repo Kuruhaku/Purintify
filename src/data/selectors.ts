@@ -62,10 +62,10 @@ export function getIssueDetail(issueId: string) {
 export function getSummarySprint() {
   // Status
   const STATUS_CONFIG = [
-    { key: "TO DO", label: "To Do", fill: "#9fbbe0" },
-    { key: "IN PROGRESS", label: "In Progress", fill: "#9fc9a2" },
-    { key: "IN REVIEW", label: "In Review", fill: "#e0c99f" },
-    { key: "DONE", label: "Done", fill: "#c9a2e0" },
+    { key: "TO DO", label: "To Do", fill: "#378ADD" },
+    { key: "IN PROGRESS", label: "In Progress", fill: "#6FCF97" },
+    { key: "IN REVIEW", label: "In Review", fill: "#B48CE0" },
+    { key: "DONE", label: "Done", fill: "#8B5CF6" },
   ];
 
   const statusCounts = data.issues.reduce<Record<string, number>>((accumulator, issue) => {
@@ -80,7 +80,7 @@ export function getSummarySprint() {
   }));
 
   // Priority
-  const priorityOrder = ["None", "Low", "Medium", "High", "Highest"];
+  const priorityOrder = ["None", "Lowest", "Low", "Medium", "High", "Highest"];
 
   const priorityCounts = data.issues.reduce<Record<string, number>>((accumulator, issue) => {
     accumulator[issue.priority] = (accumulator[issue.priority] ?? 0) + 1;
@@ -93,19 +93,19 @@ export function getSummarySprint() {
   }));
 
   // Work
-  const workTotalLength = data.issues.length;
+  const totalIssues = data.issues.length;
 
   const workTypeArray = ["Task", "Story", "Subtask", "Epic"];
   const workPercentageChartData = workTypeArray.map((type) => ({
     type: type,
-    percentage: Math.round((data.issues.filter((i) => i.type === type).length / workTotalLength) * 100),
+    percentage: Math.round((data.issues.filter((i) => i.type === type).length / totalIssues) * 100),
   }));
 
   // TeamWorkLoad
   const TeamWorkLoadPercentage = data.users.map((u) => ({
     name: u.name,
     initials: u.initials,
-    percentage: Math.round((data.issues.filter((i) => u.id === i.assignee_id).length / workTotalLength) * 100),
+    percentage: Math.round((data.issues.filter((i) => u.id === i.assignee_id).length / totalIssues) * 100),
     fill: u.avatar_color,
   }));
 

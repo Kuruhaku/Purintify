@@ -1,7 +1,7 @@
 import { TriangleAlert, CheckSquare, Bookmark, GitFork, Zap, User, type LucideIcon } from "lucide-react";
-import type { Issues } from "../../types/Index";
+import type { IssuesSummary } from "../../types/Index";
 interface BoardCardProps {
-  data: Issues;
+  data: IssuesSummary;
   onClick: () => void;
 }
 

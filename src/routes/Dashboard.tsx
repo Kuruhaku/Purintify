@@ -15,18 +15,17 @@ export default function Dashboard() {
   ));
 
   return (
-    <section className="dashboard-container flex flex-col gap-5 py-5">
+    <section
+      className={`dashboard-container flex flex-col gap-5 py-5 ${selectedIssueId ? "overflow-hidden" : "overflow-y-auto"}`}
+    >
       <div className="dashboard-query flex flex-row items-center justify-between">
         <div className="query-leftside flex flex-row items-center gap-10">
           <input className="text-input" type="text" />
-          <p>Member</p>
-          <p>Type</p>
+          <button className="text-input flex items-center">Filter</button>
         </div>
 
         <div className="query-rightside flex flex-row gap-4">
-          <p>Group By:</p>
-          <button>None</button>
-          <button>Insight</button>
+          <button className="text-input flex items-center">Complete Sprint</button>
         </div>
       </div>
 
