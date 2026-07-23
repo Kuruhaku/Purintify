@@ -4,7 +4,6 @@ import Dashboard from "./routes/Dashboard";
 import Summary from "./routes/Summary";
 import Backlog from "./routes/Backlog";
 import ProjectLayout from "./layouts/ProjectLayout";
-import Timeline from "./routes/Timeline";
 
 export default function App() {
   return (
@@ -14,7 +13,6 @@ export default function App() {
           <Route path="summary" element={<Summary />} />
           <Route path="backlog" element={<Backlog />} />
           <Route path="board" element={<Dashboard />} />
-          <Route path="timeline" element={<Timeline />} />
         </Route>
       </Routes>
     </BrowserRouter>

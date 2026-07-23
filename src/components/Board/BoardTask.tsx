@@ -1,4 +1,4 @@
-import { ChevronDown, Eye, Lock, Share, X, Zap } from "lucide-react";
+import { ChevronDown, X, Zap } from "lucide-react";
 import SubtasksSections from "./SubtaskSection";
 import { getIssueDetail } from "../../data/selectors";
 
@@ -17,16 +17,6 @@ export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
   const issue = getIssueDetail(issueId);
   if (!issue) return null;
   console.log(issue);
-
-  const subtask = [
-    {
-      subtaskKey: "SCRUM-4",
-      summary: "Subtask 2.1",
-      priority: "None",
-      assigneeIntials: "U",
-      status: "To do",
-    },
-  ];
 
   const details = [
     { label: "Assignee", value: issue.assignee ? issue.assignee.name : "Unassigned", muted: !issue.assignee },
@@ -60,22 +50,14 @@ export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
 
   return (
     <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">
-      <div className="ticket-modal-header flex flex-row items-center justify-between">
-        <div className="ticket-modal-breadcrumb">
+      <div className="ticket-Header flex flex-row items-center justify-between">
+        <div className="ticket-Left-Side">
           <h1>
             {issue.id} / {issue.key}
           </h1>
         </div>
-        <div className="ticket-modal-actions text-muted flex gap-4">
-          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
-            <Lock size={18} />
-          </button>
-          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
-            <Eye size={18} />
-          </button>
-          <button className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
-            <Share size={18} />
-          </button>
+
+        <div className="ticket-Right-Side text-muted flex gap-4">
           <button
             onClick={onClose}
             className="border-hairline hover-bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal"
@@ -85,7 +67,7 @@ export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
         </div>
       </div>
 
-      <div className="ticket-modal-body mt-10 flex gap-10">
+      <div className="ticket-Body mt-10 flex gap-10">
         <div className="ticket-panel-main flex-2">
           <div className="title">
             <input
@@ -112,7 +94,7 @@ export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
           </div>
 
           <div className="subtask mt-6">
-            <SubtasksSections subtask={subtask} />
+            <SubtasksSections subtask={issue.subtasks} />
           </div>
 
           <div className="comment mt-6">
@@ -120,7 +102,7 @@ export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
             <h2 className="font-body text-title-sm text-ink mb-2 font-medium">Comment</h2>
             <textarea
               rows={4}
-              placeholder="Testing"
+              readOnly
               className="font-body text-body-md text-body placeholder-muted bg-canvas-soft border-hairline focus:border-hairline-strong w-full resize-none rounded-md border px-3 py-2 outline-none"
             ></textarea>
           </div>

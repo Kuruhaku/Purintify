@@ -1,7 +1,7 @@
 import { CheckSquare, Bookmark, GitFork, Zap, type LucideIcon, TriangleAlert, User } from "lucide-react";
-import type { Issues } from "../../types/Index";
+import type { IssuesSummary } from "../../types/Index";
 
-export default function IssueRow({ id, title, type, status, estimate, priority, dueDateFlag, dueDate, assignee }: Issues) {
+export default function IssueRow({ id, title, type, status, estimate, priority, dueDateFlag, dueDate, assignee }: IssuesSummary) {
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },

@@ -1,45 +1,34 @@
 import { Link2, List, MoreHorizontal, Plus } from "lucide-react";
-
-interface SubtaskRowParams {
-  subtaskKey: string;
-  summary: string;
-  priority: string;
-  assigneeIntials: string;
-  status: string;
-}
-
+import type { IssuesSummary } from "../../types/Index";
 interface SubtaskSectionProps {
-  subtask: SubtaskRowParams[];
+  subtask: IssuesSummary[];
 }
 
-function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }: SubtaskRowParams) {
-  // const statusStyles = {
-  //   "To do": "bg-hairline-soft text-ink",
-  //   "In progress": "bg-primary/10 text-primary",
-  //   Done: "bg-semantic-success/10 text-semantic-success",
-  // };
-
+function SubtaskRow({ key, title, priority, assignee, status }: IssuesSummary) {
   return (
     <tr className="border-hairline border-b last:border-b-0">
       <td className="px-2 py-2.5">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <Link2 size={14} className="text-primary shrink-0" />
           <a href="#" className="text-primary shrink-0 text-sm hover:underline">
-            {subtaskKey}
+            {key}
           </a>
-          <span className="text-ink truncate text-sm">{summary}</span>
+          <span className="text-ink truncate text-sm">{title}</span>
         </div>
       </td>
 
-      <td className="text-muted px-2 py-2.5 text-sm">{priority}</td>
+      <td className="text-muted text-sm">{priority}</td>
 
-      <td className="px-2 py-2.5">
-        <div className="bg-hairline-soft items-cent text-body flex h-5.5 w-5.5 justify-center rounded-full text-[10px] font-semibold">
-          {assigneeIntials}
+      <td className="px-4 py-2.5">
+        <div
+          className="text-body flex h-5.5 w-5.5 items-center justify-center rounded-full text-[10px] font-semibold"
+          style={{ backgroundColor: assignee?.avatarColor }}
+        >
+          {assignee?.initials}
         </div>
       </td>
 
-      <td className="px-2 py-2.5">
+      <td className="py-2.5">
         <span className="">{status}</span>
       </td>
     </tr>
@@ -47,8 +36,8 @@ function SubtaskRow({ subtaskKey, summary, priority, assigneeIntials, status }: 
 }
 
 export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
-  const total = subtask.length;
-  console.log(total);
+  const totalSubtask = subtask.length;
+  const remainingSubTask = subtask.filter((s) => s.status === "DONE").length;
 
   return (
     <section className="bg-surface-card border-hairline rounded-lg border p-5">
@@ -69,7 +58,10 @@ export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
 
       <div className="mb-3.5 flex items-center gap-2.5">
         <div className="bg-hairline-soft h-1.5 flex-1 overflow-hidden rounded-full">
-          <div className="bg-semantic-success h-full transition-all" />
+          <div
+            className="bg-semantic-success h-full w-full transition-all"
+            style={{ width: `${Math.round((remainingSubTask / totalSubtask) * 100)}%` }}
+          />
         </div>
         <span className="text-muted text-xs whitespace-nowrap">% done</span>
       </div>
@@ -92,7 +84,7 @@ export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
 
         <tbody>
           {subtask.map((s) => (
-            <SubtaskRow key={s.subtaskKey} {...s} />
+            <SubtaskRow {...s} />
           ))}
         </tbody>
       </table>

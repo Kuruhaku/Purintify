@@ -1,13 +1,13 @@
 import { Ellipsis } from "lucide-react";
 import IssueCountSummary from "./IssueCountSummary";
 import IssueRow from "./IssueRow";
-import type { Issues } from "../../types/Index";
+import type { IssuesSummary } from "../../types/Index";
 
 interface BacklogCardProps {
   name: string;
   endDate: string;
   startDate: string;
-  issues: Issues[];
+  issues: IssuesSummary[];
 }
 
 export default function BacklogCard({ name, startDate, endDate, issues }: BacklogCardProps) {
