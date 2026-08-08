@@ -1,18 +1,24 @@
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import Dashboard from "./routes/Dashboard";
-
+import ProjectPicker from "./routes/ProjectPicker";
 import Summary from "./routes/Summary";
 import Backlog from "./routes/Backlog";
 import ProjectLayout from "./layouts/ProjectLayout";
+
+import AppLayout from "./layouts/AppLayout";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/projects" element={<ProjectLayout />}>
-          <Route path="summary" element={<Summary />} />
-          <Route path="backlog" element={<Backlog />} />
-          <Route path="board" element={<Dashboard />} />
+        <Route path="/" element={<Navigate to="/project" replace />}></Route>
+        <Route element={<AppLayout></AppLayout>}>
+          <Route path="/project" element={<ProjectPicker />} />
+          <Route path="/project/:projectId" element={<ProjectLayout />}>
+            <Route path="summary/:boardId" element={<Summary />} />
+            <Route path="backlog/:boardId" element={<Backlog />} />
+            <Route path="board/:boardId" element={<Dashboard />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

@@ -1,16 +1,43 @@
 import { useState } from "react";
+import { useParams } from "react-router";
+import { useBoard } from "../hooks/useProjectQueries";
 import BoardColumn from "../components/Board/BoardColumn";
-import { getIssuesByStatus } from "../data/selectors";
-
 import BoardTask from "../components/Board/BoardTask";
-
-const getIssues = getIssuesByStatus("s1");
-console.log(getIssues);
+import { groupBoardIssuesByStatus } from "../data/ApiFetch";
 
 export default function Dashboard() {
   const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null);
+  const { projectId, boardId } = useParams();
+  const { data: issues, isLoading, error } = useBoard(Number(projectId), Number(boardId));
 
-  const generateBoardColumn = Object.entries(getIssues).map(([status, issues]) => (
+  if (isLoading) {
+    return (
+      <div className="py-10 text-center">
+        <p>Loading Project</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="py-10 text-center text-red-600">
+        <p>Couldn't load this board.</p>
+      </div>
+    );
+  }
+
+  if (!issues) {
+    return (
+      <div className="py-10 text-center">
+        <p>No issues yet.</p>
+      </div>
+    );
+  }
+
+  const columns = groupBoardIssuesByStatus(issues);
+  console.log(columns);
+
+  const generateBoardColumn = Object.entries(columns).map(([status, issues]) => (
     <BoardColumn key={status} title={status} data={issues} onCardClick={setSelectedIssueId} />
   ));
 
