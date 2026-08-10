@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { useParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import { useBoard } from "../hooks/useProjectQueries";
 import BoardColumn from "../components/Board/BoardColumn";
 import BoardTask from "../components/Board/BoardTask";
-import { groupBoardIssuesByStatus } from "../data/ApiFetch";
+import { issuesByStatus } from "../data/ApiFetch";
 
 export default function Dashboard() {
-  const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null);
   const { projectId, boardId } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedIssueId = searchParams.get("task");
   const { data: issues, isLoading, error } = useBoard(Number(projectId), Number(boardId));
 
   if (isLoading) {
@@ -34,11 +34,23 @@ export default function Dashboard() {
     );
   }
 
-  const columns = groupBoardIssuesByStatus(issues);
+  const openIssue = (id: number) =>
+    setSearchParams((prev) => {
+      prev.set("task", String(id));
+      return prev;
+    });
+
+  const closeIssue = () =>
+    setSearchParams((prev) => {
+      prev.delete("task");
+      return prev;
+    });
+
+  const columns = issuesByStatus(issues);
   console.log(columns);
 
   const generateBoardColumn = Object.entries(columns).map(([status, issues]) => (
-    <BoardColumn key={status} title={status} data={issues} onCardClick={setSelectedIssueId} />
+    <BoardColumn key={status} title={status} data={issues} onCardClick={openIssue} />
   ));
 
   return (
@@ -59,9 +71,14 @@ export default function Dashboard() {
       <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
 
       {selectedIssueId && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={() => setSelectedIssueId(null)}>
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeIssue}>
           <div onClick={(e) => e.stopPropagation()}>
-            <BoardTask issueId={selectedIssueId} onClose={() => setSelectedIssueId(null)} />
+            <BoardTask
+              projectId={Number(projectId)}
+              boardId={Number(boardId)}
+              issueId={Number(selectedIssueId)}
+              onClose={closeIssue}
+            />
           </div>
         </div>
       )}

@@ -86,8 +86,9 @@ export interface ProjectList {
 }
 
 export interface BoardIssue {
+  id: number;
   key: string;
-  issuesType: IssueType;
+  issueType: IssueType;
   title: string;
   description: string | null;
   status: IssueStatus;
@@ -95,8 +96,8 @@ export interface BoardIssue {
   reporter: UserRef | null;
   assignee: UserRef | null;
   team: string | null;
-  sprintName: string;
-  storyPoints: number | null;
+  sprint: string;
+  storyPoint: number | null;
   startDate: string | null;
   dueDate: string | null;
 }

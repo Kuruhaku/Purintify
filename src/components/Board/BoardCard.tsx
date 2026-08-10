@@ -1,12 +1,11 @@
 import { TriangleAlert, CheckSquare, Bookmark, GitFork, Zap, User, type LucideIcon } from "lucide-react";
-import type { BacklogIssue } from "../../types/Index";
+import type { BoardIssue } from "../../types/Index";
 interface BoardCardProps {
-  data: BacklogIssue;
+  data: BoardIssue;
   onClick: () => void;
 }
 
 export default function BoardCard({ data, onClick }: BoardCardProps) {
-  console.log(data);
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
@@ -37,8 +36,8 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
           </div>
 
           <div className="flex items-center gap-5">
-            {data.storyPoints ? (
-              <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{data.storyPoints}</div>
+            {data.storyPoint ? (
+              <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{data.storyPoint}</div>
             ) : (
               <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">-</div>
             )}

@@ -1,10 +1,10 @@
 import BoardCard from "./BoardCard";
-import type { IssuesSummary } from "../../types/Index";
+import type { BoardIssue } from "../../types/Index";
 
 interface BoardColumnProps {
   title: string;
-  data: IssuesSummary[];
-  onCardClick: (id: string) => void;
+  data: BoardIssue[];
+  onCardClick: (id: number) => void;
 }
 
 export default function BoardColumn({ title, data, onCardClick }: BoardColumnProps) {

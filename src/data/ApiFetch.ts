@@ -20,6 +20,10 @@ export function getBoard(projectId: number, boardId: number) {
   return apiFetch<BoardIssue[]>(`/Projects/${projectId}/Board/${boardId}`);
 }
 
+export function getIssue(projectId: number, boardId: number, issueId: number) {
+  return apiFetch<BoardIssue>(`/Projects/${projectId}/Board/${boardId}/${issueId}`);
+}
+
 export function getBacklog(projectId: number, boardId: number) {
   return apiFetch<BacklogSprint[]>(`/Projects/${projectId}/Backlog/${boardId}`);
 }
@@ -28,7 +32,7 @@ export function getSummary(projectId: number, boardId: number) {
   return apiFetch<ProjectSummary>(`/Projects/${projectId}/Summary/${boardId}`);
 }
 
-export function groupBoardIssuesByStatus(issues: BoardIssue[]): BoardColumns {
+export function issuesByStatus(issues: BoardIssue[]): BoardColumns {
   return {
     todo: issues.filter((i) => i.status === "Todo"),
     inProgress: issues.filter((i) => i.status === "InProgress"),
