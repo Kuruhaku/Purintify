@@ -1,17 +1,17 @@
 import { Link2, List, MoreHorizontal, Plus } from "lucide-react";
-import type { IssuesSummary } from "../../types/Index";
+import type { SubtaskIssue } from "../../types/Index";
 interface SubtaskSectionProps {
-  subtask: IssuesSummary[];
+  subtask: SubtaskIssue[] | null | undefined;
 }
 
-function SubtaskRow({ key, title, priority, assignee, status }: IssuesSummary) {
+function SubtaskRow({ issueKey, title, priority, assignee, status, avatarColor }: SubtaskIssue) {
   return (
     <tr className="border-hairline border-b last:border-b-0">
       <td className="px-2 py-2.5">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <Link2 size={14} className="text-primary shrink-0" />
           <a href="#" className="text-primary shrink-0 text-sm hover:underline">
-            {key}
+            {issueKey}
           </a>
           <span className="text-ink truncate text-sm">{title}</span>
         </div>
@@ -22,9 +22,9 @@ function SubtaskRow({ key, title, priority, assignee, status }: IssuesSummary) {
       <td className="px-4 py-2.5">
         <div
           className="text-body flex h-5.5 w-5.5 items-center justify-center rounded-full text-[10px] font-semibold"
-          style={{ backgroundColor: assignee?.avatarColor }}
+          style={{ backgroundColor: avatarColor }}
         >
-          {assignee?.initials}
+          {assignee}
         </div>
       </td>
 
@@ -36,8 +36,12 @@ function SubtaskRow({ key, title, priority, assignee, status }: IssuesSummary) {
 }
 
 export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
-  const totalSubtask = subtask.length;
-  const remainingSubTask = subtask.filter((s) => s.status === "DONE").length;
+  console.log(subtask);
+  const items = subtask ?? [];
+  const totalSubtask = items.length;
+  const hasSubtasks = totalSubtask > 0;
+  const remainingSubTask = items.filter((s) => s.status === "DONE").length;
+  const percentDone = hasSubtasks ? Math.round((remainingSubTask / totalSubtask) * 100) : 0;
 
   return (
     <section className="bg-surface-card border-hairline rounded-lg border p-5">
@@ -58,10 +62,7 @@ export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
 
       <div className="mb-3.5 flex items-center gap-2.5">
         <div className="bg-hairline-soft h-1.5 flex-1 overflow-hidden rounded-full">
-          <div
-            className="bg-semantic-success h-full w-full transition-all"
-            style={{ width: `${Math.round((remainingSubTask / totalSubtask) * 100)}%` }}
-          />
+          <div className="bg-semantic-success h-full w-full transition-all" style={{ width: `${percentDone}%` }} />
         </div>
         <span className="text-muted text-xs whitespace-nowrap">% done</span>
       </div>
@@ -83,8 +84,8 @@ export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
         </thead>
 
         <tbody>
-          {subtask.map((s) => (
-            <SubtaskRow {...s} />
+          {items.map((s) => (
+            <SubtaskRow key={s.issueKey} {...s} />
           ))}
         </tbody>
       </table>

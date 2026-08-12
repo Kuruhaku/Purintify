@@ -5,7 +5,7 @@ import { useIssue } from "../../hooks/useProjectQueries";
 interface DetailRowParam {
   label: string;
   value: string;
-  muted: boolean;
+  muted: boolean | null;
 }
 
 interface BoardTaskProps {
@@ -20,11 +20,12 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
   if (isLoading && !issue) {
     return <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">Loading…</div>;
   }
+
   if (!issue) {
     return <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">Issue not found.</div>;
   }
+
   console.log(issue);
-  console.log(issue.assignee);
 
   const details = [
     { label: "Assignee", value: issue.assignee ? issue.assignee : "Unassigned", muted: !issue.assignee },
@@ -61,7 +62,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
       <div className="ticket-Header flex flex-row items-center justify-between">
         <div className="ticket-Left-Side">
           <h1>
-            {issue.id} / {issue.key}
+            {issue.id} / {issue.issueKey}
           </h1>
         </div>
 
@@ -101,7 +102,9 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
             ></input>
           </div>
 
-          <div className="subtask mt-6">{/* <SubtasksSections subtask={issue.subtasks} /> */}</div>
+          <div className="subtask mt-6">
+            <SubtasksSections subtask={issue.subTasks} />
+          </div>
 
           <div className="comment mt-6">
             <div className="quick-actions"></div>

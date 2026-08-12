@@ -12,6 +12,7 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
     Subtask: { icon: GitFork, color: "#B48CE0" },
     Epic: { icon: Zap, color: "#8B5CF6" },
   };
+  console.log(data);
 
   const { icon: Icon, color } = IconType[data.issueType] ?? {};
 
@@ -32,7 +33,7 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
         <div className="card-subtags-container flex flex-row justify-between">
           <div className="flex items-center gap-2">
             {Icon && <Icon size={18} style={{ color }} />}
-            <p className="text-body-sm text-muted">{data.key}</p>
+            <p className="text-body-sm text-muted">{data.issueKey}</p>
           </div>
 
           <div className="flex items-center gap-5">
@@ -45,9 +46,9 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
             {data.assignee ? (
               <div
                 className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
-                style={{ backgroundColor: data.assignee.avatarColor }}
+                style={{ backgroundColor: data.avatarColor }}
               >
-                {data.assignee.initials}
+                {data.assignee}
               </div>
             ) : (
               <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">

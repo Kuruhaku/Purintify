@@ -1,4 +1,4 @@
-import type { BoardIssue, BacklogSprint, ProjectSummary, ProjectList, BoardColumns } from "../types/Index";
+import type { BoardIssue, BacklogSprint, ProjectSummary, ProjectList, BoardColumns, TaskIssue } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
 
@@ -21,7 +21,7 @@ export function getBoard(projectId: number, boardId: number) {
 }
 
 export function getIssue(projectId: number, boardId: number, issueId: number) {
-  return apiFetch<BoardIssue>(`/Projects/${projectId}/Board/${boardId}/${issueId}`);
+  return apiFetch<TaskIssue>(`/Projects/${projectId}/Board/${boardId}/${issueId}`);
 }
 
 export function getBacklog(projectId: number, boardId: number) {

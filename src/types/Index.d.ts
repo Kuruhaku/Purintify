@@ -85,21 +85,44 @@ export interface ProjectList {
   boards: BoardSumamry[];
 }
 
-export interface BoardIssue {
+export interface TaskIssue {
+  assignee: string | null;
+  dueDate: string | null;
   id: number;
-  key: string;
+  issueKey: string;
   issueType: IssueType;
+  priority: IssuePriority;
+  startDate: string | null;
+  status: IssueStatus;
+  storyPoint: number | null;
   title: string;
   description: string | null;
-  status: IssueStatus;
-  priority: IssuePriority;
-  reporter: UserRef | null;
-  assignee: UserRef | null;
+  reporter: string | null;
   team: string | null;
   sprint: string;
-  storyPoint: number | null;
-  startDate: string | null;
+  subTasks: SubtaskIssue[];
+}
+
+export interface BoardIssue {
+  assignee: string | null;
+  avatarColor: string;
   dueDate: string | null;
+  id: number;
+  issueKey: string;
+  issueType: IssueType;
+  priority: IssuePriority;
+  startDate: string | null;
+  status: IssueStatus;
+  storyPoint: number | null;
+  title: string;
+}
+export interface SubtaskIssue {
+  issueKey: string;
+  title: string;
+  status: string;
+  priority: string;
+  assignee: string;
+  avatarColor: string;
 }
 
 export interface BacklogIssue {
