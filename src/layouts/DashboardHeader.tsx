@@ -1,6 +1,6 @@
 import { Share2, Circle, Rows3, LayoutGrid } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { NavLink } from "react-router";
+import { NavLink, useParams } from "react-router";
 
 interface NavTabValue {
   to: string;
@@ -9,10 +9,12 @@ interface NavTabValue {
 }
 
 export default function DashboardHeader() {
+  const { boardId } = useParams();
+
   const tabs = [
-    { to: "summary", label: "Summary", icon: Circle },
-    { to: "backlog", label: "Backlog", icon: Rows3 },
-    { to: "board", label: "Board", icon: LayoutGrid },
+    { to: `summary/${boardId}`, label: "Summary", icon: Circle },
+    { to: `backlog/${boardId}`, label: "Backlog", icon: Rows3 },
+    { to: `board/${boardId}`, label: "Board", icon: LayoutGrid },
   ];
 
   function NavTab({ to, label, icon: Icon }: NavTabValue) {

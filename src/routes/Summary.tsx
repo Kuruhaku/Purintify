@@ -7,6 +7,7 @@ import TeamBarChart from "../components/Summary/TeamBarChart";
 import { getSummarySprint } from "../data/selectors";
 
 const sprintSummary = getSummarySprint();
+console.log(sprintSummary);
 
 export default function Summary() {
   return (

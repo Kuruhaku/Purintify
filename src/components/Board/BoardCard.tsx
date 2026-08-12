@@ -1,7 +1,7 @@
 import { TriangleAlert, CheckSquare, Bookmark, GitFork, Zap, User, type LucideIcon } from "lucide-react";
-import type { IssuesSummary } from "../../types/Index";
+import type { BoardIssue } from "../../types/Index";
 interface BoardCardProps {
-  data: IssuesSummary;
+  data: BoardIssue;
   onClick: () => void;
 }
 
@@ -12,15 +12,16 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
     Subtask: { icon: GitFork, color: "#B48CE0" },
     Epic: { icon: Zap, color: "#8B5CF6" },
   };
+  console.log(data);
 
-  const { icon: Icon, color } = IconType[data.type] ?? {};
+  const { icon: Icon, color } = IconType[data.issueType] ?? {};
 
   return (
     <>
       <div onClick={onClick} className="card-container card-feature flex flex-col gap-3 rounded-lg p-4">
         <h1 className="text-body-md text-ink font-medium">{data.title}</h1>
 
-        {data.dueDateFlag && data.dueDate ? (
+        {data.dueDate ? (
           <div className="error-container text-semantic-error text-caption flex w-fit items-center gap-1.5 rounded-md border px-2 py-1">
             <TriangleAlert size={13} />
             {data.dueDate}
@@ -32,12 +33,12 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
         <div className="card-subtags-container flex flex-row justify-between">
           <div className="flex items-center gap-2">
             {Icon && <Icon size={18} style={{ color }} />}
-            <p className="text-body-sm text-muted">{data.key}</p>
+            <p className="text-body-sm text-muted">{data.issueKey}</p>
           </div>
 
           <div className="flex items-center gap-5">
-            {data.estimate ? (
-              <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{data.estimate}</div>
+            {data.storyPoint ? (
+              <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{data.storyPoint}</div>
             ) : (
               <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">-</div>
             )}
@@ -45,9 +46,9 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
             {data.assignee ? (
               <div
                 className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
-                style={{ backgroundColor: data.assignee.avatarColor }}
+                style={{ backgroundColor: data.avatarColor }}
               >
-                {data.assignee.initials}
+                {data.assignee}
               </div>
             ) : (
               <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">

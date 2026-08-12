@@ -1,42 +1,51 @@
 import { ChevronDown, X, Zap } from "lucide-react";
 import SubtasksSections from "./SubtaskSection";
-import { getIssueDetail } from "../../data/selectors";
+import { useIssue } from "../../hooks/useProjectQueries";
 
 interface DetailRowParam {
   label: string;
   value: string;
-  muted: boolean;
+  muted: boolean | null;
 }
 
 interface BoardTaskProps {
-  issueId: string;
+  projectId: number;
+  boardId: number;
+  issueId: number;
   onClose: () => void;
 }
 
-export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
-  const issue = getIssueDetail(issueId);
-  if (!issue) return null;
+export default function BoardTask({ projectId, boardId, issueId, onClose }: BoardTaskProps) {
+  const { data: issue, isLoading } = useIssue(projectId, boardId, issueId);
+  if (isLoading && !issue) {
+    return <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">Loading…</div>;
+  }
+
+  if (!issue) {
+    return <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">Issue not found.</div>;
+  }
+
   console.log(issue);
 
   const details = [
-    { label: "Assignee", value: issue.assignee ? issue.assignee.name : "Unassigned", muted: !issue.assignee },
-    { label: "Priority", value: issue.priority ?? "None", muted: !issue.priority || issue.priority === "None" },
-    { label: "Parent", value: issue.parent ? issue.parent.title : "None", muted: !issue.parent },
+    { label: "Assignee", value: issue.assignee ? issue.assignee : "Unassigned", muted: !issue.assignee },
+    { label: "Priority", value: issue.priority ?? "None", muted: !issue.priority },
+    { label: "Parent", value: "None", muted: null },
     { label: "Due date", value: issue.dueDate ?? "None", muted: !issue.dueDate },
     {
       label: "Labels",
-      value: issue.labels.length ? issue.labels.map((l) => l.name).join(", ") : "None",
-      muted: !issue.labels.length,
+      value: issue.issueType ? issue.issueType : "None",
+      muted: !issue.issueType,
     },
     { label: "Team", value: issue.team ?? "None", muted: !issue.team },
     { label: "Start date", value: issue.startDate ?? "None", muted: !issue.startDate },
-    { label: "Sprint", value: issue.sprintName ?? "None", muted: !issue.sprintName },
+    { label: "Sprint", value: issue.sprint ?? "None", muted: !issue.sprint },
     {
       label: "Story point estimate",
-      value: issue.estimate != null ? String(issue.estimate) : "None",
-      muted: issue.estimate == null,
+      value: issue.storyPoint != null ? String(issue.storyPoint) : "None",
+      muted: issue.storyPoint == null,
     },
-    { label: "Reporter", value: issue.reporter ? issue.reporter.name : "Unassigned", muted: !issue.reporter },
+    { label: "Reporter", value: issue.reporter ? issue.reporter : "Unassigned", muted: !issue.reporter },
   ];
 
   function DetailRow({ label, value, muted = false }: DetailRowParam) {
@@ -53,7 +62,7 @@ export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
       <div className="ticket-Header flex flex-row items-center justify-between">
         <div className="ticket-Left-Side">
           <h1>
-            {issue.id} / {issue.key}
+            {issue.id} / {issue.issueKey}
           </h1>
         </div>
 
@@ -94,7 +103,7 @@ export default function BoardTask({ issueId, onClose }: BoardTaskProps) {
           </div>
 
           <div className="subtask mt-6">
-            <SubtasksSections subtask={issue.subtasks} />
+            <SubtasksSections subtask={issue.subTasks} />
           </div>
 
           <div className="comment mt-6">

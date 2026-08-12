@@ -1,12 +1,12 @@
 import BacklogCard from "../components/Backlog/BacklogCard";
-import { getBacklogIssues } from "../data/selectors";
+// import { getBacklogIssues } from "../data/selectors";
 import { getSprintWithIssues } from "../data/selectors";
 
 // const { sprints } = backLogData;
 const getSprintIssues = getSprintWithIssues("p1");
-const getBacklog = getBacklogIssues("p1");
-console.log(getSprintIssues);
-console.log(getBacklog);
+// const getBacklog = getBacklogIssues("p1");
+// console.log(getSprintIssues);
+// console.log(getBacklog);
 
 const SprintCard = getSprintIssues.map((sprint) => {
   return (
