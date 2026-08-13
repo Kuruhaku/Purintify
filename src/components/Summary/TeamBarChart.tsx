@@ -1,6 +1,5 @@
 interface DistributionRowParams {
   name: string;
-  initials: string;
   percentage: number;
   fill: string;
 }
@@ -10,7 +9,7 @@ interface TeamBarChartProps {
 }
 
 export default function TeamBarChart({ data }: TeamBarChartProps) {
-  function DistributionRow({ percentage, name, fill, initials }: DistributionRowParams) {
+  function DistributionRow({ percentage, name, fill }: DistributionRowParams) {
     return (
       <div className="grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 py-3">
         <div className="text-body-sm text-ink flex items-center gap-5">
@@ -18,7 +17,7 @@ export default function TeamBarChart({ data }: TeamBarChartProps) {
             className="flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-semibold text-white"
             style={{ backgroundColor: fill }}
           >
-            {initials}
+            {name}
           </div>
           {name}
         </div>

@@ -1,20 +1,20 @@
 import { Ellipsis } from "lucide-react";
 import IssueCountSummary from "./IssueCountSummary";
 import IssueRow from "./IssueRow";
-import type { IssuesSummary } from "../../types/Index";
+import type { BacklogIssue } from "../../types/Index";
 
 interface BacklogCardProps {
   name: string;
   endDate: string;
   startDate: string;
-  issues: IssuesSummary[];
+  issues: BacklogIssue[];
 }
 
 export default function BacklogCard({ name, startDate, endDate, issues }: BacklogCardProps) {
   const counts = {
-    todo: issues.filter((i) => i.status === "TO DO").length,
-    inProgress: issues.filter((i) => i.status === "IN PROGRESS" || i.status === "IN REVIEW").length,
-    done: issues.filter((i) => i.status === "DONE").length,
+    todo: issues.filter((i) => i.status === "Todo").length,
+    inProgress: issues.filter((i) => i.status === "InProgress" || i.status === "InReview").length,
+    done: issues.filter((i) => i.status === "Done").length,
   };
 
   return (
@@ -23,8 +23,7 @@ export default function BacklogCard({ name, startDate, endDate, issues }: Backlo
         <div className="flex gap-4">
           <h1 className="text-title-sm text-ink font-medium uppercase">{name}</h1>
           <p className="text-body-sm text-muted">
-            {startDate}
-            {endDate}
+            {startDate} - {endDate}
           </p>
         </div>
 

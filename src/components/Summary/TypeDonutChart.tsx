@@ -1,7 +1,7 @@
 import { Pie, PieChart, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
 interface SummaryDonutChartProps {
-  data: { label: string; value: number; fill: string }[];
+  data: { status: string; percentage: number; fill: string }[];
 }
 
 export default function SummaryDonutChart({ data }: SummaryDonutChartProps) {
@@ -18,7 +18,7 @@ export default function SummaryDonutChart({ data }: SummaryDonutChartProps) {
         <ResponsiveContainer width={"100%"} height={"100%"}>
           <PieChart>
             <Tooltip />
-            <Pie data={data} dataKey="value" nameKey="label" innerRadius={55} paddingAngle={2} />
+            <Pie data={data} dataKey="percentage" nameKey="status" innerRadius={55} paddingAngle={2} />
             <Legend verticalAlign="middle" align="right" layout="vertical" />
           </PieChart>
         </ResponsiveContainer>

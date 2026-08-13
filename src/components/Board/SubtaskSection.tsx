@@ -40,7 +40,7 @@ export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
   const items = subtask ?? [];
   const totalSubtask = items.length;
   const hasSubtasks = totalSubtask > 0;
-  const remainingSubTask = items.filter((s) => s.status === "DONE").length;
+  const remainingSubTask = items.filter((s) => s.status === "Done").length;
   const percentDone = hasSubtasks ? Math.round((remainingSubTask / totalSubtask) * 100) : 0;
 
   return (

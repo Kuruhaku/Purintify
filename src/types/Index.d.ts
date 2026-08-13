@@ -1,66 +1,3 @@
-export interface User {
-  id: string;
-  name: string;
-  initials: string;
-  avatar_color: string;
-  email: string;
-}
-
-export interface Project {
-  id: string;
-  key: string;
-  name: string;
-  description: string;
-}
-
-export interface Sprint {
-  id: string;
-  project_id: string;
-  name: string;
-  start_date: string;
-  end_date: string;
-  status: "COMPLETE" | "ACTIVE" | "PLANNED";
-}
-
-export interface Issue {
-  id: string;
-  key: string;
-  project_id: string;
-  sprint_id: string | null;
-  parent_id: string | null;
-  title: string;
-  description: string | null;
-  type: "Task" | "Story" | "Subtask" | "Epic";
-  status: IssueStatus;
-  priority: "None" | "Lowest" | "Low" | "Medium" | "High" | "Highest";
-  assignee_id: string | null;
-  reporter_id: string;
-  team: string | null;
-  story_point_estimate: number | null;
-  start_date: string | null;
-  due_date: string | null;
-  due_date_flag: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface IssuesSummary {
-  id: string;
-  key: string;
-  title: string;
-  type: string;
-  status: string;
-  priority: string;
-  estimate: number | null;
-  dueDate: string | null;
-  dueDateFlag: string | null;
-  assignee: {
-    id: string;
-    initials: string;
-    avatarColor: string;
-  } | null;
-}
-
 // API Fetch Types
 export type IssueType = "Epic" | "Story" | "Task" | "Bug" | "Subtask";
 export type IssueStatus = "Todo" | "InProgress" | "InReview" | "Done";
@@ -126,16 +63,17 @@ export interface SubtaskIssue {
 }
 
 export interface BacklogIssue {
-  key: string;
+  issueKey: string;
   issueType: IssueType;
   title: string;
   status: IssueStatus;
   priority: IssuePriority;
-  reporter: UserRef | null;
-  assignee: UserRef | null;
+  reporter: string;
+  assignee: string;
+  avatarColor: string;
   team: string | null;
   sprintName: string;
-  storyPoints: number | null;
+  storyPoint: number | null;
   startDate: string | null;
   dueDate: string | null;
 }
@@ -157,6 +95,7 @@ export interface PriorityBreakdown {
 export interface StatusOverview {
   status: string;
   percentage: number;
+  fill: string;
 }
 
 export interface WorkTypeBreakdown {
@@ -165,8 +104,9 @@ export interface WorkTypeBreakdown {
 }
 
 export interface TeamWorkload {
-  user: UserRef;
+  name: string;
   percentage: number;
+  fill: string;
 }
 
 export interface BoardColumns {
@@ -177,8 +117,8 @@ export interface BoardColumns {
 }
 
 export interface ProjectSummary {
-  priorityBreakdown: PriorityBreakdown[];
-  statusOverview: StatusOverview[];
+  priority: PriorityBreakdown[];
+  status: StatusOverview[];
   workType: WorkTypeBreakdown[];
-  teamWorkLoad: TeamWorkload[];
+  teamWorkload: TeamWorkload[];
 }
