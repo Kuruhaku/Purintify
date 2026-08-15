@@ -3,15 +3,24 @@ export type IssueType = "Epic" | "Story" | "Task" | "Bug" | "Subtask";
 export type IssueStatus = "Todo" | "InProgress" | "InReview" | "Done";
 export type IssuePriority = "Lowest" | "Low" | "Medium" | "High" | "Highest";
 
-export interface BoardySummary {
+export interface BoardSummary {
+  id: number;
+  name: string;
+}
+
+export interface AllSprints {
+  id: number;
+  name: string;
+}
+
+export interface AllTeams {
   id: number;
   name: string;
 }
 
 export interface UserRef {
   id: number;
-  displayName: stirng;
-  initials: string;
+  displayName: string;
   avatarColor: string;
 }
 
@@ -31,13 +40,17 @@ export interface TaskIssue {
   priority: IssuePriority;
   startDate: string | null;
   status: IssueStatus;
-  storyPoint: number | null;
+  storyPoints: number | null;
   title: string;
   description: string | null;
   reporter: string | null;
   team: string | null;
   sprint: string;
   subTasks: SubtaskIssue[];
+  reporterId: number | null;
+  assigneeId: number | null;
+  teamId: number | null;
+  sprintId: number | null;
 }
 
 export interface BoardIssue {
@@ -121,4 +134,20 @@ export interface ProjectSummary {
   status: StatusOverview[];
   workType: WorkTypeBreakdown[];
   teamWorkload: TeamWorkload[];
+}
+
+export interface IssueFormVal {
+  title: string;
+  description: string;
+  issueType: IssueType;
+  status: IssueStatus;
+  priority: IssuePriority | null;
+  parentId: number | null;
+  dueDate: string | null;
+  startDate: string | null;
+  reporterId: number | null;
+  assigneeId: number | null;
+  teamId: number | null;
+  sprintId: number | null;
+  storyPoints: number | null;
 }

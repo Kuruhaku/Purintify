@@ -1,6 +1,7 @@
 import { Share2, Circle, Rows3, LayoutGrid } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { NavLink, useParams } from "react-router";
+import { useProjects } from "../hooks/useProjectQueries";
 
 interface NavTabValue {
   to: string;
@@ -9,7 +10,11 @@ interface NavTabValue {
 }
 
 export default function DashboardHeader() {
-  const { boardId } = useParams();
+  const { boardId, projectId } = useParams();
+  const { data: projects } = useProjects();
+
+  const boardName =
+    projects?.find((p) => p.id === Number(projectId))?.boards.find((b) => b.id === Number(boardId))?.name ?? "Board";
 
   const tabs = [
     { to: `summary/${boardId}`, label: "Summary", icon: Circle },
@@ -32,7 +37,7 @@ export default function DashboardHeader() {
     <header className="border-hairline bg-canvas border-b">
       <div className="mb-4 flex items-center justify-between pt-3">
         <div className="flex items-center gap-1.5">
-          <h1 className="text-ink text-display-md font-bold">My Placeholder</h1>
+          <h1 className="text-ink text-display-md font-bold">{boardName}</h1>
         </div>
 
         <div className="text-muted flex items-center gap-3">

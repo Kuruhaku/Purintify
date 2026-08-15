@@ -3,6 +3,7 @@ import { useBoard } from "../hooks/useProjectQueries";
 import BoardColumn from "../components/Board/BoardColumn";
 import BoardTask from "../components/Board/BoardTask";
 import { issuesByStatus } from "../data/ApiFetch";
+import IssueForm from "../components/Board/IssueForm";
 
 export default function Dashboard() {
   const { projectId, boardId } = useParams();
@@ -69,6 +70,10 @@ export default function Dashboard() {
       </div>
 
       <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
+
+      <div>
+        <IssueForm />
+      </div>
 
       {selectedIssueId && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeIssue}>

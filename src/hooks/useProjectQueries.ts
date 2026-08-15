@@ -1,10 +1,43 @@
-import { useQuery } from "@tanstack/react-query";
-import { getBoard, getSummary, getBacklog, getProjects, getIssue } from "../data/ApiFetch";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  getBoard,
+  getSummary,
+  getBacklog,
+  getProjects,
+  getIssue,
+  getUser,
+  getSprint,
+  getTeams,
+  updateSpecificIssue,
+  createIssue,
+} from "../data/ApiFetch";
+import type { IssueFormVal } from "../types/Index";
 
 export function useProjects() {
   return useQuery({
     queryKey: ["project"],
     queryFn: () => getProjects(),
+  });
+}
+
+export function useUserChoices() {
+  return useQuery({
+    queryKey: ["projectUsers"],
+    queryFn: () => getUser(),
+  });
+}
+
+export function useSprint() {
+  return useQuery({
+    queryKey: ["sprint"],
+    queryFn: () => getSprint(),
+  });
+}
+
+export function useTeams() {
+  return useQuery({
+    queryKey: ["team"],
+    queryFn: () => getTeams(),
   });
 }
 
@@ -34,5 +67,27 @@ export function useIssue(projectId: number, boardId: number, issueId: number) {
     queryKey: ["issue", projectId, boardId, issueId],
     queryFn: () => getIssue(projectId, boardId, issueId),
     enabled: !!issueId,
+  });
+}
+
+export function useCreateIssue(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: IssueFormVal) => createIssue(projectId, boardId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+    },
+  });
+}
+
+export function useUpdateIssue(projectId: number, boardId: number, issueId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: IssueFormVal) => updateSpecificIssue(projectId, boardId, issueId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["issue", projectId, boardId, issueId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
   });
 }
