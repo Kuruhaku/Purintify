@@ -1,7 +1,17 @@
 import { CheckSquare, Bookmark, GitFork, Zap, type LucideIcon, TriangleAlert, User } from "lucide-react";
-import type { IssuesSummary } from "../../types/Index";
+import type { BacklogIssue } from "../../types/Index";
 
-export default function IssueRow({ id, title, type, status, estimate, priority, dueDateFlag, dueDate, assignee }: IssuesSummary) {
+export default function IssueRow({
+  issueKey,
+  title,
+  issueType,
+  status,
+  storyPoint,
+  priority,
+  dueDate,
+  assignee,
+  avatarColor,
+}: BacklogIssue) {
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
@@ -10,10 +20,10 @@ export default function IssueRow({ id, title, type, status, estimate, priority, 
   };
 
   const StatusType: Record<string, { bg: string }> = {
-    "TO DO": { bg: "bg-timeline-thinking/50" },
-    "IN PROGRESS": { bg: "bg-timeline-read/50" },
-    "IN REVIEW": { bg: "bg-timeline-done/50" },
-    DONE: { bg: "bg-semantic-success/50" },
+    ToDo: { bg: "bg-timeline-thinking/50" },
+    InProgress: { bg: "bg-timeline-read/50" },
+    InReview: { bg: "bg-timeline-done/50" },
+    Done: { bg: "bg-semantic-success/50" },
   };
 
   const PriorityStyle: Record<string, { bg: string }> = {
@@ -24,8 +34,8 @@ export default function IssueRow({ id, title, type, status, estimate, priority, 
     Highest: { bg: "bg-semantic-error/30" },
   };
 
-  const { icon: Icon, color } = IconType[type] ?? {};
-  const statusStyle = StatusType[status] ?? StatusType["TO DO"];
+  const { icon: Icon, color } = IconType[issueType] ?? {};
+  const statusStyle = StatusType[status] ?? StatusType["ToDo"];
   const priorityStyle = PriorityStyle[priority] ?? PriorityStyle["Low"];
 
   return (
@@ -33,14 +43,14 @@ export default function IssueRow({ id, title, type, status, estimate, priority, 
       <div className="flex gap-6">
         <div className="flex items-center justify-center gap-4">
           {Icon && <Icon size={18} style={{ color }} />}
-          <span className="text-body-sm text-muted">{id}</span>
+          <span className="text-body-sm text-muted">{issueKey}</span>
         </div>
 
         <h1 className="text-title-sm bg-time text-ink font-medium uppercase">{title}</h1>
       </div>
 
       <div className="flex items-center justify-center gap-10">
-        {dueDateFlag && dueDate && (
+        {dueDate && (
           <div className="border-semantic-error text-semantic-error text-body-sm flex items-center gap-1 rounded-md border px-2 py-1">
             <TriangleAlert size={14} /> {dueDate}
           </div>
@@ -48,8 +58,8 @@ export default function IssueRow({ id, title, type, status, estimate, priority, 
 
         <div className={`${statusStyle.bg} text-ink text-body-sm w-30 rounded-md px-2 py-2 text-center font-bold`}>{status}</div>
 
-        {estimate != null ? (
-          <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{estimate}</div>
+        {storyPoint != null ? (
+          <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{storyPoint}</div>
         ) : (
           <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">-</div>
         )}
@@ -61,9 +71,9 @@ export default function IssueRow({ id, title, type, status, estimate, priority, 
         {assignee ? (
           <div
             className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
-            style={{ backgroundColor: assignee.avatarColor }}
+            style={{ backgroundColor: avatarColor }}
           >
-            {assignee.initials}
+            {assignee}
           </div>
         ) : (
           <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">

@@ -1,4 +1,15 @@
-import type { BoardIssue, BacklogSprint, ProjectSummary, ProjectList, BoardColumns, TaskIssue } from "../types/Index";
+import type {
+  BoardIssue,
+  BacklogSprint,
+  ProjectSummary,
+  ProjectList,
+  BoardColumns,
+  TaskIssue,
+  IssueFormVal,
+  UserRef,
+  AllSprints,
+  AllTeams,
+} from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
 
@@ -12,8 +23,44 @@ async function apiFetch<T>(path: string): Promise<T | null> {
   return data as T;
 }
 
+async function apiPut<T>(path: string, data: unknown): Promise<T | null> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) throw new Error(`PUT ${path} failed: ${res.status}`);
+  if (res.status === 204) return null;
+
+  return res.json() as Promise<T>;
+}
+
+async function apiPost<T>(path: string, data: unknown): Promise<T | null> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) return null;
+  return res.json() as Promise<T>;
+}
+
 export function getProjects() {
   return apiFetch<ProjectList[]>(`/Project`);
+}
+
+export function getUser() {
+  return apiFetch<UserRef[]>(`/Project/user`);
+}
+
+export function getSprint() {
+  return apiFetch<AllSprints[]>(`/Project/sprint`);
+}
+
+export function getTeams() {
+  return apiFetch<AllTeams[]>(`/Project/team`);
 }
 
 export function getBoard(projectId: number, boardId: number) {
@@ -39,4 +86,12 @@ export function issuesByStatus(issues: BoardIssue[]): BoardColumns {
     inReview: issues.filter((i) => i.status === "InReview"),
     done: issues.filter((i) => i.status === "Done"),
   };
+}
+
+export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
+  return apiPost(`/Projects/${projectId}/Board/${boardId}`, data);
+}
+
+export function updateSpecificIssue(projectId: number, boardId: number, issueId: number, data: IssueFormVal) {
+  return apiPut<null>(`/Projects/${projectId}/Board/${boardId}/${issueId}`, data);
 }
