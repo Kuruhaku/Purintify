@@ -143,8 +143,8 @@ export interface IssueFormVal {
   status: IssueStatus;
   priority: IssuePriority | null;
   parentId: number | null;
-  dueDate: string | null;
-  startDate: string | null;
+  dueDate: string | date | null;
+  startDate: string | date | null;
   reporterId: number | null;
   assigneeId: number | null;
   teamId: number | null;

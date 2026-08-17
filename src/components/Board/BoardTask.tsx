@@ -24,6 +24,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
   }
 
   function handleUpdate(data: IssueFormVal) {
+    console.log("submitting:", data);
     updateIssue.mutate(data, { onSuccess: onClose });
   }
 
@@ -36,8 +37,8 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     parentId: null,
     dueDate: issue.dueDate,
     startDate: issue.startDate,
-    reporterId: issue.reporter,
-    assigneeId: issue.assignee,
+    reporterId: issue.reporterId,
+    assigneeId: issue.assigneeId,
     teamId: issue.teamId,
     sprintId: issue.sprintId,
     storyPoints: issue.storyPoints,
@@ -59,7 +60,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
         </button>
       </div>
 
-      <IssueForm defaultValues={defaultValues} onSubmit={handleUpdate} submuitLabel="Save Changes">
+      <IssueForm defaultValues={defaultValues} onSubmit={handleUpdate} submitLabel="Save Changes">
         <div className="subtask mt-6">
           <SubtasksSections subtask={issue.subTasks} />
         </div>

@@ -1,9 +1,6 @@
 import { useParams } from "react-router";
 import BacklogCard from "../components/Backlog/BacklogCard";
-import { getSprintWithIssues } from "../data/selectors";
 import { useBacklog } from "../hooks/useProjectQueries";
-const getSprintIssues = getSprintWithIssues("p1");
-console.log(getSprintIssues);
 
 export default function Backlog() {
   const { projectId, boardId } = useParams();

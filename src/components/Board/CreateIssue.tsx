@@ -1,0 +1,55 @@
+import { useCreateIssue } from "../../hooks/useProjectQueries";
+import type { IssueFormVal } from "../../types/Index";
+import IssueForm from "./IssueForm";
+import { X } from "lucide-react";
+import SubtasksSections from "./SubtaskSection";
+
+interface createIssueProps {
+  projectId: number;
+  boardId: number;
+  onClose: () => void;
+}
+
+const emptyDefaults: IssueFormVal = {
+  title: "",
+  description: "",
+  issueType: "Task",
+  status: "Todo",
+  priority: null,
+  parentId: null,
+  dueDate: null,
+  startDate: null,
+  reporterId: null,
+  assigneeId: null,
+  teamId: null,
+  sprintId: null,
+  storyPoints: null,
+};
+
+export default function CreateIssue({ projectId, boardId, onClose }: createIssueProps) {
+  const createIssue = useCreateIssue(projectId, boardId);
+
+  function handleCreate(data: IssueFormVal) {
+    createIssue.mutate(data, { onSuccess: onClose });
+  }
+
+  return (
+    <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">
+      <div className="ticket-Header flex flex-row items-center justify-between">
+        <h1>Create New Issue</h1>
+        <button
+          onClick={onClose}
+          className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal"
+        >
+          <X size={18} />
+        </button>
+      </div>
+
+      <IssueForm defaultValues={emptyDefaults} onSubmit={handleCreate} submitLabel="Create issue">
+        <div className="subtask mt-6">
+          <SubtasksSections subtask={null} />
+        </div>
+      </IssueForm>
+    </div>
+  );
+}

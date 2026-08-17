@@ -3,12 +3,13 @@ import { useBoard } from "../hooks/useProjectQueries";
 import BoardColumn from "../components/Board/BoardColumn";
 import BoardTask from "../components/Board/BoardTask";
 import { issuesByStatus } from "../data/ApiFetch";
-import IssueForm from "../components/Board/IssueForm";
+import CreateIssue from "../components/Board/CreateIssue";
 
 export default function Dashboard() {
   const { projectId, boardId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedIssueId = searchParams.get("task");
+  const isCreateOpen = searchParams.get("create") === "true";
   const { data: issues, isLoading, error } = useBoard(Number(projectId), Number(boardId));
 
   if (isLoading) {
@@ -47,6 +48,18 @@ export default function Dashboard() {
       return prev;
     });
 
+  const openCreate = () =>
+    setSearchParams((prev) => {
+      prev.set("create", "true");
+      return prev;
+    });
+
+  const closeCreate = () =>
+    setSearchParams((prev) => {
+      prev.delete("create");
+      return prev;
+    });
+
   const columns = issuesByStatus(issues);
   console.log(columns);
 
@@ -62,6 +75,9 @@ export default function Dashboard() {
         <div className="query-leftside flex flex-row items-center gap-10">
           <input className="text-input" type="text" />
           <button className="text-input flex items-center">Filter</button>
+          <button onClick={openCreate} className="text-input flex items-center">
+            Create Issue
+          </button>
         </div>
 
         <div className="query-rightside flex flex-row gap-4">
@@ -71,9 +87,13 @@ export default function Dashboard() {
 
       <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
 
-      <div>
-        <IssueForm />
-      </div>
+      {isCreateOpen && (
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeCreate}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <CreateIssue projectId={Number(projectId)} boardId={Number(boardId)} onClose={closeCreate} />
+          </div>
+        </div>
+      )}
 
       {selectedIssueId && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeIssue}>

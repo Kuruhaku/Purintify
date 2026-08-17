@@ -5,7 +5,7 @@ import { useSprint, useTeams, useUserChoices } from "../../hooks/useProjectQueri
 interface IssueFormProps {
   defaultValues: IssueFormVal;
   onSubmit: (data: IssueFormVal) => void;
-  submuitLabel: string;
+  submitLabel: string;
   children?: React.ReactNode;
 }
 
@@ -18,7 +18,7 @@ function FormRow({ label, children }: { label: string; children: React.ReactNode
   );
 }
 
-export default function IssueForm({ defaultValues, onSubmit, submuitLabel, children }: IssueFormProps) {
+export default function IssueForm({ defaultValues, onSubmit, submitLabel, children }: IssueFormProps) {
   const { data: users } = useUserChoices();
   const { data: sprints } = useSprint();
   const { data: teams } = useTeams();
@@ -155,7 +155,7 @@ export default function IssueForm({ defaultValues, onSubmit, submuitLabel, child
           disabled={!isDirty || isSubmitting}
           className="bg-primary rounded-mb px-4 py-2 text-white disabled:opacity-50"
         >
-          {submuitLabel}
+          {submitLabel}
         </button>
       </div>
     </form>
