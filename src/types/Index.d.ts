@@ -54,7 +54,8 @@ export interface TaskIssue {
 }
 
 export interface BoardIssue {
-  assignee: string | null;
+  assigneeName: string | null;
+  assigneeInitials: string | null;
   avatarColor: string;
   dueDate: string | null;
   id: number;

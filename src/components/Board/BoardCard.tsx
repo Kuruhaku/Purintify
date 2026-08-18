@@ -43,12 +43,12 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
               <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">-</div>
             )}
 
-            {data.assignee ? (
+            {data.assigneeInitials ? (
               <div
                 className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
                 style={{ backgroundColor: data.avatarColor }}
               >
-                {data.assignee}
+                {data.assigneeInitials}
               </div>
             ) : (
               <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">
