@@ -4,7 +4,7 @@ interface SubtaskSectionProps {
   subtask: SubtaskIssue[] | null | undefined;
 }
 
-function SubtaskRow({ issueKey, title, priority, assignee, status, avatarColor }: SubtaskIssue) {
+function SubtaskRow({ issueKey, title, priority, assigneeInitials, status, avatarColor }: SubtaskIssue) {
   return (
     <tr className="border-hairline border-b last:border-b-0">
       <td className="px-2 py-2.5">
@@ -24,7 +24,7 @@ function SubtaskRow({ issueKey, title, priority, assignee, status, avatarColor }
           className="text-body flex h-5.5 w-5.5 items-center justify-center rounded-full text-[10px] font-semibold"
           style={{ backgroundColor: avatarColor }}
         >
-          {assignee}
+          {assigneeInitials}
         </div>
       </td>
 

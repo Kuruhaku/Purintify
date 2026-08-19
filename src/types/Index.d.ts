@@ -72,7 +72,8 @@ export interface SubtaskIssue {
   title: string;
   status: string;
   priority: string;
-  assignee: string;
+  assigneeName: string;
+  assigneeInitials: string;
   avatarColor: string;
 }
 
@@ -82,8 +83,8 @@ export interface BacklogIssue {
   title: string;
   status: IssueStatus;
   priority: IssuePriority;
-  reporter: string;
-  assignee: string;
+  assigneeName: string;
+  assigneeInitials: string;
   avatarColor: string;
   team: string | null;
   sprintName: string;
@@ -119,6 +120,7 @@ export interface WorkTypeBreakdown {
 
 export interface TeamWorkload {
   name: string;
+  initials: string;
   percentage: number;
   fill: string;
 }

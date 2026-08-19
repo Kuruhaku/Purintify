@@ -9,11 +9,25 @@ interface IssueFormProps {
   children?: React.ReactNode;
 }
 
-function FormRow({ label, children }: { label: string; children: React.ReactNode }) {
+interface FormRowParam {
+  label: string;
+  required?: boolean;
+  children: React.ReactNode;
+}
+
+const FormDesign =
+  "detail-input w-35 min-w-0 rounded-md border border-hairline bg-canvas-soft p-2 " +
+  "font-body text-body-sm text-ink outline-none transition-colors " +
+  "hover:border-hairline-strong focus:border-primary focus:ring-1 focus:ring-primary/30";
+
+function FormRow({ label, required, children }: FormRowParam) {
   return (
-    <div className="border-hairline flex items-center justify-between gap-4 border-b py-2.5 last:border-b-0">
-      <span className="text-body-sm text-muted shrink-0">{label}</span>
-      {children}
+    <div className="border-hairline flex items-center gap-4 border-b py-2">
+      <span className="text-body-sm text-muted shrink-0">
+        {required && <span className="text-danger ml-0.5">*</span>}
+        {label}
+      </span>
+      <div className="flex flex-1 justify-end">{children}</div>
     </div>
   );
 }
@@ -31,8 +45,8 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <div className="mt-10 flex gap-10">
-        <div className="flex-2">
+      <div className="mt-10 flex flex-col gap-10 lg:flex-row">
+        <div className="min-w-0 flex-2">
           <div>
             <input
               {...register("title")}
@@ -43,20 +57,22 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
 
           <div className="mt-6">
             <h2 className="font-body text-title-sm text-ink mb-2 font-medium">Description:</h2>
-            <input
+            <textarea
               {...register("description")}
-              className="font-body text-body-md text-body placeholder-muted bg-canvas-soft border-hairline focus:border-hairline-strong w-full rounded-md border px-3 py-2 outline-none"
+              rows={5}
+              placeholder="Add a description"
+              className="font-body text-body-md text-body placeholder-muted bg-canvas-soft border-hairline focus:border-hairline-strong w-full resize-none rounded-md border px-3 py-3 outline-none"
             />
           </div>
 
           {children}
         </div>
 
-        <div className="flex-1">
-          <div className="details border-hairline bg-surface-card mt-4 rounded-lg border p-5">
+        <div className="flex-1 lg:max-w-90">
+          <div className="details border-hairline bg-surface-card rounded-lg border p-5">
             <h2 className="font-body text-title-sm text-ink mb-1 font-medium">Details</h2>
             <FormRow label="Assignee">
-              <select {...register("assigneeId")}>
+              <select {...register("assigneeId")} className={FormDesign}>
                 <option value={""}>Unassigned</option>
                 {users?.map((user) => (
                   <option key={user.id} value={user.id}>
@@ -67,7 +83,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Priority">
-              <select {...register("priority")}>
+              <select {...register("priority")} className={FormDesign}>
                 <option value="">None</option>
                 <option value="Lowest">Lowest</option>
                 <option value="Low">Low</option>
@@ -78,7 +94,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Status">
-              <select {...register("status")}>
+              <select {...register("status")} className={FormDesign}>
                 <option value="Todo">Todo</option>
                 <option value="InProgress">In Progress</option>
                 <option value="InReview">In Review</option>
@@ -87,15 +103,15 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Parent">
-              <input {...register("parentId")} className="detail-input" />
+              <input {...register("parentId")} placeholder="None" className={FormDesign} />
             </FormRow>
 
             <FormRow label="Due date">
-              <input type="date" {...register("dueDate")} />
+              <input type="date" {...register("dueDate")} className={FormDesign} />
             </FormRow>
 
             <FormRow label="Labels">
-              <select {...register("issueType")}>
+              <select {...register("issueType")} className={FormDesign}>
                 <option value="">None</option>
                 <option value="Epic">Epic</option>
                 <option value="Story">Story</option>
@@ -106,11 +122,11 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Start date">
-              <input type="date" {...register("startDate")} />
+              <input type="date" {...register("startDate")} className={FormDesign} />
             </FormRow>
 
             <FormRow label="Team">
-              <select {...register("teamId")}>
+              <select {...register("teamId")} className={FormDesign}>
                 <option value={""}>Unassigned</option>
                 {teams?.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -121,7 +137,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Sprint">
-              <select {...register("sprintId", { required: "Sprint is required" })}>
+              <select {...register("sprintId", { required: "Sprint is required" })} className={FormDesign}>
                 <option value="">Unassigned</option>
                 {sprints?.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -131,12 +147,12 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
               </select>
             </FormRow>
 
-            <FormRow label="Story point estimate">
-              <input type="number" {...register("storyPoints", { valueAsNumber: true })} className="detail-input" />
+            <FormRow label="Points">
+              <input type="number" {...register("storyPoints", { valueAsNumber: true })} className={FormDesign} />
             </FormRow>
 
             <FormRow label="Reporter">
-              <select {...register("reporterId")}>
+              <select {...register("reporterId")} className={FormDesign}>
                 <option value={""}>Unassigned</option>
                 {users?.map((user) => (
                   <option key={user.id} value={user.id}>
@@ -153,7 +169,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
         <button
           type="submit"
           disabled={!isDirty || isSubmitting}
-          className="bg-primary rounded-mb px-4 py-2 text-white disabled:opacity-50"
+          className="bg-primary hover:bg-primary/90 rounded-mb rounded px-4 py-2 font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitLabel}
         </button>

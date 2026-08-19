@@ -47,7 +47,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
   console.log(defaultValues);
 
   return (
-    <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">
+    <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border px-10 py-5">
       <div className="ticket-Header flex flex-row items-center justify-between">
         <h1>
           {issue.id} / {issue.issueKey}
