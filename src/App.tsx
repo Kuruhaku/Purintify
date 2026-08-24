@@ -4,8 +4,8 @@ import ProjectPicker from "./routes/ProjectPicker";
 import Summary from "./routes/Summary";
 import Backlog from "./routes/Backlog";
 import ProjectLayout from "./layouts/ProjectLayout";
-
 import AppLayout from "./layouts/AppLayout";
+import BoardPicker from "./routes/BoardPicker";
 
 export default function App() {
   return (
@@ -14,6 +14,7 @@ export default function App() {
         <Route path="/" element={<Navigate to="/project" replace />}></Route>
         <Route element={<AppLayout></AppLayout>}>
           <Route path="/project" element={<ProjectPicker />} />
+          <Route path="/project/:projectId/board" element={<BoardPicker />} />
           <Route path="/project/:projectId" element={<ProjectLayout />}>
             <Route path="summary/:boardId" element={<Summary />} />
             <Route path="backlog/:boardId" element={<Backlog />} />

@@ -9,7 +9,7 @@ export default function IssueRow({
   storyPoint,
   priority,
   dueDate,
-  assignee,
+  assigneeInitials,
   avatarColor,
 }: BacklogIssue) {
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
@@ -50,11 +50,22 @@ export default function IssueRow({
       </div>
 
       <div className="flex items-center justify-center gap-10">
-        {dueDate && (
-          <div className="border-semantic-error text-semantic-error text-body-sm flex items-center gap-1 rounded-md border px-2 py-1">
-            <TriangleAlert size={14} /> {dueDate}
-          </div>
-        )}
+        {dueDate &&
+          (() => {
+            const daysLeft = Math.round((new Date(dueDate).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000);
+            const isWarning = daysLeft <= 3; // covers overdue too, since negative numbers are also <= 3
+
+            return (
+              <div
+                className={`text-body-sm flex items-center gap-1 rounded-md border px-2 py-1 ${
+                  isWarning ? "border-semantic-error text-semantic-error" : "border-hairline text-muted"
+                }`}
+              >
+                {isWarning && <TriangleAlert size={14} />}
+                {daysLeft < 0 ? `Overdue by ${Math.abs(daysLeft)}d` : daysLeft === 0 ? "Due today" : `${daysLeft}d left`}
+              </div>
+            );
+          })()}
 
         <div className={`${statusStyle.bg} text-ink text-body-sm w-30 rounded-md px-2 py-2 text-center font-bold`}>{status}</div>
 
@@ -68,12 +79,12 @@ export default function IssueRow({
           {priority}
         </div>
 
-        {assignee ? (
+        {assigneeInitials ? (
           <div
             className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
             style={{ backgroundColor: avatarColor }}
           >
-            {assignee}
+            {assigneeInitials}
           </div>
         ) : (
           <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">

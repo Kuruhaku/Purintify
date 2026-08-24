@@ -9,6 +9,7 @@ import type {
   UserRef,
   AllSprints,
   AllTeams,
+  GetAllBoard,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -52,15 +53,19 @@ export function getProjects() {
 }
 
 export function getUser() {
-  return apiFetch<UserRef[]>(`/Project/user`);
+  return apiFetch<UserRef[]>(`/Project/User`);
 }
 
 export function getSprint() {
-  return apiFetch<AllSprints[]>(`/Project/sprint`);
+  return apiFetch<AllSprints[]>(`/Project/Sprint`);
 }
 
 export function getTeams() {
-  return apiFetch<AllTeams[]>(`/Project/team`);
+  return apiFetch<AllTeams[]>(`/Project/Team`);
+}
+
+export function getAllBoard(projectId: number) {
+  return apiFetch<GetAllBoard[]>(`/Projects/${projectId}/Board`);
 }
 
 export function getBoard(projectId: number, boardId: number) {

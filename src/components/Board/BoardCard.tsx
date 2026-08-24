@@ -21,14 +21,23 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
       <div onClick={onClick} className="card-container card-feature flex flex-col gap-3 rounded-lg p-4">
         <h1 className="text-body-md text-ink font-medium">{data.title}</h1>
 
-        {data.dueDate ? (
-          <div className="error-container text-semantic-error text-caption flex w-fit items-center gap-1.5 rounded-md border px-2 py-1">
-            <TriangleAlert size={13} />
-            {data.dueDate}
-          </div>
-        ) : (
-          <span className="invisible py-2"></span>
-        )}
+        {data.dueDate &&
+          (() => {
+            const daysLeft = Math.round(
+              (new Date(data.dueDate).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000,
+            );
+            const isWarning = daysLeft <= 3;
+            return (
+              <div
+                className={`text-body-sm flex items-center gap-1 rounded-md border px-2 py-1 ${
+                  isWarning ? "border-semantic-error text-semantic-error" : "border-hairline text-muted"
+                }`}
+              >
+                {isWarning && <TriangleAlert size={14} />}
+                {daysLeft < 0 ? `Overdue by ${Math.abs(daysLeft)}d` : daysLeft === 0 ? "Due today" : `${daysLeft}d left`}
+              </div>
+            );
+          })()}
 
         <div className="card-subtags-container flex flex-row justify-between">
           <div className="flex items-center gap-2">
@@ -43,12 +52,12 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
               <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">-</div>
             )}
 
-            {data.assignee ? (
+            {data.assigneeInitials ? (
               <div
                 className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
                 style={{ backgroundColor: data.avatarColor }}
               >
-                {data.assignee}
+                {data.assigneeInitials}
               </div>
             ) : (
               <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">

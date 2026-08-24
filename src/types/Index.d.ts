@@ -53,8 +53,17 @@ export interface TaskIssue {
   sprintId: number | null;
 }
 
+export interface GetAllBoard {
+  id: number;
+  projectId: number;
+  name: string;
+  boardType: string;
+  createdAt: string;
+}
+
 export interface BoardIssue {
-  assignee: string | null;
+  assigneeName: string | null;
+  assigneeInitials: string | null;
   avatarColor: string;
   dueDate: string | null;
   id: number;
@@ -71,7 +80,8 @@ export interface SubtaskIssue {
   title: string;
   status: string;
   priority: string;
-  assignee: string;
+  assigneeName: string;
+  assigneeInitials: string;
   avatarColor: string;
 }
 
@@ -81,8 +91,8 @@ export interface BacklogIssue {
   title: string;
   status: IssueStatus;
   priority: IssuePriority;
-  reporter: string;
-  assignee: string;
+  assigneeName: string;
+  assigneeInitials: string;
   avatarColor: string;
   team: string | null;
   sprintName: string;
@@ -118,6 +128,7 @@ export interface WorkTypeBreakdown {
 
 export interface TeamWorkload {
   name: string;
+  initials: string;
   percentage: number;
   fill: string;
 }

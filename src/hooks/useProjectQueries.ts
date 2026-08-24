@@ -10,6 +10,7 @@ import {
   getTeams,
   updateSpecificIssue,
   createIssue,
+  getAllBoard,
 } from "../data/ApiFetch";
 import type { IssueFormVal } from "../types/Index";
 
@@ -38,6 +39,13 @@ export function useTeams() {
   return useQuery({
     queryKey: ["team"],
     queryFn: () => getTeams(),
+  });
+}
+
+export function useGetBoards(projectId: number) {
+  return useQuery({
+    queryKey: ["boards", projectId],
+    queryFn: () => getAllBoard(projectId),
   });
 }
 
