@@ -43,7 +43,7 @@ export default function ProjectPicker() {
               <p className="font-medium">{project.name}</p>
 
               {firstBoard ? (
-                <Link to={`/project/${project.id}/board/${firstBoard.id}`} className="text-primary text-body-sm">
+                <Link to={`/project/${project.id}/board`} className="text-primary text-body-sm">
                   Open board →
                 </Link>
               ) : (

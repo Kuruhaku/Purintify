@@ -53,6 +53,14 @@ export interface TaskIssue {
   sprintId: number | null;
 }
 
+export interface GetAllBoard {
+  id: number;
+  projectId: number;
+  name: string;
+  boardType: string;
+  createdAt: string;
+}
+
 export interface BoardIssue {
   assigneeName: string | null;
   assigneeInitials: string | null;

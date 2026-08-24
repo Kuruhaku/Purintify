@@ -6,7 +6,7 @@ import { CircleCheck } from "lucide-react";
 import TeamBarChart from "../components/Summary/TeamBarChart";
 import { useParams } from "react-router";
 import { useSummary } from "../hooks/useProjectQueries";
-import { getSummarySprint } from "../data/selectors";
+import { getSummarySprint } from "../assets/selectors";
 
 const sprintSummary = getSummarySprint();
 console.log(sprintSummary);
