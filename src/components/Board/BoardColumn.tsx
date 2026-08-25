@@ -8,11 +8,10 @@ interface BoardColumnProps {
 }
 
 export default function BoardColumn({ title, data, onCardClick }: BoardColumnProps) {
-  console.log(data);
   const dataCard = data.map((issue) => <BoardCard key={issue.id} data={issue} onClick={() => onCardClick(issue.id)} />);
 
   return (
-    <div className="dashboard-column bg-surface-card/40 flex w-1/4 flex-col gap-4 rounded-2xl p-3">
+    <div className="dashboard-column bg-surface-card/40 flex min-h-100 w-1/4 flex-col gap-4 rounded-2xl p-3">
       <div className="column-header bg-">
         <h1>{title}</h1>
       </div>

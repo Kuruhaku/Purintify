@@ -68,7 +68,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
           {children}
         </div>
 
-        <div className="flex-1 lg:max-w-90">
+        <div className="flex-1 lg:max-w-72">
           <div className="details border-hairline bg-surface-card rounded-lg border p-5">
             <h2 className="font-body text-title-sm text-ink mb-1 font-medium">Details</h2>
             <FormRow label="Assignee">
@@ -169,7 +169,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
         <button
           type="submit"
           disabled={!isDirty || isSubmitting}
-          className="bg-primary hover:bg-primary/90 rounded-mb rounded px-4 py-2 font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary hover:bg-primary/90 rounded-mb rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitLabel}
         </button>

@@ -34,7 +34,7 @@ export default function CreateIssue({ projectId, boardId, onClose }: createIssue
   }
 
   return (
-    <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">
+    <div className="bg-canvas border-hairline max-h-[85vh] w-full max-w-7xl overflow-y-auto rounded-lg border p-10">
       <div className="ticket-Header flex flex-row items-center justify-between">
         <h1>Create New Issue</h1>
         <button

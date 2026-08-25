@@ -62,6 +62,7 @@ export interface GetAllBoard {
 }
 
 export interface BoardIssue {
+  assigneeId: number;
   assigneeName: string | null;
   assigneeInitials: string | null;
   avatarColor: string;

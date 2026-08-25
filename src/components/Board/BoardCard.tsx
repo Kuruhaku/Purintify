@@ -12,8 +12,6 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
     Subtask: { icon: GitFork, color: "#B48CE0" },
     Epic: { icon: Zap, color: "#8B5CF6" },
   };
-  console.log(data);
-
   const { icon: Icon, color } = IconType[data.issueType] ?? {};
 
   return (

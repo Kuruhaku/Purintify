@@ -1,16 +1,30 @@
 import { useParams, useSearchParams } from "react-router";
-import { useBoard } from "../hooks/useProjectQueries";
+import { useBoard, useUserChoices } from "../hooks/useProjectQueries";
 import BoardColumn from "../components/Board/BoardColumn";
 import BoardTask from "../components/Board/BoardTask";
 import { issuesByStatus } from "../data/ApiFetch";
 import CreateIssue from "../components/Board/CreateIssue";
+import { useState } from "react";
+import type { IssueStatus, IssueType } from "../types/Index";
+import FilterPopOver from "../components/Board/FilterPopover";
+
+interface BoardFilters {
+  issueType: IssueType[];
+  status: IssueStatus[];
+  assigneeId: number[];
+}
 
 export default function Dashboard() {
+  const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
+  const [search, setSearch] = useState("");
+  const [filter, setFilters] = useState<BoardFilters>(emptyFilters);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const { projectId, boardId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedIssueId = searchParams.get("task");
   const isCreateOpen = searchParams.get("create") === "true";
   const { data: issues, isLoading, error } = useBoard(Number(projectId), Number(boardId));
+  const { data: user } = useUserChoices();
 
   if (isLoading) {
     return (
@@ -60,7 +74,25 @@ export default function Dashboard() {
       return prev;
     });
 
-  const columns = issuesByStatus(issues);
+  const filterIssue = issues.filter((i) => {
+    const matchSearch = i.title.toLowerCase().includes(search.toLowerCase());
+    const matchType = filter.issueType.length === 0 || filter.issueType.includes(i.issueType);
+    const matchStatus = filter.status.length === 0 || filter.status.includes(i.status);
+    const matchAssignee = filter.assigneeId.length === 0 || filter.assigneeId.includes(i.assigneeId ?? -1);
+
+    return matchSearch && matchType && matchStatus && matchAssignee;
+  });
+
+  const columns = issuesByStatus(filterIssue);
+
+  function toggleFilter<K extends keyof BoardFilters>(key: K, value: BoardFilters[K][number]) {
+    setFilters((prev) => {
+      const current = prev[key] as BoardFilters[K][number][];
+      const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+      return { ...prev, [key]: next };
+    });
+  }
+
   console.log(columns);
 
   const generateBoardColumn = Object.entries(columns).map(([status, issues]) => (
@@ -73,15 +105,26 @@ export default function Dashboard() {
     >
       <div className="dashboard-query flex flex-row items-center justify-between">
         <div className="query-leftside flex flex-row items-center gap-10">
-          <input className="text-input" type="text" />
-          <button className="text-input flex items-center">Filter</button>
-          <button onClick={openCreate} className="text-input flex items-center">
+          <input className="text-input" value={search} type="text" onChange={(e) => setSearch(e.target.value)} />
+          <div className="relative">
+            <button onClick={() => setIsFilterOpen((prev) => !prev)} className="btn-secondary flex items-center">
+              Filter
+            </button>
+
+            {isFilterOpen && (
+              <div className="absolute top-full z-10 mt-2">
+                <FilterPopOver filter={filter} onToggle={toggleFilter} onClear={() => setFilters(emptyFilters)} users={user} />
+              </div>
+            )}
+          </div>
+
+          <button onClick={openCreate} className="btn-secondary flex items-center">
             Create Issue
           </button>
         </div>
 
         <div className="query-rightside flex flex-row gap-4">
-          <button className="text-input flex items-center">Complete Sprint</button>
+          <button className="btn-primary flex items-center">Complete Sprint</button>
         </div>
       </div>
 
