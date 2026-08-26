@@ -10,6 +10,7 @@ import type {
   AllSprints,
   AllTeams,
   GetAllBoard,
+  ParentIssueOption,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -91,6 +92,12 @@ export function issuesByStatus(issues: BoardIssue[]): BoardColumns {
     inReview: issues.filter((i) => i.status === "InReview"),
     done: issues.filter((i) => i.status === "Done"),
   };
+}
+
+export function getIssuesByType(projectId: number, types: string[]) {
+  if (types.length === 0) return Promise.resolve([]);
+  const qs = types.map((t) => `types=${t}`).join("&");
+  return apiFetch<ParentIssueOption[]>(`/Projects/${projectId}/Board/Issues?${qs}`);
 }
 
 export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {

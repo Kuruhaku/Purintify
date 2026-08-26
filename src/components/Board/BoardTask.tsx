@@ -34,7 +34,9 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     issueType: issue.issueType,
     status: issue.status,
     priority: issue.priority,
-    parentId: null,
+    parentId: issue.parentId,
+    parentIssueKey: issue.parentIssueKey,
+    parentTitle: issue.parentTitle,
     dueDate: issue.dueDate,
     startDate: issue.startDate,
     reporterId: issue.reporterId,
@@ -58,7 +60,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
         </button>
       </div>
 
-      <IssueForm defaultValues={defaultValues} onSubmit={handleUpdate} submitLabel="Save Changes">
+      <IssueForm defaultValues={defaultValues} onSubmit={handleUpdate} submitLabel="Save Changes" projectId={projectId}>
         <div className="subtask mt-6">
           <SubtasksSections subtask={issue.subTasks} />
         </div>

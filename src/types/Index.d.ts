@@ -46,6 +46,9 @@ export interface TaskIssue {
   reporter: string | null;
   team: string | null;
   sprint: string;
+  parentId: number | null;
+  parentIssueKey: string | null;
+  parentTitle: string | null;
   subTasks: SubtaskIssue[];
   reporterId: number | null;
   assigneeId: number | null;
@@ -155,11 +158,21 @@ export interface IssueFormVal {
   status: IssueStatus;
   priority: IssuePriority | null;
   parentId: number | null;
+  parentIssueKey: string | null;
+  parentTitle: string | null;
   dueDate: string | date | null;
   startDate: string | date | null;
   reporterId: number | null;
   assigneeId: number | null;
   teamId: number | null;
   sprintId: number | null;
+
   storyPoints: number | null;
+}
+
+export interface ParentIssueOption {
+  id: number;
+  issueKey: string;
+  title: string;
+  issueType: IssueType;
 }

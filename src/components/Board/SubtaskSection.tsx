@@ -1,4 +1,4 @@
-import { Link2, List, MoreHorizontal, Plus } from "lucide-react";
+import { Link2 } from "lucide-react";
 import type { SubtaskIssue } from "../../types/Index";
 interface SubtaskSectionProps {
   subtask: SubtaskIssue[] | null | undefined;
@@ -47,17 +47,6 @@ export default function SubtasksSections({ subtask }: SubtaskSectionProps) {
     <section className="bg-surface-card border-hairline rounded-lg border p-5">
       <header className="mb-3 flex items-center justify-between">
         <p className="text-ink text-[15px] font-semibold">Sub Tasks</p>
-        <div className="text-muted flex items-center gap-3">
-          <button className="hover:text-ink">
-            <MoreHorizontal size={18} />
-          </button>
-          <button className="hover:text-ink">
-            <List size={18} />
-          </button>
-          <button className="hover:text-ink">
-            <Plus size={18} />
-          </button>
-        </div>
       </header>
 
       <div className="mb-3.5 flex items-center gap-2.5">

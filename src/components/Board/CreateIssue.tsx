@@ -17,6 +17,8 @@ const emptyDefaults: IssueFormVal = {
   status: "Todo",
   priority: null,
   parentId: null,
+  parentIssueKey: null,
+  parentTitle: null,
   dueDate: null,
   startDate: null,
   reporterId: null,
@@ -45,7 +47,7 @@ export default function CreateIssue({ projectId, boardId, onClose }: createIssue
         </button>
       </div>
 
-      <IssueForm defaultValues={emptyDefaults} onSubmit={handleCreate} submitLabel="Create issue">
+      <IssueForm defaultValues={emptyDefaults} onSubmit={handleCreate} submitLabel="Create issue" projectId={projectId}>
         <div className="subtask mt-6">
           <SubtasksSections subtask={null} />
         </div>
