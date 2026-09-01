@@ -8,6 +8,7 @@ interface IssueFormProps {
   submitLabel: string;
   children?: React.ReactNode;
   projectId: number;
+  boardId: number;
 }
 interface FormRowParam {
   label: string;
@@ -40,7 +41,7 @@ function FormRow({ label, required, children }: FormRowParam) {
   );
 }
 
-export default function IssueForm({ defaultValues, onSubmit, submitLabel, children, projectId }: IssueFormProps) {
+export default function IssueForm({ defaultValues, onSubmit, submitLabel, children, projectId, boardId }: IssueFormProps) {
   const { data: users } = useUserChoices();
   const { data: sprints } = useSprint();
   const { data: teams } = useTeams();
@@ -56,7 +57,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
   const allowedTypes = ParentRules[issueType] ?? [];
   const isDisabled = allowedTypes.length === 0;
 
-  const { data: parentOptions } = useParentIssueOptions(projectId, allowedTypes);
+  const { data: parentOptions } = useParentIssueOptions(projectId, boardId, allowedTypes);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>

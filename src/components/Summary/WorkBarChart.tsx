@@ -1,4 +1,4 @@
-import { CheckSquare, Bookmark, GitFork, Zap, type LucideIcon } from "lucide-react";
+import { CheckSquare, Bookmark, GitFork, Zap, Bug, type LucideIcon } from "lucide-react";
 
 interface DistributionRowParams {
   type: string;
@@ -14,6 +14,7 @@ export default function WorkBarChart({ data }: WorkBarChartProps) {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
     Subtask: { icon: GitFork, color: "#B48CE0" },
+    Bug: { icon: Bug, color: "#DE350B" },
     Epic: { icon: Zap, color: "#8B5CF6" },
   };
 

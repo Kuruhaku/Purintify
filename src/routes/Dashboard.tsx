@@ -4,7 +4,7 @@ import BoardColumn from "../components/Board/BoardColumn";
 import BoardTask from "../components/Board/BoardTask";
 import { issuesByStatus } from "../data/ApiFetch";
 import CreateIssue from "../components/Board/CreateIssue";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { IssueStatus, IssueType } from "../types/Index";
 import FilterPopOver from "../components/Board/FilterPopover";
 
@@ -16,6 +16,7 @@ interface BoardFilters {
 
 export default function Dashboard() {
   const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
+  const searchRef = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState("");
   const [filter, setFilters] = useState<BoardFilters>(emptyFilters);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
@@ -25,30 +26,6 @@ export default function Dashboard() {
   const isCreateOpen = searchParams.get("create") === "true";
   const { data: issues, isLoading, error } = useBoard(Number(projectId), Number(boardId));
   const { data: user } = useUserChoices();
-
-  if (isLoading) {
-    return (
-      <div className="py-10 text-center">
-        <p>Loading Project</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="py-10 text-center text-red-600">
-        <p>Couldn't load this board.</p>
-      </div>
-    );
-  }
-
-  if (!issues) {
-    return (
-      <div className="py-10 text-center">
-        <p>No issues yet.</p>
-      </div>
-    );
-  }
 
   const openIssue = (id: number) =>
     setSearchParams((prev) => {
@@ -74,7 +51,21 @@ export default function Dashboard() {
       return prev;
     });
 
-  const filterIssue = issues.filter((i) => {
+  const handleEntered = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      setSearch(searchRef.current?.value ?? "");
+    }
+  };
+
+  function toggleFilter<K extends keyof BoardFilters>(key: K, value: BoardFilters[K][number]) {
+    setFilters((prev) => {
+      const current = prev[key] as BoardFilters[K][number][];
+      const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+      return { ...prev, [key]: next };
+    });
+  }
+
+  const filterIssue = (issues ?? []).filter((i) => {
     const matchSearch = i.title.toLowerCase().includes(search.toLowerCase());
     const matchType = filter.issueType.length === 0 || filter.issueType.includes(i.issueType);
     const matchStatus = filter.status.length === 0 || filter.status.includes(i.status);
@@ -84,14 +75,6 @@ export default function Dashboard() {
   });
 
   const columns = issuesByStatus(filterIssue);
-
-  function toggleFilter<K extends keyof BoardFilters>(key: K, value: BoardFilters[K][number]) {
-    setFilters((prev) => {
-      const current = prev[key] as BoardFilters[K][number][];
-      const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
-      return { ...prev, [key]: next };
-    });
-  }
 
   console.log(columns);
 
@@ -105,7 +88,7 @@ export default function Dashboard() {
     >
       <div className="dashboard-query flex flex-row items-center justify-between">
         <div className="query-leftside flex flex-row items-center gap-10">
-          <input className="text-input" value={search} type="text" onChange={(e) => setSearch(e.target.value)} />
+          <input className="text-input" ref={searchRef} type="text" defaultValue={""} onKeyDown={handleEntered} />
           <div className="relative">
             <button onClick={() => setIsFilterOpen((prev) => !prev)} className="btn-secondary flex items-center">
               Filter
@@ -128,7 +111,15 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
+      {isLoading && <p className="py-10 text-center">Loading Project</p>}
+
+      {error && <p className="py-10 text-center text-red-600">Couldn't load this board.</p>}
+
+      {!isLoading && !error && issues?.length === 0 && <p className="py-10 text-center">No issues yet.</p>}
+
+      {!isLoading && !error && issues && issues.length > 0 && (
+        <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
+      )}
 
       {isCreateOpen && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeCreate}>

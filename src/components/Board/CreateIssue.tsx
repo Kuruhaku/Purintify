@@ -47,7 +47,13 @@ export default function CreateIssue({ projectId, boardId, onClose }: createIssue
         </button>
       </div>
 
-      <IssueForm defaultValues={emptyDefaults} onSubmit={handleCreate} submitLabel="Create issue" projectId={projectId}>
+      <IssueForm
+        defaultValues={emptyDefaults}
+        onSubmit={handleCreate}
+        submitLabel="Create issue"
+        projectId={projectId}
+        boardId={boardId}
+      >
         <div className="subtask mt-6">
           <SubtasksSections subtask={null} />
         </div>

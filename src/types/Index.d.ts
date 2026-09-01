@@ -138,10 +138,10 @@ export interface TeamWorkload {
 }
 
 export interface BoardColumns {
-  todo: BoardIssue[];
-  inProgress: BoardIssue[];
-  inReview: BoardIssue[];
-  done: BoardIssue[];
+  Todo: BoardIssue[];
+  InProgress: BoardIssue[];
+  InReview: BoardIssue[];
+  Done: BoardIssue[];
 }
 
 export interface ProjectSummary {
@@ -166,7 +166,6 @@ export interface IssueFormVal {
   assigneeId: number | null;
   teamId: number | null;
   sprintId: number | null;
-
   storyPoints: number | null;
 }
 

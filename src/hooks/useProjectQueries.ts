@@ -101,10 +101,10 @@ export function useUpdateIssue(projectId: number, boardId: number, issueId: numb
   });
 }
 
-export function useParentIssueOptions(projectId: number, types: IssueType[]) {
+export function useParentIssueOptions(projectId: number, boardId: number, types: IssueType[]) {
   return useQuery({
     queryKey: ["parentIssues", projectId, types],
-    queryFn: () => getIssuesByType(projectId, types),
+    queryFn: () => getIssuesByType(projectId, boardId, types),
     enabled: types.length > 0,
   });
 }

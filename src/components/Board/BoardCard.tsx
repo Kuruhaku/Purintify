@@ -1,4 +1,4 @@
-import { TriangleAlert, CheckSquare, Bookmark, GitFork, Zap, User, type LucideIcon } from "lucide-react";
+import { TriangleAlert, CheckSquare, Bookmark, GitFork, Zap, User, type LucideIcon, Bug } from "lucide-react";
 import type { BoardIssue } from "../../types/Index";
 interface BoardCardProps {
   data: BoardIssue;
@@ -10,6 +10,7 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
     Subtask: { icon: GitFork, color: "#B48CE0" },
+    Bug: { icon: Bug, color: "#DE350B" },
     Epic: { icon: Zap, color: "#8B5CF6" },
   };
   const { icon: Icon, color } = IconType[data.issueType] ?? {};

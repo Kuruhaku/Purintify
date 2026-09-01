@@ -87,17 +87,17 @@ export function getSummary(projectId: number, boardId: number) {
 
 export function issuesByStatus(issues: BoardIssue[]): BoardColumns {
   return {
-    todo: issues.filter((i) => i.status === "Todo"),
-    inProgress: issues.filter((i) => i.status === "InProgress"),
-    inReview: issues.filter((i) => i.status === "InReview"),
-    done: issues.filter((i) => i.status === "Done"),
+    Todo: issues.filter((i) => i.status === "Todo"),
+    InProgress: issues.filter((i) => i.status === "InProgress"),
+    InReview: issues.filter((i) => i.status === "InReview"),
+    Done: issues.filter((i) => i.status === "Done"),
   };
 }
 
-export function getIssuesByType(projectId: number, types: string[]) {
+export function getIssuesByType(projectId: number, boardId: number, types: string[]) {
   if (types.length === 0) return Promise.resolve([]);
   const qs = types.map((t) => `types=${t}`).join("&");
-  return apiFetch<ParentIssueOption[]>(`/Projects/${projectId}/Board/Issues?${qs}`);
+  return apiFetch<ParentIssueOption[]>(`/Projects/${projectId}/Board/${boardId}/issues?${qs}`);
 }
 
 export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
