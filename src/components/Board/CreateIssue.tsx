@@ -17,6 +17,8 @@ const emptyDefaults: IssueFormVal = {
   status: "Todo",
   priority: null,
   parentId: null,
+  parentIssueKey: null,
+  parentTitle: null,
   dueDate: null,
   startDate: null,
   reporterId: null,
@@ -34,7 +36,7 @@ export default function CreateIssue({ projectId, boardId, onClose }: createIssue
   }
 
   return (
-    <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">
+    <div className="bg-canvas border-hairline max-h-[85vh] w-full max-w-7xl overflow-y-auto rounded-lg border p-10">
       <div className="ticket-Header flex flex-row items-center justify-between">
         <h1>Create New Issue</h1>
         <button
@@ -45,7 +47,13 @@ export default function CreateIssue({ projectId, boardId, onClose }: createIssue
         </button>
       </div>
 
-      <IssueForm defaultValues={emptyDefaults} onSubmit={handleCreate} submitLabel="Create issue">
+      <IssueForm
+        defaultValues={emptyDefaults}
+        onSubmit={handleCreate}
+        submitLabel="Create issue"
+        projectId={projectId}
+        boardId={boardId}
+      >
         <div className="subtask mt-6">
           <SubtasksSections subtask={null} />
         </div>

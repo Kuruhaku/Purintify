@@ -46,6 +46,9 @@ export interface TaskIssue {
   reporter: string | null;
   team: string | null;
   sprint: string;
+  parentId: number | null;
+  parentIssueKey: string | null;
+  parentTitle: string | null;
   subTasks: SubtaskIssue[];
   reporterId: number | null;
   assigneeId: number | null;
@@ -62,6 +65,7 @@ export interface GetAllBoard {
 }
 
 export interface BoardIssue {
+  assigneeId: number;
   assigneeName: string | null;
   assigneeInitials: string | null;
   avatarColor: string;
@@ -134,10 +138,10 @@ export interface TeamWorkload {
 }
 
 export interface BoardColumns {
-  todo: BoardIssue[];
-  inProgress: BoardIssue[];
-  inReview: BoardIssue[];
-  done: BoardIssue[];
+  Todo: BoardIssue[];
+  InProgress: BoardIssue[];
+  InReview: BoardIssue[];
+  Done: BoardIssue[];
 }
 
 export interface ProjectSummary {
@@ -154,6 +158,8 @@ export interface IssueFormVal {
   status: IssueStatus;
   priority: IssuePriority | null;
   parentId: number | null;
+  parentIssueKey: string | null;
+  parentTitle: string | null;
   dueDate: string | date | null;
   startDate: string | date | null;
   reporterId: number | null;
@@ -161,4 +167,11 @@ export interface IssueFormVal {
   teamId: number | null;
   sprintId: number | null;
   storyPoints: number | null;
+}
+
+export interface ParentIssueOption {
+  id: number;
+  issueKey: string;
+  title: string;
+  issueType: IssueType;
 }

@@ -6,7 +6,7 @@ export default function AppLayout() {
 
   return (
     <div className="app-shell flex h-screen">
-      <aside className="border-hairline bg-canvas flex w-16 flex-col items-center gap-6 border-r py-4">
+      <aside className="border-hairline bg-canvas flex w-20 flex-col items-center gap-6 border-r py-4">
         <div className="text-primary font-bold">JT</div>
 
         <nav className="flex flex-col items-center gap-4">

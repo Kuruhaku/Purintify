@@ -1,19 +1,28 @@
-import { useForm } from "react-hook-form";
-import type { IssueFormVal } from "../../types/Index";
-import { useSprint, useTeams, useUserChoices } from "../../hooks/useProjectQueries";
+import { useForm, useWatch } from "react-hook-form";
+import type { IssueFormVal, IssueType } from "../../types/Index";
+import { useParentIssueOptions, useSprint, useTeams, useUserChoices } from "../../hooks/useProjectQueries";
 
 interface IssueFormProps {
   defaultValues: IssueFormVal;
   onSubmit: (data: IssueFormVal) => void;
   submitLabel: string;
   children?: React.ReactNode;
+  projectId: number;
+  boardId: number;
 }
-
 interface FormRowParam {
   label: string;
   required?: boolean;
   children: React.ReactNode;
 }
+
+const ParentRules: Record<IssueType, IssueType[]> = {
+  Epic: [],
+  Story: ["Epic"],
+  Task: ["Epic"],
+  Bug: ["Epic"],
+  Subtask: ["Story", "Task", "Bug"],
+};
 
 const FormDesign =
   "detail-input w-35 min-w-0 rounded-md border border-hairline bg-canvas-soft p-2 " +
@@ -32,7 +41,7 @@ function FormRow({ label, required, children }: FormRowParam) {
   );
 }
 
-export default function IssueForm({ defaultValues, onSubmit, submitLabel, children }: IssueFormProps) {
+export default function IssueForm({ defaultValues, onSubmit, submitLabel, children, projectId, boardId }: IssueFormProps) {
   const { data: users } = useUserChoices();
   const { data: sprints } = useSprint();
   const { data: teams } = useTeams();
@@ -40,8 +49,15 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
   const {
     register,
     handleSubmit,
+    control,
     formState: { isDirty, isSubmitting },
   } = useForm<IssueFormVal>({ defaultValues });
+
+  const issueType = useWatch({ control, name: "issueType" });
+  const allowedTypes = ParentRules[issueType] ?? [];
+  const isDisabled = allowedTypes.length === 0;
+
+  const { data: parentOptions } = useParentIssueOptions(projectId, boardId, allowedTypes);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -68,7 +84,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
           {children}
         </div>
 
-        <div className="flex-1 lg:max-w-90">
+        <div className="flex-1 lg:max-w-72">
           <div className="details border-hairline bg-surface-card rounded-lg border p-5">
             <h2 className="font-body text-title-sm text-ink mb-1 font-medium">Details</h2>
             <FormRow label="Assignee">
@@ -103,7 +119,14 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Parent">
-              <input {...register("parentId")} placeholder="None" className={FormDesign} />
+              <select {...register("parentId")} disabled={isDisabled} className={FormDesign}>
+                <option value="">{isDisabled ? "N/A" : "None"}</option>
+                {parentOptions?.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.issueKey} — {p.title}
+                  </option>
+                ))}
+              </select>
             </FormRow>
 
             <FormRow label="Due date">
@@ -169,7 +192,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
         <button
           type="submit"
           disabled={!isDirty || isSubmitting}
-          className="bg-primary hover:bg-primary/90 rounded-mb rounded px-4 py-2 font-medium text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary hover:bg-primary/90 rounded-mb rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitLabel}
         </button>

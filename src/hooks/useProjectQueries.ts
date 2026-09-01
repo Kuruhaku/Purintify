@@ -11,8 +11,9 @@ import {
   updateSpecificIssue,
   createIssue,
   getAllBoard,
+  getIssuesByType,
 } from "../data/ApiFetch";
-import type { IssueFormVal } from "../types/Index";
+import type { IssueFormVal, IssueType } from "../types/Index";
 
 export function useProjects() {
   return useQuery({
@@ -97,5 +98,13 @@ export function useUpdateIssue(projectId: number, boardId: number, issueId: numb
       queryClient.invalidateQueries({ queryKey: ["issue", projectId, boardId, issueId] });
       queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
     },
+  });
+}
+
+export function useParentIssueOptions(projectId: number, boardId: number, types: IssueType[]) {
+  return useQuery({
+    queryKey: ["parentIssues", projectId, types],
+    queryFn: () => getIssuesByType(projectId, boardId, types),
+    enabled: types.length > 0,
   });
 }

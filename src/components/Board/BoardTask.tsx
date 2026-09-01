@@ -34,7 +34,9 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     issueType: issue.issueType,
     status: issue.status,
     priority: issue.priority,
-    parentId: null,
+    parentId: issue.parentId,
+    parentIssueKey: issue.parentIssueKey,
+    parentTitle: issue.parentTitle,
     dueDate: issue.dueDate,
     startDate: issue.startDate,
     reporterId: issue.reporterId,
@@ -44,10 +46,8 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     storyPoints: issue.storyPoints,
   };
 
-  console.log(defaultValues);
-
   return (
-    <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border px-10 py-5">
+    <div className="bg-canvas border-hairline max-h-[85vh] w-full max-w-7xl overflow-y-auto rounded-lg border p-10">
       <div className="ticket-Header flex flex-row items-center justify-between">
         <h1>
           {issue.id} / {issue.issueKey}
@@ -60,7 +60,13 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
         </button>
       </div>
 
-      <IssueForm defaultValues={defaultValues} onSubmit={handleUpdate} submitLabel="Save Changes">
+      <IssueForm
+        defaultValues={defaultValues}
+        onSubmit={handleUpdate}
+        submitLabel="Save Changes"
+        projectId={projectId}
+        boardId={boardId}
+      >
         <div className="subtask mt-6">
           <SubtasksSections subtask={issue.subTasks} />
         </div>
