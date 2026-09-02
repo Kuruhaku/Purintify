@@ -5,14 +5,8 @@ import BoardTask from "../components/Board/BoardTask";
 import { issuesByStatus } from "../data/ApiFetch";
 import CreateIssue from "../components/Board/CreateIssue";
 import { useState, useRef } from "react";
-import type { IssueStatus, IssueType } from "../types/Index";
+import type { BoardFilters } from "../types/Index";
 import FilterPopOver from "../components/Board/FilterPopover";
-
-interface BoardFilters {
-  issueType: IssueType[];
-  status: IssueStatus[];
-  assigneeId: number[];
-}
 
 export default function Dashboard() {
   const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };

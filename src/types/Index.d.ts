@@ -175,3 +175,9 @@ export interface ParentIssueOption {
   title: string;
   issueType: IssueType;
 }
+
+export interface BoardFilters {
+  issueType: IssueType[];
+  status: IssueStatus[];
+  assigneeId: number[];
+}

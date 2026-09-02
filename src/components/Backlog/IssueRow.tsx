@@ -1,4 +1,4 @@
-import { CheckSquare, Bookmark, GitFork, Zap, type LucideIcon, TriangleAlert, User } from "lucide-react";
+import { CheckSquare, Bookmark, GitFork, Zap, Bug, type LucideIcon, TriangleAlert, User } from "lucide-react";
 import type { BacklogIssue } from "../../types/Index";
 
 export default function IssueRow({
@@ -16,6 +16,7 @@ export default function IssueRow({
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
     Subtask: { icon: GitFork, color: "#B48CE0" },
+    Bug: { icon: Bug, color: "#DE350B" },
     Epic: { icon: Zap, color: "#8B5CF6" },
   };
 
@@ -53,8 +54,7 @@ export default function IssueRow({
         {dueDate &&
           (() => {
             const daysLeft = Math.round((new Date(dueDate).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000);
-            const isWarning = daysLeft <= 3; // covers overdue too, since negative numbers are also <= 3
-
+            const isWarning = daysLeft <= 3;
             return (
               <div
                 className={`text-body-sm flex items-center gap-1 rounded-md border px-2 py-1 ${
