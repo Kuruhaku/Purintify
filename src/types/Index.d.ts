@@ -169,6 +169,10 @@ export interface IssueFormVal {
   storyPoints: number | null;
 }
 
+// export interface SprintFormVal {
+
+// }
+
 export interface ParentIssueOption {
   id: number;
   issueKey: string;
