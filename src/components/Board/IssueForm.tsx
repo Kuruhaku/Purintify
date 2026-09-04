@@ -43,7 +43,7 @@ function FormRow({ label, required, children }: FormRowParam) {
 
 export default function IssueForm({ defaultValues, onSubmit, submitLabel, children, projectId, boardId }: IssueFormProps) {
   const { data: users } = useUserChoices();
-  const { data: sprints } = useSprint();
+  const { data: sprints } = useSprint(projectId, boardId);
   const { data: teams } = useTeams();
 
   const {
