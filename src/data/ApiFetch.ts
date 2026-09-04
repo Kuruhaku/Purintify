@@ -11,6 +11,7 @@ import type {
   AllTeams,
   GetAllBoard,
   ParentIssueOption,
+  SprintFormVal,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -57,8 +58,8 @@ export function getUser() {
   return apiFetch<UserRef[]>(`/Project/User`);
 }
 
-export function getSprint() {
-  return apiFetch<AllSprints[]>(`/Project/Sprint`);
+export function getSprint(projectId: number, boardId: number) {
+  return apiFetch<AllSprints[]>(`/Project/${projectId}/Board/${boardId}/Sprint`);
 }
 
 export function getTeams() {
@@ -108,6 +109,6 @@ export function updateSpecificIssue(projectId: number, boardId: number, issueId:
   return apiPut<null>(`/Projects/${projectId}/Board/${boardId}/${issueId}`, data);
 }
 
-// export function createSprint(projectId: number, boardId: number, data:) {
-//   return apiPost(`Project/${projectId}/backlog/${boardId}`);
-// }
+export function createSprint(projectId: number, boardId: number, data: SprintFormVal) {
+  return apiPost(`/Projects/${projectId}/Backlog/${boardId}/Sprint`, data);
+}

@@ -12,8 +12,9 @@ import {
   createIssue,
   getAllBoard,
   getIssuesByType,
+  createSprint,
 } from "../data/ApiFetch";
-import type { IssueFormVal, IssueType } from "../types/Index";
+import type { IssueFormVal, IssueType, SprintFormVal } from "../types/Index";
 
 export function useProjects() {
   return useQuery({
@@ -29,10 +30,10 @@ export function useUserChoices() {
   });
 }
 
-export function useSprint() {
+export function useSprint(projectId: number, boardId: number) {
   return useQuery({
     queryKey: ["sprint"],
-    queryFn: () => getSprint(),
+    queryFn: () => getSprint(projectId, boardId),
   });
 }
 
@@ -86,6 +87,17 @@ export function useCreateIssue(projectId: number, boardId: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
       queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+    },
+  });
+}
+
+export function useCreateSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: SprintFormVal) => createSprint(projectId, boardId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
     },
   });
 }

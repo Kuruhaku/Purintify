@@ -169,9 +169,11 @@ export interface IssueFormVal {
   storyPoints: number | null;
 }
 
-// export interface SprintFormVal {
-
-// }
+export interface SprintFormVal {
+  goal: string;
+  startDate: string;
+  endDate: string;
+}
 
 export interface ParentIssueOption {
   id: number;

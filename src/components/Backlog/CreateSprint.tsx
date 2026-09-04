@@ -1,4 +1,7 @@
 import { X } from "lucide-react";
+import { useForm } from "react-hook-form";
+import type { SprintFormVal } from "../../types/Index";
+import { useCreateSprint } from "../../hooks/useProjectQueries";
 
 interface createSprintProps {
   projectId: number;
@@ -7,11 +10,21 @@ interface createSprintProps {
 }
 
 export default function CreateSprintForm({ projectId, boardId, onClose }: createSprintProps) {
-  // const createSprint = console.log(projectId, boardId);
+  const createSprint = useCreateSprint(projectId, boardId);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm<SprintFormVal>();
+
+  function handleCreate(data: SprintFormVal) {
+    createSprint.mutate(data, { onSuccess: onClose });
+  }
 
   return (
     <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70">
-      <form className="bg-canvas border-hairline w-200 rounded-lg p-8">
+      <form onSubmit={handleSubmit(handleCreate)} className="bg-canvas border-hairline w-200 rounded-lg p-8">
         <div className="flex items-start justify-between">
           <h1 className="font-display text-display-sm text-ink font-semibold">Start Sprint</h1>
           <button
@@ -32,6 +45,7 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
             <input
               id="startDate"
               type="date"
+              {...register("startDate", { required: true })}
               className="font-body text-body-sm text-ink bg-canvas-soft border-hairline focus:border-hairline-strong px- w-full rounded-md border p-2 outline-none"
             />
           </div>
@@ -43,6 +57,7 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
             <input
               id="endDate"
               type="date"
+              {...register("endDate", { required: true })}
               className="font-body text-body-sm text-ink bg-canvas-soft border-hairline focus:border-hairline-strong px- w-full rounded-md border p-2 outline-none"
             />
           </div>
@@ -54,7 +69,7 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
             <textarea
               id="goal"
               rows={3}
-              // {...register("goal")}
+              {...register("goal")}
               placeholder="What's the focus of this sprint?"
               className="font-body text-body-sm text-ink placeholder-muted bg-canvas-soft border-hairline focus:border-hairline-strong w-full resize-none overflow-auto rounded-md border px-3 py-2 outline-none"
             />
@@ -71,7 +86,8 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
           </button>
 
           <button
-            type="button"
+            type="submit"
+            disabled={isSubmitting}
             className="bg-primary text-body-sm rounded-md px-4 py-2 font-medium text-white transition-normal hover:opacity-90 disabled:opacity-50"
           >
             Start Sprint
