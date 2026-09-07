@@ -8,7 +8,7 @@ type SummaryStatCardProps = {
 
 export default function SummaryStatCard({ value, label, icon: Icon }: SummaryStatCardProps) {
   return (
-    <div className="stat-card-container bg-surface-card/40 flex flex-1 flex-row items-center gap-5 rounded-2xl p-3">
+    <div className="stat-card-container bg-surface-card/40 flex flex-1 flex-row items-center gap-5 rounded-2xl p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-2xl">
       <div className="stat-card-icon border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
         <Icon size={20} />
       </div>

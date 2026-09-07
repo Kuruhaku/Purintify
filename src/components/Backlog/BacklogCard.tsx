@@ -18,7 +18,7 @@ export default function BacklogCard({ name, startDate, endDate, issues }: Backlo
   };
 
   return (
-    <div className="backlog-project bg-surface-card/40 border-hairline gap-4 rounded-2xl border px-6 py-3">
+    <div className="backlog-project bg-surface-card/40 border-hairline hover:border-hairline-strong gap-4 rounded-2xl border px-6 py-3 transition-colors duration-200">
       <div className="backlog-toolbar flex items-center justify-between">
         <div className="flex gap-4">
           <h1 className="text-title-sm text-ink font-medium uppercase">{name}</h1>
@@ -29,7 +29,7 @@ export default function BacklogCard({ name, startDate, endDate, issues }: Backlo
 
         <div className="flex items-center gap-4">
           <IssueCountSummary {...counts} />
-          <button className="border-hairline hover:bg-canvas-soft hover:text-ink text-body-sm rounded-md border px-2 py-2 transition-normal">
+          <button className="border-hairline hover:bg-canvas-soft hover:text-ink text-body-sm cursor-pointer rounded-md border px-2 py-2 transition-colors duration-200">
             Complete Sprint
           </button>
           <Ellipsis size={25} />

@@ -17,7 +17,10 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
 
   return (
     <>
-      <div onClick={onClick} className="card-container card-feature flex flex-col gap-3 rounded-lg p-4">
+      <div
+        onClick={onClick}
+        className="card-container card-feature flex flex-col gap-3 rounded-lg p-4 transition-all duration-200 hover:-translate-0.5 hover:shadow-2xl active:translate-y-0"
+      >
         <h1 className="text-body-md text-ink font-medium">{data.title}</h1>
 
         {data.dueDate &&

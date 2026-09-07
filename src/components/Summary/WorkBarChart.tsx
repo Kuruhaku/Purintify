@@ -22,7 +22,7 @@ export default function WorkBarChart({ data }: WorkBarChartProps) {
     const { icon: Icon, color } = TYPE_ICONS[type] ?? {};
 
     return (
-      <div className="grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 py-3">
+      <div className="group hover:bg-canvas-soft/50 grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 rounded-md px-2 py-3 transition-colors duration-200">
         <div className="text-body-sm text-ink flex items-center gap-2">
           {Icon && <Icon size={14} style={{ color }} />}
           {type}

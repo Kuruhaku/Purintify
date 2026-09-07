@@ -64,7 +64,7 @@ export default function FilterPopOver({ filter, onToggle, onClear, users }: Filt
                 setActiveField(f.key);
                 setValueSearch("");
               }}
-              className={`w-full border-l-2 px-3 py-2 text-left text-sm transition-colors ${
+              className={`w-full border-l-2 px-3 py-2 text-left text-sm transition-colors duration-200 ${
                 activeField === f.key
                   ? "border-primary bg-canvas-soft text-ink font-medium"
                   : "text-muted hover:text-ink hover:bg-canvas-soft border-transparent"
@@ -75,7 +75,10 @@ export default function FilterPopOver({ filter, onToggle, onClear, users }: Filt
           ))}
         </div>
 
-        <button onClick={onClear} className="text-muted hover:text-ink px-3 py-2 text-left text-sm">
+        <button
+          onClick={onClear}
+          className="text-muted hover:text-ink hover:bg-canvas-soft px-3 py-2 text-left text-sm transition-colors duration-200"
+        >
           Clear all
         </button>
       </div>
@@ -95,25 +98,37 @@ export default function FilterPopOver({ filter, onToggle, onClear, users }: Filt
         <div className="max-h-60 overflow-y-auto py-1">
           {activeField === "status" &&
             statusOptions.map((o) => (
-              <label key={o.value} className="hover:bg-canvas-soft flex cursor-pointer items-center gap-2 px-3 py-2 text-sm">
+              <label
+                key={o.value}
+                className="hover:bg-canvas-soft flex cursor-pointer items-center gap-2 px-3 py-2 text-sm transition-colors duration-200"
+              >
                 <input type="checkbox" checked={filter.status.includes(o.value)} onChange={() => onToggle("status", o.value)} />
                 <span className={`rounded px-2 py-0.5 text-xs font-medium ${o.color}`}>{o.label}</span>
               </label>
             ))}
+
           {activeField === "workType" &&
             typeOptions.map((t) => (
-              <label key={t} className="hover:bg-canvas-soft flex cursor-pointer items-center gap-2 px-3 py-2 text-sm">
+              <label
+                key={t}
+                className="hover:bg-canvas-soft flex cursor-pointer items-center gap-2 px-3 py-2 text-sm transition-colors duration-200"
+              >
                 <input type="checkbox" checked={filter.issueType.includes(t)} onChange={() => onToggle("issueType", t)} />
                 <span className="text-ink">{t}</span>
               </label>
             ))}
+
           {activeField === "assignee" &&
             assigneeOptions.map((u) => (
-              <label key={u.id} className="hover:bg-canvas-soft flex cursor-pointer items-center gap-2 px-3 py-2 text-sm">
+              <label
+                key={u.id}
+                className="hover:bg-canvas-soft flex cursor-pointer items-center gap-2 px-3 py-2 text-sm transition-colors duration-200"
+              >
                 <input type="checkbox" checked={filter.assigneeId.includes(u.id)} onChange={() => onToggle("assigneeId", u.id)} />
                 <span className="text-ink">{u.displayName}</span>
               </label>
             ))}
+
           {(activeField === "parent" || activeField === "labels") && (
             <p className="text-muted px-3 py-4 text-sm">Not available yet.</p>
           )}
@@ -126,7 +141,11 @@ export default function FilterPopOver({ filter, onToggle, onClear, users }: Filt
               if (activeField === "workType") filter.issueType.forEach((v) => onToggle("issueType", v));
               if (activeField === "assignee") filter.assigneeId.forEach((v) => onToggle("assigneeId", v));
             }}
-            className={currentSelectedCount > 0 ? "hover:text-ink" : "cursor-default opacity-40"}
+            className={
+              currentSelectedCount > 0
+                ? "hover:text-ink transition-colors duration-200"
+                : "cursor-default opacity-40 transition-colors duration-200"
+            }
             disabled={currentSelectedCount === 0}
           >
             Clear

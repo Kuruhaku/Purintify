@@ -12,10 +12,10 @@ interface TeamBarChartProps {
 export default function TeamBarChart({ data }: TeamBarChartProps) {
   function DistributionRow({ percentage, initials, name, fill }: DistributionRowParams) {
     return (
-      <div className="grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 py-3">
+      <div className="group hover:bg-canvas-soft grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 rounded-md px-2 py-3 transition-colors duration-200">
         <div className="text-body-sm text-ink flex items-center gap-5">
           <div
-            className="flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-semibold text-white"
+            className="flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-semibold text-white transition-transform duration-200"
             style={{ backgroundColor: fill }}
           >
             {initials}
@@ -24,7 +24,10 @@ export default function TeamBarChart({ data }: TeamBarChartProps) {
         </div>
         <div className="bg-canvas-soft relative h-6 w-full overflow-hidden rounded">
           {percentage > 0 && (
-            <div className="bg-hairline-strong flex h-full items-center rounded px-2" style={{ width: `${percentage}%` }}>
+            <div
+              className="bg-hairline-strong flex h-full items-center rounded px-2 transition-all duration-200"
+              style={{ width: `${percentage}%` }}
+            >
               <span className="text-caption text-ink whitespace-nowrap">{percentage}%</span>
             </div>
           )}
