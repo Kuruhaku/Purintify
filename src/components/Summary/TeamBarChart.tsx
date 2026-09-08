@@ -12,7 +12,7 @@ interface TeamBarChartProps {
 export default function TeamBarChart({ data }: TeamBarChartProps) {
   function DistributionRow({ percentage, initials, name, fill }: DistributionRowParams) {
     return (
-      <div className="group hover:bg-canvas-soft grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 rounded-md px-2 py-3 transition-colors duration-200">
+      <div className="group hover:bg-canvas-soft/50 grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 rounded-md px-2 py-3 transition-colors duration-200">
         <div className="text-body-sm text-ink flex items-center gap-5">
           <div
             className="flex h-6 w-6 items-center justify-center rounded-full text-[8px] font-semibold text-white transition-transform duration-200"
