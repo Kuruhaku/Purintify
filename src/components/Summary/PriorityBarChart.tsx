@@ -1,4 +1,4 @@
-// import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { BarChart, Bar, Tooltip, ResponsiveContainer, XAxis, YAxis } from "recharts";
 
 interface SummaryBarChart {
@@ -6,15 +6,13 @@ interface SummaryBarChart {
 }
 
 export default function SummaryBarChart({ data }: SummaryBarChart) {
-  // const navigate = useNavigate();
-  // const { projectId, boardId } = useParams();
+  const navigate = useNavigate();
+  const { projectId, boardId } = useParams();
 
-  // function handleBarClick(priority: string) {
-  //   if (priority === "None") return;
-
-  //   const params = new URLSearchParams({ priority });
-  //   navigate(`${allWorkPath(projectId!, boardId!)}?${params.toString()}`);
-  // }
+  function handleBarClick(priority: string) {
+    if (priority === "None") return;
+    navigate(`/project/${projectId}/board/${boardId}/issues?filterType=priority&value=${priority}`);
+  }
 
   return (
     <div className="card-container bg-surface-card border-hairline rounded-lg border p-5">
@@ -32,6 +30,7 @@ export default function SummaryBarChart({ data }: SummaryBarChart) {
               fill="#dfa88f"
               radius={[4, 4, 0, 0]}
               className="transition-opacity duration-200 hover:opacity-80"
+              onClick={(entry) => handleBarClick(entry.payload.priority)}
             />
             <XAxis dataKey="priority" />
             <YAxis width={20} />

@@ -1,4 +1,5 @@
 import { CheckSquare, Bookmark, GitFork, Zap, Bug, type LucideIcon } from "lucide-react";
+import { useNavigate, useParams } from "react-router";
 
 interface DistributionRowParams {
   type: string;
@@ -10,6 +11,9 @@ interface WorkBarChartProps {
 }
 
 export default function WorkBarChart({ data }: WorkBarChartProps) {
+  const navigate = useNavigate();
+  const { projectId, boardId } = useParams();
+
   const TYPE_ICONS: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
@@ -22,7 +26,10 @@ export default function WorkBarChart({ data }: WorkBarChartProps) {
     const { icon: Icon, color } = TYPE_ICONS[type] ?? {};
 
     return (
-      <div className="group hover:bg-canvas-soft/50 grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 rounded-md px-2 py-3 transition-colors duration-200">
+      <div
+        onClick={() => navigate(`/project/${projectId}/board/${boardId}/issues?filterType=type&value=${type}`)}
+        className="group hover:bg-canvas-soft/50 grid grid-cols-[minmax(0,1fr)_2fr] items-center gap-3 rounded-md px-2 py-3 transition-colors duration-200"
+      >
         <div className="text-body-sm text-ink flex items-center gap-2">
           {Icon && <Icon size={14} style={{ color }} />}
           {type}

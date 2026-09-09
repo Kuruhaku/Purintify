@@ -12,6 +12,7 @@ import type {
   GetAllBoard,
   ParentIssueOption,
   SprintFormVal,
+  IssueSummary,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -50,6 +51,7 @@ async function apiPost<T>(path: string, data: unknown): Promise<T | null> {
   return res.json() as Promise<T>;
 }
 
+// GET REQUEST
 export function getProjects() {
   return apiFetch<ProjectList[]>(`/Project`);
 }
@@ -101,14 +103,22 @@ export function getIssuesByType(projectId: number, boardId: number, types: strin
   return apiFetch<ParentIssueOption[]>(`/Projects/${projectId}/Board/${boardId}/issues?${qs}`);
 }
 
+export function getIssueSummary(projectId: number, boardId: number, filterType: "priority" | "type" | "assignee", value: string) {
+  return apiFetch<IssueSummary[]>(
+    `/Projects/${projectId}/Summary/${boardId}/issue/${filterType}?value=${encodeURIComponent(value)}`,
+  );
+}
+
+// POST REQUEST
 export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
   return apiPost(`/Projects/${projectId}/Board/${boardId}`, data);
 }
 
-export function updateSpecificIssue(projectId: number, boardId: number, issueId: number, data: IssueFormVal) {
-  return apiPut<null>(`/Projects/${projectId}/Board/${boardId}/${issueId}`, data);
-}
-
 export function createSprint(projectId: number, boardId: number, data: SprintFormVal) {
   return apiPost(`/Projects/${projectId}/Backlog/${boardId}/Sprint`, data);
+}
+
+// PUT REQUEST
+export function updateSpecificIssue(projectId: number, boardId: number, issueId: number, data: IssueFormVal) {
+  return apiPut<null>(`/Projects/${projectId}/Board/${boardId}/${issueId}`, data);
 }
