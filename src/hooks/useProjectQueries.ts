@@ -13,6 +13,7 @@ import {
   getAllBoard,
   getIssuesByType,
   createSprint,
+  getIssueSummary,
 } from "../data/ApiFetch";
 import type { IssueFormVal, IssueType, SprintFormVal } from "../types/Index";
 
@@ -80,14 +81,16 @@ export function useIssue(projectId: number, boardId: number, issueId: number) {
   });
 }
 
-export function useCreateIssue(projectId: number, boardId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (data: IssueFormVal) => createIssue(projectId, boardId, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
-    },
+export function useIssueSummary(
+  projectId: number,
+  boardId: number,
+  filterType: "priority" | "type" | "assignee" | null,
+  value: string | null,
+) {
+  return useQuery({
+    queryKey: ["filteredIssues", projectId, boardId, filterType, value],
+    queryFn: () => getIssueSummary(projectId, boardId, filterType!, value!),
+    enabled: !!filterType && !!value,
   });
 }
 
@@ -98,6 +101,17 @@ export function useCreateSprint(projectId: number, boardId: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
       queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+    },
+  });
+}
+
+export function useCreateIssue(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: IssueFormVal) => createIssue(projectId, boardId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
     },
   });
 }

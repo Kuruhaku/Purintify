@@ -71,9 +71,18 @@ export default function Backlog() {
     <section>
       <div className="backlog-query flex flex-row items-center justify-between py-6">
         <div className="query-leftside flex flex-row items-center gap-10">
-          <input className="text-input" ref={searchRef} type="text" defaultValue={""} onKeyDown={handleEntered} />
+          <input
+            className="text-input hover:border-hairline-strong transition-colors duration-200"
+            ref={searchRef}
+            type="text"
+            defaultValue={""}
+            onKeyDown={handleEntered}
+          />
           <div className="relative">
-            <button onClick={() => setIsFilterOpen((prev) => !prev)} className="btn-secondary flex items-center">
+            <button
+              onClick={() => setIsFilterOpen((prev) => !prev)}
+              className="btn-secondary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
+            >
               Filter
             </button>
             {isFilterOpen && (
@@ -85,7 +94,10 @@ export default function Backlog() {
         </div>
 
         <div>
-          <button onClick={openCreate} className="btn-secondary flex items-center">
+          <button
+            onClick={openCreate}
+            className="btn-secondary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
+          >
             Create Sprint
           </button>
         </div>

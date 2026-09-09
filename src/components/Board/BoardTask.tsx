@@ -54,7 +54,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
         </h1>
         <button
           onClick={onClose}
-          className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal"
+          className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
         >
           <X size={18} />
         </button>

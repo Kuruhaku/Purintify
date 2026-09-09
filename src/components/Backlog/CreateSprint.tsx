@@ -46,7 +46,7 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
               id="startDate"
               type="date"
               {...register("startDate", { required: true })}
-              className="font-body text-body-sm text-ink bg-canvas-soft border-hairline focus:border-hairline-strong px- w-full rounded-md border p-2 outline-none"
+              className="font-body text-body-sm text-ink bg-canvas-soft border-hairline hover:border-hairline-strong focus:border-primary px- w-full rounded-md border p-2 transition-colors duration-200 outline-none"
             />
           </div>
 
@@ -58,7 +58,7 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
               id="endDate"
               type="date"
               {...register("endDate", { required: true })}
-              className="font-body text-body-sm text-ink bg-canvas-soft border-hairline focus:border-hairline-strong px- w-full rounded-md border p-2 outline-none"
+              className="font-body text-body-sm text-ink bg-canvas-soft border-hairline hover:border-hairline-strong focus:border-primary px- w-full rounded-md border p-2 transition-colors duration-200 outline-none"
             />
           </div>
 
@@ -71,7 +71,7 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
               rows={3}
               {...register("goal")}
               placeholder="What's the focus of this sprint?"
-              className="font-body text-body-sm text-ink placeholder-muted bg-canvas-soft border-hairline focus:border-hairline-strong w-full resize-none overflow-auto rounded-md border px-3 py-2 outline-none"
+              className="font-body text-body-sm text-ink placeholder-muted bg-canvas-soft border-hairline hover:border-hairline-strong focus:border-primary w-full resize-none overflow-auto rounded-md border px-3 py-2 transition-colors duration-200 outline-none"
             />
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
           <button
             onClick={onClose}
             type="button"
-            className="border-hairline text-ink hover:bg-canvas-soft text-body-sm rounded-md border px-4 py-2 font-medium transition-normal"
+            className="border-hairline text-ink hover:bg-canvas-soft text-body-sm rounded-md border px-4 py-2 font-medium transition-normal hover:-translate-y-px"
           >
             Cancel
           </button>
@@ -88,7 +88,7 @@ export default function CreateSprintForm({ projectId, boardId, onClose }: create
           <button
             type="submit"
             disabled={isSubmitting}
-            className="bg-primary text-body-sm rounded-md px-4 py-2 font-medium text-white transition-normal hover:opacity-90 disabled:opacity-50"
+            className="bg-primary text-body-sm rounded-md px-4 py-2 font-medium text-white transition-normal hover:-translate-y-px hover:opacity-90 disabled:opacity-50 disabled:hover:translate-y-0"
           >
             Start Sprint
           </button>

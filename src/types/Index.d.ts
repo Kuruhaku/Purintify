@@ -187,3 +187,23 @@ export interface BoardFilters {
   status: IssueStatus[];
   assigneeId: number[];
 }
+
+export interface IssueSummary {
+  id: number;
+  issueKey: string;
+  title: string;
+  priority: IssuePriority | null;
+  status: IssueStatus | null;
+  issueType: IssueType | null;
+  reporterId: number | null;
+  reporterName: string | null;
+  reporterInitials: string | null;
+  reporterColor: string | null;
+  assigneeId: number | null;
+  assigneeName: string | null;
+  assigneeInitials: string | null;
+  assigneeColor: string | null;
+  startDate: string | null;
+  dueDate: string | null;
+  resolvedAt: string | null;
+}

@@ -26,7 +26,7 @@ const ParentRules: Record<IssueType, IssueType[]> = {
 
 const FormDesign =
   "detail-input w-35 min-w-0 rounded-md border border-hairline bg-canvas-soft p-2 " +
-  "font-body text-body-sm text-ink outline-none transition-colors " +
+  "font-body text-body-sm text-ink outline-none transition-colors duration-200 " +
   "hover:border-hairline-strong focus:border-primary focus:ring-1 focus:ring-primary/30";
 
 function FormRow({ label, required, children }: FormRowParam) {
@@ -77,7 +77,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
               {...register("description")}
               rows={5}
               placeholder="Add a description"
-              className="font-body text-body-md text-body placeholder-muted bg-canvas-soft border-hairline focus:border-hairline-strong w-full resize-none rounded-md border px-3 py-3 outline-none"
+              className="font-body text-body-md text-body placeholder-muted bg-canvas-soft border-hairline hover:border-hairline-strong focus:border-primary w-full resize-none rounded-md border px-3 py-3 transition-colors duration-200 outline-none"
             />
           </div>
 
@@ -192,7 +192,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
         <button
           type="submit"
           disabled={!isDirty || isSubmitting}
-          className="btn-primary hover:bg-primary/90 rounded-mb rounded px-4 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary hover:bg-primary/90 rounded-mb rounded px-4 py-2 transition-all duration-200 hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
         >
           {submitLabel}
         </button>

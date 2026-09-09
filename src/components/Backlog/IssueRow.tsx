@@ -40,7 +40,7 @@ export default function IssueRow({
   const priorityStyle = PriorityStyle[priority] ?? PriorityStyle["Low"];
 
   return (
-    <div className="backlog-issuerow card-feature mt-4 flex items-center justify-between">
+    <div className="backlog-issuerow card-feature hover:bg-canvas-soft mt-4 flex items-center justify-between rounded-lg px-10 transition-colors duration-200">
       <div className="flex gap-6">
         <div className="flex items-center justify-center gap-4">
           {Icon && <Icon size={18} style={{ color }} />}

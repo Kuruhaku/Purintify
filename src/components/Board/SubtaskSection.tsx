@@ -6,11 +6,11 @@ interface SubtaskSectionProps {
 
 function SubtaskRow({ issueKey, title, priority, assigneeInitials, status, avatarColor }: SubtaskIssue) {
   return (
-    <tr className="border-hairline border-b last:border-b-0">
+    <tr className="border-hairline hover:bg-canvas-soft border-b transition-colors duration-200 last:border-b-0">
       <td className="px-2 py-2.5">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <Link2 size={14} className="text-primary shrink-0" />
-          <a href="#" className="text-primary shrink-0 text-sm hover:underline">
+          <a href="#" className="text-primary shrink-0 text-sm transition-colors duration-200 hover:underline hover:opacity-80">
             {issueKey}
           </a>
           <span className="text-ink truncate text-sm">{title}</span>

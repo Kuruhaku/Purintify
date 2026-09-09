@@ -6,6 +6,7 @@ import Backlog from "./routes/Backlog";
 import ProjectLayout from "./layouts/ProjectLayout";
 import AppLayout from "./layouts/AppLayout";
 import BoardPicker from "./routes/BoardPicker";
+import AllIssueSummary from "./components/Summary/AllIssueSummary";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <Route path="/project/:projectId/board" element={<BoardPicker />} />
           <Route path="/project/:projectId" element={<ProjectLayout />}>
             <Route path="summary/:boardId" element={<Summary />} />
+            <Route path="board/:boardId/issues" element={<AllIssueSummary />} />
             <Route path="backlog/:boardId" element={<Backlog />} />
             <Route path="board/:boardId" element={<Dashboard />} />
           </Route>
