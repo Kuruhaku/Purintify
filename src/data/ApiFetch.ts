@@ -13,6 +13,8 @@ import type {
   ParentIssueOption,
   SprintFormVal,
   IssueSummary,
+  LoginFormVal,
+  LoginResponseDto,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -110,6 +112,10 @@ export function getIssueSummary(projectId: number, boardId: number, filterType: 
 }
 
 // POST REQUEST
+export function loginUser(data: LoginFormVal) {
+  return apiPost<LoginResponseDto>(`/user/login`, data);
+}
+
 export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
   return apiPost(`/Projects/${projectId}/Board/${boardId}`, data);
 }

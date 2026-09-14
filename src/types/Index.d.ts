@@ -220,3 +220,12 @@ export interface SignupFormVal {
   password: string;
   avatarColor: string;
 }
+
+export interface LoginResponseDto {
+  id: number;
+  email: string;
+  displayName: string;
+  avatarColor: string;
+  initials: string;
+  token: string;
+}

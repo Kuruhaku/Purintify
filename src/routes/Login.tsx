@@ -2,6 +2,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import type { LoginFormVal, SignupFormVal } from "../types/Index";
 import { Eye, EyeOff, Plus, Sparkles } from "lucide-react";
+import { useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
+import { useLogin } from "../hooks/useProjectQueries";
 
 const AVATAR_COLORS = [
   "#EF4444",
@@ -28,8 +31,24 @@ export default function Login() {
     defaultValues: { displayName: "", username: "", email: "", password: "", avatarColor },
   });
 
+  const navigate = useNavigate();
+  const { login: setAuth } = useAuth();
+  const loginMutation = useLogin();
+
   function handleSignIn(data: LoginFormVal) {
-    console.log("sign in", data);
+    loginMutation.mutate(data, {
+      onSuccess: (result) => {
+        if (!result) return;
+        setAuth(result.token, {
+          id: result.id,
+          email: result.email,
+          displayName: result.displayName,
+          avatarColor: result.avatarColor,
+          initials: result.initials,
+        });
+        navigate("/project", { replace: true });
+      },
+    });
   }
 
   function handleSignUp(data: SignupFormVal) {
@@ -219,7 +238,7 @@ export default function Login() {
                           signUp.setValue("avatarColor", color);
                         }}
                         className={`h-6 w-6 rounded-full transition-all duration-200 hover:scale-110 ${
-                          avatarColor === color ? "ring-ink ring-2 ring-offset-2 ring-offset-[var(--color-canvas-soft)]" : ""
+                          avatarColor === color ? "ring-ink ring-offset-canvas-soft ring-2 ring-offset-2" : ""
                         }`}
                         style={{ backgroundColor: color }}
                         aria-label={`Choose avatar color ${color}`}
