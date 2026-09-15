@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { LoginFormVal, SignupFormVal } from "../types/Index";
 import { Eye, EyeOff, Plus, Sparkles } from "lucide-react";
@@ -25,34 +25,53 @@ export default function Login() {
   const [tab, setTab] = useState<Tab>("signin");
   const [showPassword, setShowPassword] = useState(false);
   const [avatarColor, setAvatarColor] = useState(() => AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)]);
+  const [cooldown, setCooldown] = useState(0);
+  const cooldownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const navigate = useNavigate();
+  const { login: setAuth } = useAuth();
+  const loginMutation = useLogin();
 
   const signIn = useForm<LoginFormVal>({ defaultValues: { email: "", password: "" } });
   const signUp = useForm<SignupFormVal>({
     defaultValues: { displayName: "", username: "", email: "", password: "", avatarColor },
   });
 
-  const navigate = useNavigate();
-  const { login: setAuth } = useAuth();
-  const loginMutation = useLogin();
-
-  function handleSignIn(data: LoginFormVal) {
-    loginMutation.mutate(data, {
-      onSuccess: (result) => {
-        if (!result) return;
-        setAuth(result.token, {
-          id: result.id,
-          email: result.email,
-          displayName: result.displayName,
-          avatarColor: result.avatarColor,
-          initials: result.initials,
-        });
-        navigate("/project", { replace: true });
-      },
-    });
+  async function handleSignIn(data: LoginFormVal) {
+    try {
+      const result = await loginMutation.mutateAsync(data);
+      if (!result) return;
+      setAuth(result.token, {
+        id: result.id,
+        email: result.email,
+        displayName: result.displayName,
+        avatarColor: result.avatarColor,
+        initials: result.initials,
+      });
+      navigate("/project", { replace: true });
+    } catch {
+      startCooldown();
+    }
   }
 
   function handleSignUp(data: SignupFormVal) {
     console.log("sign up:", { ...data, avatarColor });
+  }
+
+  function startCooldown(seconds = 5) {
+    setCooldown(seconds);
+
+    if (cooldownRef.current) clearInterval(cooldownRef.current);
+
+    cooldownRef.current = setInterval(() => {
+      setCooldown((prev) => {
+        if (prev <= 1) {
+          clearInterval(cooldownRef.current!);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
   }
 
   const displayNameVal = signUp.watch("displayName");
@@ -144,12 +163,14 @@ export default function Login() {
                 </div>
               </div>
 
+              {loginMutation.isError && <p className="text-body-sm text-center text-red-500">Invalid email or password</p>}
+
               <button
                 type="submit"
-                disabled={signIn.formState.isSubmitting}
+                disabled={signIn.formState.isSubmitting || cooldown > 0}
                 className="btn-primary mt-2 rounded-md py-2.5 font-medium transition-all duration-200 hover:-translate-y-px hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Sign In
+                {cooldown > 0 ? `Try again in ${cooldown}s` : "Sign In"}
               </button>
             </form>
           ) : (
@@ -275,14 +296,14 @@ export default function Login() {
         <p className="text-muted text-body-sm mt-6 text-center">
           {tab === "signin" ? (
             <>
-              Don&apos;t have an account?{" "}
+              Don't have an account?{"  "}
               <button type="button" onClick={() => setTab("signup")} className="text-primary font-medium hover:underline">
                 Create one
               </button>
             </>
           ) : (
             <>
-              Already have an account?{" "}
+              Don't have an account?{"  "}
               <button type="button" onClick={() => setTab("signin")} className="text-primary font-medium hover:underline">
                 Sign in
               </button>
