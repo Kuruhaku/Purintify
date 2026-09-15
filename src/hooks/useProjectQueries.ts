@@ -14,9 +14,11 @@ import {
   getIssuesByType,
   createSprint,
   getIssueSummary,
+  loginUser,
 } from "../data/ApiFetch";
-import type { IssueFormVal, IssueType, SprintFormVal } from "../types/Index";
+import type { IssueFormVal, IssueType, LoginFormVal, SprintFormVal } from "../types/Index";
 
+// GET
 export function useProjects() {
   return useQuery({
     queryKey: ["project"],
@@ -93,6 +95,18 @@ export function useIssueSummary(
     enabled: !!filterType && !!value,
   });
 }
+
+export function useLogin() {
+  return useMutation({
+    mutationFn: (data: LoginFormVal) => loginUser(data),
+  });
+}
+
+// export function useSignUp() {
+//   return useMutation({
+//     mutationFn: (data: SignupFormVal) => (data),
+//   });
+// }
 
 export function useCreateSprint(projectId: number, boardId: number) {
   const queryClient = useQueryClient();

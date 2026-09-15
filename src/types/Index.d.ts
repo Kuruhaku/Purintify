@@ -207,3 +207,25 @@ export interface IssueSummary {
   dueDate: string | null;
   resolvedAt: string | null;
 }
+
+export interface LoginFormVal {
+  email: string;
+  password: string;
+}
+
+export interface SignupFormVal {
+  displayName: string;
+  username: string;
+  email: string;
+  password: string;
+  avatarColor: string;
+}
+
+export interface LoginResponseDto {
+  id: number;
+  email: string;
+  displayName: string;
+  avatarColor: string;
+  initials: string;
+  token: string;
+}

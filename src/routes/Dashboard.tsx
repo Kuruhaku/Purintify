@@ -7,6 +7,7 @@ import CreateIssue from "../components/Board/CreateIssue";
 import { useState, useRef } from "react";
 import type { BoardFilters } from "../types/Index";
 import FilterPopOver from "../components/Board/FilterPopover";
+import Login from "./Login";
 
 export default function Dashboard() {
   const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
@@ -146,6 +147,8 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
+      <Login />
     </section>
   );
 }

@@ -6,10 +6,7 @@ import { CircleCheck } from "lucide-react";
 import TeamBarChart from "../components/Summary/TeamBarChart";
 import { useParams } from "react-router";
 import { useSummary } from "../hooks/useProjectQueries";
-import { getSummarySprint } from "../assets/selectors";
 
-const sprintSummary = getSummarySprint();
-console.log(sprintSummary);
 export default function Summary() {
   const { projectId, boardId } = useParams();
   const { data: summary, isLoading, error } = useSummary(Number(projectId), Number(boardId));

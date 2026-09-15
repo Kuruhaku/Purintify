@@ -1,4 +1,18 @@
-import { TriangleAlert, CheckSquare, Bookmark, GitFork, Zap, User, type LucideIcon, Bug } from "lucide-react";
+import {
+  TriangleAlert,
+  CheckSquare,
+  Bookmark,
+  GitFork,
+  Zap,
+  User,
+  Bug,
+  ChevronsUp,
+  ChevronUp,
+  Equal,
+  ChevronDown,
+  ChevronsDown,
+  type LucideIcon,
+} from "lucide-react";
 import type { BoardIssue } from "../../types/Index";
 interface BoardCardProps {
   data: BoardIssue;
@@ -6,14 +20,25 @@ interface BoardCardProps {
 }
 
 export default function BoardCard({ data, onClick }: BoardCardProps) {
-  const IconType: Record<string, { icon: LucideIcon; color: string }> = {
+  const taskIcons: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
     Subtask: { icon: GitFork, color: "#B48CE0" },
     Bug: { icon: Bug, color: "#DE350B" },
     Epic: { icon: Zap, color: "#8B5CF6" },
   };
-  const { icon: Icon, color } = IconType[data.issueType] ?? {};
+
+  const priorityIcons: Record<string, { icon: LucideIcon; color: string }> = {
+    Highest: { icon: ChevronsUp, color: "#DE350B" },
+    High: { icon: ChevronUp, color: "#DE350B" },
+    Medium: { icon: Equal, color: "#E9A23B" },
+    Low: { icon: ChevronDown, color: "#378ADD" },
+    Lowest: { icon: ChevronsDown, color: "#378ADD" },
+    None: { icon: Equal, color: "#6B7280" },
+  };
+
+  const { icon: TaskIcon, color: taskColor } = taskIcons[data.issueType] ?? {};
+  const { icon: PriorityIcon, color: priorityColor } = priorityIcons[data.priority] ?? {};
 
   return (
     <>
@@ -43,11 +68,13 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
 
         <div className="card-subtags-container flex flex-row justify-between">
           <div className="flex items-center gap-2">
-            {Icon && <Icon size={18} style={{ color }} />}
+            {TaskIcon && <TaskIcon size={18} style={{ color: taskColor }} />}
             <p className="text-body-sm text-muted">{data.issueKey}</p>
           </div>
 
           <div className="flex items-center gap-5">
+            {PriorityIcon && <PriorityIcon size={18} style={{ color: priorityColor }} />}
+
             {data.storyPoint ? (
               <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{data.storyPoint}</div>
             ) : (

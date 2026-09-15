@@ -13,15 +13,36 @@ import type {
   ParentIssueOption,
   SprintFormVal,
   IssueSummary,
+  LoginFormVal,
+  LoginResponseDto,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
 
+function getToken(): string | null {
+  return localStorage.getItem("token");
+}
+
+function authHeader(): HeadersInit {
+  const token = getToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 async function apiFetch<T>(path: string): Promise<T | null> {
-  const res = await fetch(`${API_URL}${path}`);
+  const res = await fetch(`${API_URL}${path}`, {
+    headers: authHeader(),
+  });
 
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error("!res.ok error trigger");
+
+  if (res.status === 401) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "/login";
+    return null;
+  }
+
+  if (!res.ok) throw new Error("!res.ok error");
 
   const data = await res.json();
   return data as T;
@@ -30,7 +51,7 @@ async function apiFetch<T>(path: string): Promise<T | null> {
 async function apiPut<T>(path: string, data: unknown): Promise<T | null> {
   const res = await fetch(`${API_URL}${path}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...authHeader() },
     body: JSON.stringify(data),
   });
 
@@ -43,11 +64,15 @@ async function apiPut<T>(path: string, data: unknown): Promise<T | null> {
 async function apiPost<T>(path: string, data: unknown): Promise<T | null> {
   const res = await fetch(`${API_URL}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...authHeader() },
     body: JSON.stringify(data),
   });
 
-  if (!res.ok) return null;
+  if (!res.ok) {
+    const message = await res.text().catch(() => null);
+    throw new Error(message || `POST ${path} failed: ${res.status}`);
+  }
+
   return res.json() as Promise<T>;
 }
 
@@ -110,6 +135,10 @@ export function getIssueSummary(projectId: number, boardId: number, filterType: 
 }
 
 // POST REQUEST
+export function loginUser(data: LoginFormVal) {
+  return apiPost<LoginResponseDto>(`/user/login`, data);
+}
+
 export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
   return apiPost(`/Projects/${projectId}/Board/${boardId}`, data);
 }
