@@ -9,30 +9,33 @@ import BoardPicker from "./routes/BoardPicker";
 import AllIssueSummary from "./components/Summary/AllIssueSummary";
 import Login from "./routes/Login";
 import { AuthProvider } from "./context/AuthProvider";
+import { ToastProvider } from "./context/ToastProvider";
 import ProtectedRoute from "./routes/ProtectedRoute";
 
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Navigate to="/project" replace />} />
-          <Route path="/login" element={<Login />} />
+      <ToastProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Navigate to="/project" replace />} />
+            <Route path="/login" element={<Login />} />
 
-          <Route element={<ProtectedRoute />}>
-            <Route element={<AppLayout />}>
-              <Route path="/project" element={<ProjectPicker />} />
-              <Route path="/project/:projectId/board" element={<BoardPicker />} />
-              <Route path="/project/:projectId" element={<ProjectLayout />}>
-                <Route path="summary/:boardId" element={<Summary />} />
-                <Route path="board/:boardId/issues" element={<AllIssueSummary />} />
-                <Route path="backlog/:boardId" element={<Backlog />} />
-                <Route path="board/:boardId" element={<Dashboard />} />
+            <Route element={<ProtectedRoute />}>
+              <Route element={<AppLayout />}>
+                <Route path="/project" element={<ProjectPicker />} />
+                <Route path="/project/:projectId/board" element={<BoardPicker />} />
+                <Route path="/project/:projectId" element={<ProjectLayout />}>
+                  <Route path="summary/:boardId" element={<Summary />} />
+                  <Route path="board/:boardId/issues" element={<AllIssueSummary />} />
+                  <Route path="backlog/:boardId" element={<Backlog />} />
+                  <Route path="board/:boardId" element={<Dashboard />} />
+                </Route>
               </Route>
             </Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
+          </Routes>
+        </BrowserRouter>
+      </ToastProvider>
     </AuthProvider>
   );
 }

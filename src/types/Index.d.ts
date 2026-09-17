@@ -214,10 +214,10 @@ export interface LoginFormVal {
 }
 
 export interface SignupFormVal {
-  displayName: string;
-  username: string;
   email: string;
+  username: string;
   password: string;
+  displayName: string;
   avatarColor: string;
 }
 

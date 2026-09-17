@@ -4,7 +4,8 @@ import type { LoginFormVal, SignupFormVal } from "../types/Index";
 import { Eye, EyeOff, Plus, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
-import { useLogin } from "../hooks/useProjectQueries";
+import { useLogin, useSignUp } from "../hooks/useProjectQueries";
+import { useToast } from "../context/ToastContext";
 
 const AVATAR_COLORS = [
   "#EF4444",
@@ -30,7 +31,9 @@ export default function Login() {
 
   const navigate = useNavigate();
   const { login: setAuth } = useAuth();
+  const { showToast } = useToast();
   const loginMutation = useLogin();
+  const signInMutation = useSignUp();
 
   const signIn = useForm<LoginFormVal>({ defaultValues: { email: "", password: "" } });
   const signUp = useForm<SignupFormVal>({
@@ -54,8 +57,17 @@ export default function Login() {
     }
   }
 
-  function handleSignUp(data: SignupFormVal) {
-    console.log("sign up:", { ...data, avatarColor });
+  async function handleSignUp(data: SignupFormVal) {
+    try {
+      await signInMutation.mutateAsync({ ...data, avatarColor });
+      showToast("Account created successfully. You can now sign in.", "success");
+      signUp.reset();
+      setTab("signin");
+    } catch (error) {
+      startCooldown();
+      const message = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+      showToast(message, "error");
+    }
   }
 
   function startCooldown(seconds = 5) {

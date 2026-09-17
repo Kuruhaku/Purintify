@@ -15,8 +15,9 @@ import {
   createSprint,
   getIssueSummary,
   loginUser,
+  createUser,
 } from "../data/ApiFetch";
-import type { IssueFormVal, IssueType, LoginFormVal, SprintFormVal } from "../types/Index";
+import type { IssueFormVal, IssueType, LoginFormVal, SignupFormVal, SprintFormVal } from "../types/Index";
 
 // GET
 export function useProjects() {
@@ -102,11 +103,11 @@ export function useLogin() {
   });
 }
 
-// export function useSignUp() {
-//   return useMutation({
-//     mutationFn: (data: SignupFormVal) => (data),
-//   });
-// }
+export function useSignUp() {
+  return useMutation({
+    mutationFn: (data: SignupFormVal) => createUser(data),
+  });
+}
 
 export function useCreateSprint(projectId: number, boardId: number) {
   const queryClient = useQueryClient();
