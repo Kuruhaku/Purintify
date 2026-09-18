@@ -11,6 +11,7 @@ import Login from "./routes/Login";
 import { AuthProvider } from "./context/AuthProvider";
 import { ToastProvider } from "./context/ToastProvider";
 import ProtectedRoute from "./routes/ProtectedRoute";
+import Settings from "./routes/Settings";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
 
             <Route element={<ProtectedRoute />}>
               <Route element={<AppLayout />}>
+                <Route path="/settings" element={<Settings />} />
                 <Route path="/project" element={<ProjectPicker />} />
                 <Route path="/project/:projectId/board" element={<BoardPicker />} />
                 <Route path="/project/:projectId" element={<ProjectLayout />}>

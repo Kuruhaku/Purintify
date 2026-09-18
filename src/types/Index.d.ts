@@ -227,5 +227,6 @@ export interface LoginResponseDto {
   displayName: string;
   avatarColor: string;
   initials: string;
+  username: string;
   token: string;
 }

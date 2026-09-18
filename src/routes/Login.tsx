@@ -50,6 +50,7 @@ export default function Login() {
         displayName: result.displayName,
         avatarColor: result.avatarColor,
         initials: result.initials,
+        username: result.username,
       });
       navigate("/project", { replace: true });
     } catch {
