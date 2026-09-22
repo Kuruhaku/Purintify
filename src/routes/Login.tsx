@@ -52,6 +52,7 @@ export default function Login() {
         initials: result.initials,
         username: result.username,
       });
+      showToast("Account login successfully.");
       navigate("/project", { replace: true });
     } catch {
       startCooldown();

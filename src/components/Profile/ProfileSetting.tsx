@@ -1,15 +1,11 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Pencil, Check, X } from "lucide-react";
-
-interface ProfileFormVals {
-  username: string;
-  displayName: string;
-  avatarColor: string;
-}
+import type { ProfileFormVals } from "../../types/Index";
 
 interface ProfileProps {
   currentUser: {
+    id: number;
     displayName: string;
     username: string;
     email: string;
@@ -50,6 +46,7 @@ export default function ProfileSettings({ currentUser, onSave }: ProfileProps) {
     formState: { isDirty },
   } = useForm<ProfileFormVals>({
     defaultValues: {
+      id: currentUser.id,
       username: currentUser.username,
       displayName: currentUser.displayName,
       avatarColor: currentUser.avatarColor,

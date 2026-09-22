@@ -230,3 +230,10 @@ export interface LoginResponseDto {
   username: string;
   token: string;
 }
+
+export interface ProfileFormVals {
+  id: number;
+  username: string;
+  displayName: string;
+  avatarColor: string;
+}

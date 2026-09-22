@@ -16,8 +16,9 @@ import {
   getIssueSummary,
   loginUser,
   createUser,
+  updateUser,
 } from "../data/ApiFetch";
-import type { IssueFormVal, IssueType, LoginFormVal, SignupFormVal, SprintFormVal } from "../types/Index";
+import type { ProfileFormVals, IssueFormVal, IssueType, LoginFormVal, SignupFormVal, SprintFormVal } from "../types/Index";
 
 // GET
 export function useProjects() {
@@ -106,6 +107,12 @@ export function useLogin() {
 export function useSignUp() {
   return useMutation({
     mutationFn: (data: SignupFormVal) => createUser(data),
+  });
+}
+
+export function useEditUser() {
+  return useMutation({
+    mutationFn: (data: ProfileFormVals) => updateUser(data),
   });
 }
 

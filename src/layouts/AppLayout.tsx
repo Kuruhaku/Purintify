@@ -1,6 +1,8 @@
 import { Outlet, NavLink, useParams } from "react-router";
 import { LayoutGrid, Settings, LogOut, FolderKanban } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
+import { useNavigate } from "react-router";
+import { useToast } from "../context/ToastContext";
 
 interface NavItem {
   to: string;
@@ -28,11 +30,20 @@ function ShowNavItem({ to, label, icon: Icon, end }: NavItem) {
 
 export default function AppLayout() {
   const { user } = useAuth();
+  const { logout: setAuth } = useAuth();
   const { projectId } = useParams();
+  const navigate = useNavigate();
+  const { showToast } = useToast();
   const primaryNav: NavItem[] = [
     { to: "/project", label: "Projects", icon: FolderKanban, end: true },
     { to: `/project/${projectId}/board`, label: "Boards", icon: LayoutGrid },
   ];
+
+  function handleLogout() {
+    setAuth();
+    showToast("Account logout successfully.");
+    navigate("/login");
+  }
 
   return (
     <div className="app-shell flex h-screen">
@@ -64,7 +75,10 @@ export default function AppLayout() {
               Account
             </NavLink>
 
-            <button className="text-muted hover:bg-canvas-soft hover:text-ink text-body-sm flex items-center gap-3 rounded-md px-3 py-3 font-medium transition-normal">
+            <button
+              onClick={() => handleLogout()}
+              className="text-muted hover:bg-canvas-soft hover:text-ink text-body-sm flex w-full items-center gap-3 rounded-md px-3 py-3 font-medium transition-normal"
+            >
               <LogOut size={18} />
               Log out
             </button>

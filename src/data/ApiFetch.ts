@@ -16,6 +16,7 @@ import type {
   LoginFormVal,
   LoginResponseDto,
   SignupFormVal,
+  ProfileFormVals,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -155,4 +156,8 @@ export function createSprint(projectId: number, boardId: number, data: SprintFor
 // PUT REQUEST
 export function updateSpecificIssue(projectId: number, boardId: number, issueId: number, data: IssueFormVal) {
   return apiPut<null>(`/Projects/${projectId}/Board/${boardId}/${issueId}`, data);
+}
+
+export function updateUser(data: ProfileFormVals) {
+  return apiPut<null>(`/user/edit`, data);
 }

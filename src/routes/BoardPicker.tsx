@@ -29,8 +29,6 @@ export default function BoardPicker() {
     );
   }
 
-  console.log(boards);
-
   return (
     <section className="mx-auto max-w-2xl py-10">
       <h1 className="text-display-md mb-6 font-bold">All Boards</h1>
