@@ -17,6 +17,8 @@ import type {
   LoginResponseDto,
   SignupFormVal,
   ProfileFormVals,
+  IssueComment,
+  CommentFormVal,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -136,6 +138,10 @@ export function getIssueSummary(projectId: number, boardId: number, filterType: 
   );
 }
 
+export function getComments(projectId: number, boardId: number, issueId: number) {
+  return apiFetch<IssueComment[]>(`/Projects/${projectId}/Board/${boardId}/${issueId}/Comments`);
+}
+
 // POST REQUEST
 export function loginUser(data: LoginFormVal) {
   return apiPost<LoginResponseDto>(`/user/login`, data);
@@ -151,6 +157,10 @@ export function createIssue(projectId: number, boardId: number, data: IssueFormV
 
 export function createSprint(projectId: number, boardId: number, data: SprintFormVal) {
   return apiPost(`/Projects/${projectId}/Backlog/${boardId}/Sprint`, data);
+}
+
+export function createComment(projectId: number, boardId: number, issueId: number, data: CommentFormVal) {
+  return apiPost<IssueComment>(`/Projects/${projectId}/Board/${boardId}/${issueId}/Comments`, data);
 }
 
 // PUT REQUEST

@@ -3,6 +3,7 @@ import SubtasksSections from "./SubtaskSection";
 import { useIssue, useUpdateIssue } from "../../hooks/useProjectQueries";
 import type { IssueFormVal } from "../../types/Index";
 import IssueForm from "./IssueForm";
+import CommentSection from "./CommentSection";
 
 interface BoardTaskProps {
   projectId: number;
@@ -69,6 +70,10 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
       >
         <div className="subtask mt-6">
           <SubtasksSections subtask={issue.subTasks} />
+        </div>
+
+        <div className="comments mt-6">
+          <CommentSection projectId={projectId} boardId={boardId} issueId={issueId} />
         </div>
       </IssueForm>
     </div>

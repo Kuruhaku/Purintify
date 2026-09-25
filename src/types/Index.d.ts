@@ -237,3 +237,17 @@ export interface ProfileFormVals {
   displayName: string;
   avatarColor: string;
 }
+
+export interface IssueComment {
+  id: number;
+  authorId: number;
+  authorName: string;
+  authorInitials: string;
+  authorColor: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface CommentFormVal {
+  body: string;
+}

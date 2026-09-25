@@ -17,8 +17,18 @@ import {
   loginUser,
   createUser,
   updateUser,
+  getComments,
+  createComment,
 } from "../data/ApiFetch";
-import type { ProfileFormVals, IssueFormVal, IssueType, LoginFormVal, SignupFormVal, SprintFormVal } from "../types/Index";
+import type {
+  ProfileFormVals,
+  IssueFormVal,
+  IssueType,
+  LoginFormVal,
+  SignupFormVal,
+  SprintFormVal,
+  CommentFormVal,
+} from "../types/Index";
 
 // GET
 export function useProjects() {
@@ -154,5 +164,23 @@ export function useParentIssueOptions(projectId: number, boardId: number, types:
     queryKey: ["parentIssues", projectId, types],
     queryFn: () => getIssuesByType(projectId, boardId, types),
     enabled: types.length > 0,
+  });
+}
+
+export function useComments(projectId: number, boardId: number, issueId: number) {
+  return useQuery({
+    queryKey: ["comments", projectId, boardId, issueId],
+    queryFn: () => getComments(projectId, boardId, issueId),
+    enabled: !!issueId,
+  });
+}
+
+export function useCreateComment(projectId: number, boardId: number, issueId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: CommentFormVal) => createComment(projectId, boardId, issueId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["comments", projectId, boardId, issueId] });
+    },
   });
 }
