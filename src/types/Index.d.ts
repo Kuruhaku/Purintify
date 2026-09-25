@@ -214,10 +214,10 @@ export interface LoginFormVal {
 }
 
 export interface SignupFormVal {
-  displayName: string;
-  username: string;
   email: string;
+  username: string;
   password: string;
+  displayName: string;
   avatarColor: string;
 }
 
@@ -227,5 +227,27 @@ export interface LoginResponseDto {
   displayName: string;
   avatarColor: string;
   initials: string;
+  username: string;
   token: string;
+}
+
+export interface ProfileFormVals {
+  id: number;
+  username: string;
+  displayName: string;
+  avatarColor: string;
+}
+
+export interface IssueComment {
+  id: number;
+  authorId: number;
+  authorName: string;
+  authorInitials: string;
+  authorColor: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface CommentFormVal {
+  body: string;
 }

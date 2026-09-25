@@ -4,6 +4,7 @@ export interface AuthUser {
   id: number;
   email: string;
   displayName: string;
+  username: string;
   avatarColor: string;
   initials: string;
 }
