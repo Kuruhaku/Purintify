@@ -19,6 +19,8 @@ import type {
   ProfileFormVals,
   IssueComment,
   CommentFormVal,
+  BoardFormVal,
+  ProjectFormVal,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -101,7 +103,7 @@ export function getAllBoard(projectId: number) {
   return apiFetch<GetAllBoard[]>(`/projects/${projectId}/boards`);
 }
 
-export function getBoard(projectId: number, boardId: number) {
+export function getSpecificBoard(projectId: number, boardId: number) {
   return apiFetch<BoardIssue[]>(`/projects/${projectId}/boards/${boardId}`);
 }
 
@@ -151,12 +153,20 @@ export function createUser(data: SignupFormVal) {
   return apiPost(`/user/register`, data);
 }
 
-export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
-  return apiPost(`/projects/${projectId}/boards/${boardId}/issues`, data);
+export function createProject(data: ProjectFormVal) {
+  return apiPost(`/projects`, data);
+}
+
+export function createBoard(projectId: number, data: BoardFormVal) {
+  return apiPost(`/projects/${projectId}/boards`, data);
 }
 
 export function createSprint(projectId: number, boardId: number, data: SprintFormVal) {
   return apiPost(`/projects/${projectId}/boards/${boardId}/sprints`, data);
+}
+
+export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
+  return apiPost(`/projects/${projectId}/boards/${boardId}/issues`, data);
 }
 
 export function createComment(projectId: number, boardId: number, issueId: number, data: CommentFormVal) {
@@ -171,3 +181,27 @@ export function updateSpecificIssue(projectId: number, boardId: number, issueId:
 export function updateUser(data: ProfileFormVals) {
   return apiPut<null>(`/user/edit`, data);
 }
+
+export function updateSpecificProject(projectId: number, data: SprintFormVal) {
+  return apiPut<null>(`/projects/${projectId}`, data);
+}
+
+export function updateSpecificBoard(projectId: number, boardId: number, data: BoardFormVal) {
+  return apiPut<null>(`/projects/${projectId}/boards/${boardId}`, data);
+}
+
+export function updateSpecificSprint(projectId: number, boardId: number, sprintId: number, data: SprintFormVal) {
+  return apiPut<null>(`projects/${projectId}/boards/${boardId}/sprints/${sprintId}`, data);
+}
+
+export function updateSpecificComment(
+  projectId: number,
+  boardId: number,
+  issueId: number,
+  commentId: number,
+  data: CommentFormVal,
+) {
+  return apiPut<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments/${commentId}`, data);
+}
+
+// DELETE REQUEST

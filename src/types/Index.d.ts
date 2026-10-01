@@ -151,30 +151,6 @@ export interface ProjectSummary {
   teamWorkload: TeamWorkload[];
 }
 
-export interface IssueFormVal {
-  title: string;
-  description: string;
-  issueType: IssueType;
-  status: IssueStatus;
-  priority: IssuePriority | null;
-  parentId: number | null;
-  parentIssueKey: string | null;
-  parentTitle: string | null;
-  dueDate: string | date | null;
-  startDate: string | date | null;
-  reporterId: number | null;
-  assigneeId: number | null;
-  teamId: number | null;
-  sprintId: number | null;
-  storyPoints: number | null;
-}
-
-export interface SprintFormVal {
-  goal: string;
-  startDate: string;
-  endDate: string;
-}
-
 export interface ParentIssueOption {
   id: number;
   issueKey: string;
@@ -208,6 +184,68 @@ export interface IssueSummary {
   resolvedAt: string | null;
 }
 
+export interface LoginResponseDto {
+  id: number;
+  email: string;
+  displayName: string;
+  avatarColor: string;
+  initials: string;
+  username: string;
+  token: string;
+}
+
+export interface IssueComment {
+  id: number;
+  authorId: number;
+  authorName: string;
+  authorInitials: string;
+  authorColor: string;
+  body: string;
+  createdAt: string;
+}
+
+// FORMS VALUE
+export interface IssueFormVal {
+  title: string;
+  description: string;
+  issueType: IssueType;
+  status: IssueStatus;
+  priority: IssuePriority | null;
+  parentId: number | null;
+  parentIssueKey: string | null;
+  parentTitle: string | null;
+  dueDate: string | date | null;
+  startDate: string | date | null;
+  reporterId: number | null;
+  assigneeId: number | null;
+  teamId: number | null;
+  sprintId: number | null;
+  storyPoints: number | null;
+}
+
+export interface CommentFormVal {
+  body: string;
+}
+
+export interface ProjectFormVal {
+  projectKey: string;
+  name: string;
+  description: string;
+  projectType: string;
+  leadId: number;
+}
+
+export interface BoardFormVal {
+  boardType: string;
+  name: string;
+}
+
+export interface SprintFormVal {
+  goal: string;
+  startDate: string;
+  endDate: string;
+}
+
 export interface LoginFormVal {
   email: string;
   password: string;
@@ -221,33 +259,9 @@ export interface SignupFormVal {
   avatarColor: string;
 }
 
-export interface LoginResponseDto {
-  id: number;
-  email: string;
-  displayName: string;
-  avatarColor: string;
-  initials: string;
-  username: string;
-  token: string;
-}
-
 export interface ProfileFormVals {
   id: number;
   username: string;
   displayName: string;
   avatarColor: string;
-}
-
-export interface IssueComment {
-  id: number;
-  authorId: number;
-  authorName: string;
-  authorInitials: string;
-  authorColor: string;
-  body: string;
-  createdAt: string;
-}
-
-export interface CommentFormVal {
-  body: string;
 }
