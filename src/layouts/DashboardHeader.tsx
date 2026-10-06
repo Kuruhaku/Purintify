@@ -1,7 +1,9 @@
-import { Share2, Circle, Rows3, LayoutGrid } from "lucide-react";
+import { Share2, Circle, Rows3, LayoutGrid, UserPlus, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { NavLink, useParams } from "react-router";
-import { useProjects } from "../hooks/useProjectQueries";
+import { useProjectAdmin, useProjects } from "../hooks/useProjectQueries";
+import { useState } from "react";
+import AddMemberModal from "../components/ProjectMember/AddMemberModal";
 
 interface NavTabValue {
   to: string;
@@ -12,6 +14,9 @@ interface NavTabValue {
 export default function DashboardHeader() {
   const { boardId, projectId } = useParams();
   const { data: projects } = useProjects();
+  const isAdmin = useProjectAdmin(Number(projectId));
+  const [isAddOpen, setIsAddOpen] = useState(false);
+  const [isManageOpen, setIsManageOpen] = useState(false);
 
   const boardName =
     projects?.find((p) => p.id === Number(projectId))?.boards.find((b) => b.id === Number(boardId))?.name ?? "Board";
@@ -44,6 +49,24 @@ export default function DashboardHeader() {
           <button className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
             <Share2 size={18} />
           </button>
+
+          {isAdmin && (
+            <>
+              <button
+                onClick={() => setIsAddOpen(true)}
+                className="border-hairline hover:bg-canvas-soft hover:text-ink flex items-center gap-1.5 rounded-md border px-3 py-2 text-sm transition-normal hover:-translate-y-px"
+              >
+                <UserPlus size={16} /> Add Member
+              </button>
+
+              <button
+                onClick={() => setIsManageOpen(true)}
+                className="border-hairline hover:bg-canvas-soft hover:text-ink flex items-center gap-1.5 rounded-md border px-3 py-2 text-sm transition-normal hover:-translate-y-px"
+              >
+                <User size={16} /> Manage Member
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -52,6 +75,8 @@ export default function DashboardHeader() {
           <NavTab key={tab.to} {...tab} />
         ))}
       </nav>
+
+      {isAddOpen && <AddMemberModal projectId={Number(projectId)} onClose={() => setIsAddOpen(false)} />}
     </header>
   );
 }

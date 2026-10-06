@@ -21,6 +21,9 @@ import type {
   CommentFormVal,
   BoardFormVal,
   ProjectFormVal,
+  UpdateMemberVals,
+  AddMemberVals,
+  ProjectMember,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -54,6 +57,21 @@ async function apiFetch<T>(path: string): Promise<T | null> {
   return data as T;
 }
 
+async function apiPost<T>(path: string, data: unknown): Promise<T | null> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...authHeader() },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) {
+    const message = await res.text().catch(() => null);
+    throw new Error(message || `POST ${path} failed: ${res.status}`);
+  }
+
+  return res.json() as Promise<T>;
+}
+
 async function apiPut<T>(path: string, data: unknown): Promise<T | null> {
   const res = await fetch(`${API_URL}${path}`, {
     method: "PUT",
@@ -67,17 +85,14 @@ async function apiPut<T>(path: string, data: unknown): Promise<T | null> {
   return res.json() as Promise<T>;
 }
 
-async function apiPost<T>(path: string, data: unknown): Promise<T | null> {
+async function apiDelete<T>(path: string): Promise<T | null> {
   const res = await fetch(`${API_URL}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...authHeader() },
-    body: JSON.stringify(data),
+    method: "DELETE",
+    headers: authHeader(),
   });
 
-  if (!res.ok) {
-    const message = await res.text().catch(() => null);
-    throw new Error(message || `POST ${path} failed: ${res.status}`);
-  }
+  if (!res.ok) throw new Error(`DELETE ${path} failed: ${res.status}`);
+  if (res.status === 204) return null;
 
   return res.json() as Promise<T>;
 }
@@ -136,12 +151,20 @@ export function getIssuesByType(projectId: number, boardId: number, types: strin
 
 export function getIssueSummary(projectId: number, boardId: number, filterType: "priority" | "type" | "assignee", value: string) {
   return apiFetch<IssueSummary[]>(
-    `/Projects/${projectId}/Summary/${boardId}/issue/${filterType}?value=${encodeURIComponent(value)}`,
+    `/projects/${projectId}/boards/${boardId}/summary/issues/${filterType}?value=${encodeURIComponent(value)}`,
   );
 }
 
 export function getComments(projectId: number, boardId: number, issueId: number) {
   return apiFetch<IssueComment[]>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments`);
+}
+
+export function getProjectMembers(projectId: number) {
+  return apiFetch<ProjectMember[]>(`/projects/${projectId}/members`);
+}
+
+export function searchUsers(query: string) {
+  return apiFetch<UserRef[]>(`/user/search?query=${encodeURIComponent(query)}&limit=10`);
 }
 
 // POST REQUEST
@@ -171,6 +194,10 @@ export function createIssue(projectId: number, boardId: number, data: IssueFormV
 
 export function createComment(projectId: number, boardId: number, issueId: number, data: CommentFormVal) {
   return apiPost<IssueComment>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments`, data);
+}
+
+export function addMember(projectId: number, data: AddMemberVals) {
+  return apiPost(`/projects/${projectId}/members`, data);
 }
 
 // PUT REQUEST
@@ -204,4 +231,11 @@ export function updateSpecificComment(
   return apiPut<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments/${commentId}`, data);
 }
 
+export function updateMember(projectId: number, userId: number, data: UpdateMemberVals) {
+  return apiPut<null>(`/projects/${projectId}/members/${userId}/role`, data);
+}
+
 // DELETE REQUEST
+export function removeMember(projectId: number, userId: number) {
+  return apiDelete<null>(`/projects/${projectId}/members/${userId}`);
+}

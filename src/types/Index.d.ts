@@ -2,7 +2,7 @@
 export type IssueType = "Epic" | "Story" | "Task" | "Bug" | "Subtask";
 export type IssueStatus = "Todo" | "InProgress" | "InReview" | "Done";
 export type IssuePriority = "Lowest" | "Low" | "Medium" | "High" | "Highest";
-
+export type ProjectRole = "Viewer" | "Member" | "Admin";
 export interface BoardSummary {
   id: number;
   name: string;
@@ -204,6 +204,16 @@ export interface IssueComment {
   createdAt: string;
 }
 
+export interface ProjectMember {
+  id: number;
+  userId: number;
+  displayName: string;
+  avatarColor: string;
+  teamId: number;
+  teamName: string;
+  role: ProjectRole;
+}
+
 // FORMS VALUE
 export interface IssueFormVal {
   title: string;
@@ -264,4 +274,14 @@ export interface ProfileFormVals {
   username: string;
   displayName: string;
   avatarColor: string;
+}
+
+export interface AddMemberVals {
+  userId: number;
+  teamId: number;
+  role: ProjectRole;
+}
+
+export interface UpdateMemberVals {
+  role: ProjectRole;
 }

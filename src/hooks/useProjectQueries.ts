@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  getBoard,
+  getSpecificBoard,
   getSummary,
   getBacklog,
   getProjects,
@@ -19,7 +19,13 @@ import {
   updateUser,
   getComments,
   createComment,
+  getProjectMembers,
+  addMember,
+  updateMember,
+  removeMember,
+  searchUsers,
 } from "../data/ApiFetch";
+
 import type {
   ProfileFormVals,
   IssueFormVal,
@@ -28,7 +34,10 @@ import type {
   SignupFormVal,
   SprintFormVal,
   CommentFormVal,
+  AddMemberVals,
+  UpdateMemberVals,
 } from "../types/Index";
+import { useAuth } from "./useAuth";
 
 // GET
 export function useProjects() {
@@ -69,7 +78,7 @@ export function useGetBoards(projectId: number) {
 export function useBoard(projectId: number, boardId: number) {
   return useQuery({
     queryKey: ["board", projectId, boardId],
-    queryFn: () => getBoard(projectId, boardId),
+    queryFn: () => getSpecificBoard(projectId, boardId),
   });
 }
 
@@ -182,5 +191,60 @@ export function useCreateComment(projectId: number, boardId: number, issueId: nu
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["comments", projectId, boardId, issueId] });
     },
+  });
+}
+
+// Projects Members
+export function useProjectsMembers(projectId: number) {
+  return useQuery({
+    queryKey: ["members", projectId],
+    queryFn: () => getProjectMembers(projectId),
+    enabled: !!projectId,
+    staleTime: 60_000,
+  });
+}
+
+export function useProjectAdmin(projectId: number) {
+  const { user } = useAuth();
+  const { data: members } = useProjectsMembers(projectId);
+  return members?.some((m) => m.userId === user?.id && m.role === "Admin") ?? false;
+}
+
+export function useAddMember(projectId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: AddMemberVals) => addMember(projectId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["members", projectId] });
+    },
+  });
+}
+
+export function useUpdateMemberRole(projectId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ userId, data }: { userId: number; data: UpdateMemberVals }) => updateMember(projectId, userId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["members", projectId] });
+    },
+  });
+}
+
+export function useRemoveMember(projectId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (userId: number) => removeMember(projectId, userId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["members", projectId] });
+    },
+  });
+}
+
+export function useSearchUsers(query: string) {
+  return useQuery({
+    queryKey: ["userSearch", query],
+    queryFn: () => searchUsers(query),
+    enabled: query.trim().length >= 2,
+    staleTime: 30_000,
   });
 }
