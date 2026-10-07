@@ -4,6 +4,7 @@ import { NavLink, useParams } from "react-router";
 import { useProjectAdmin, useProjects } from "../hooks/useProjectQueries";
 import { useState } from "react";
 import AddMemberModal from "../components/ProjectMember/AddMemberModal";
+import EditMembersModal from "../components/ProjectMember/EditMemberModal";
 
 interface NavTabValue {
   to: string;
@@ -77,6 +78,7 @@ export default function DashboardHeader() {
       </nav>
 
       {isAddOpen && <AddMemberModal projectId={Number(projectId)} onClose={() => setIsAddOpen(false)} />}
+      {isManageOpen && <EditMembersModal projectId={Number(projectId)} onClose={() => setIsManageOpen(false)} />}
     </header>
   );
 }
