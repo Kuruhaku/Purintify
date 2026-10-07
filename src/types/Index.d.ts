@@ -2,7 +2,7 @@
 export type IssueType = "Epic" | "Story" | "Task" | "Bug" | "Subtask";
 export type IssueStatus = "Todo" | "InProgress" | "InReview" | "Done";
 export type IssuePriority = "Lowest" | "Low" | "Medium" | "High" | "Highest";
-
+export type ProjectRole = "Viewer" | "Member" | "Admin";
 export interface BoardSummary {
   id: number;
   name: string;
@@ -151,30 +151,6 @@ export interface ProjectSummary {
   teamWorkload: TeamWorkload[];
 }
 
-export interface IssueFormVal {
-  title: string;
-  description: string;
-  issueType: IssueType;
-  status: IssueStatus;
-  priority: IssuePriority | null;
-  parentId: number | null;
-  parentIssueKey: string | null;
-  parentTitle: string | null;
-  dueDate: string | date | null;
-  startDate: string | date | null;
-  reporterId: number | null;
-  assigneeId: number | null;
-  teamId: number | null;
-  sprintId: number | null;
-  storyPoints: number | null;
-}
-
-export interface SprintFormVal {
-  goal: string;
-  startDate: string;
-  endDate: string;
-}
-
 export interface ParentIssueOption {
   id: number;
   issueKey: string;
@@ -208,6 +184,78 @@ export interface IssueSummary {
   resolvedAt: string | null;
 }
 
+export interface LoginResponseDto {
+  id: number;
+  email: string;
+  displayName: string;
+  avatarColor: string;
+  initials: string;
+  username: string;
+  token: string;
+}
+
+export interface IssueComment {
+  id: number;
+  authorId: number;
+  authorName: string;
+  authorInitials: string;
+  authorColor: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface ProjectMember {
+  id: number;
+  userId: number;
+  displayName: string;
+  avatarColor: string;
+  teamId: number;
+  teamName: string;
+  role: ProjectRole;
+}
+
+// FORMS VALUE
+export interface IssueFormVal {
+  title: string;
+  description: string;
+  issueType: IssueType;
+  status: IssueStatus;
+  priority: IssuePriority | null;
+  parentId: number | null;
+  parentIssueKey: string | null;
+  parentTitle: string | null;
+  dueDate: string | date | null;
+  startDate: string | date | null;
+  reporterId: number | null;
+  assigneeId: number | null;
+  teamId: number | null;
+  sprintId: number | null;
+  storyPoints: number | null;
+}
+
+export interface CommentFormVal {
+  body: string;
+}
+
+export interface ProjectFormVal {
+  projectKey: string;
+  name: string;
+  description: string;
+  projectType: string;
+  leadId: number;
+}
+
+export interface BoardFormVal {
+  boardType: string;
+  name: string;
+}
+
+export interface SprintFormVal {
+  goal: string;
+  startDate: string;
+  endDate: string;
+}
+
 export interface LoginFormVal {
   email: string;
   password: string;
@@ -221,16 +269,6 @@ export interface SignupFormVal {
   avatarColor: string;
 }
 
-export interface LoginResponseDto {
-  id: number;
-  email: string;
-  displayName: string;
-  avatarColor: string;
-  initials: string;
-  username: string;
-  token: string;
-}
-
 export interface ProfileFormVals {
   id: number;
   username: string;
@@ -238,16 +276,12 @@ export interface ProfileFormVals {
   avatarColor: string;
 }
 
-export interface IssueComment {
-  id: number;
-  authorId: number;
-  authorName: string;
-  authorInitials: string;
-  authorColor: string;
-  body: string;
-  createdAt: string;
+export interface AddMemberVals {
+  userId: number;
+  teamId: number;
+  role: ProjectRole;
 }
 
-export interface CommentFormVal {
-  body: string;
+export interface UpdateMemberVals {
+  role: ProjectRole;
 }

@@ -19,6 +19,11 @@ import type {
   ProfileFormVals,
   IssueComment,
   CommentFormVal,
+  BoardFormVal,
+  ProjectFormVal,
+  UpdateMemberVals,
+  AddMemberVals,
+  ProjectMember,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -52,19 +57,6 @@ async function apiFetch<T>(path: string): Promise<T | null> {
   return data as T;
 }
 
-async function apiPut<T>(path: string, data: unknown): Promise<T | null> {
-  const res = await fetch(`${API_URL}${path}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json", ...authHeader() },
-    body: JSON.stringify(data),
-  });
-
-  if (!res.ok) throw new Error(`PUT ${path} failed: ${res.status}`);
-  if (res.status === 204) return null;
-
-  return res.json() as Promise<T>;
-}
-
 async function apiPost<T>(path: string, data: unknown): Promise<T | null> {
   const res = await fetch(`${API_URL}${path}`, {
     method: "POST",
@@ -80,41 +72,66 @@ async function apiPost<T>(path: string, data: unknown): Promise<T | null> {
   return res.json() as Promise<T>;
 }
 
+async function apiPut<T>(path: string, data: unknown): Promise<T | null> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...authHeader() },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) throw new Error(`PUT ${path} failed: ${res.status}`);
+  if (res.status === 204) return null;
+
+  return res.json() as Promise<T>;
+}
+
+async function apiDelete<T>(path: string): Promise<T | null> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "DELETE",
+    headers: authHeader(),
+  });
+
+  if (!res.ok) throw new Error(`DELETE ${path} failed: ${res.status}`);
+  if (res.status === 204) return null;
+
+  return res.json() as Promise<T>;
+}
+
 // GET REQUEST
 export function getProjects() {
-  return apiFetch<ProjectList[]>(`/Project`);
+  return apiFetch<ProjectList[]>(`/projects`);
 }
 
 export function getUser() {
-  return apiFetch<UserRef[]>(`/Project/User`);
+  return apiFetch<UserRef[]>(`/user`);
 }
 
 export function getSprint(projectId: number, boardId: number) {
-  return apiFetch<AllSprints[]>(`/Project/${projectId}/Board/${boardId}/Sprint`);
+  return apiFetch<AllSprints[]>(`/projects/${projectId}/boards/${boardId}/sprints`);
 }
 
 export function getTeams() {
-  return apiFetch<AllTeams[]>(`/Project/Team`);
+  return apiFetch<AllTeams[]>(`/team`);
 }
 
 export function getAllBoard(projectId: number) {
-  return apiFetch<GetAllBoard[]>(`/Projects/${projectId}/Board`);
+  return apiFetch<GetAllBoard[]>(`/projects/${projectId}/boards`);
 }
 
-export function getBoard(projectId: number, boardId: number) {
-  return apiFetch<BoardIssue[]>(`/Projects/${projectId}/Board/${boardId}`);
+export function getSpecificBoard(projectId: number, boardId: number) {
+  return apiFetch<BoardIssue[]>(`/projects/${projectId}/boards/${boardId}`);
 }
 
 export function getIssue(projectId: number, boardId: number, issueId: number) {
-  return apiFetch<TaskIssue>(`/Projects/${projectId}/Board/${boardId}/${issueId}`);
+  return apiFetch<TaskIssue>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}`);
 }
 
 export function getBacklog(projectId: number, boardId: number) {
-  return apiFetch<BacklogSprint[]>(`/Projects/${projectId}/Backlog/${boardId}`);
+  return apiFetch<BacklogSprint[]>(`/projects/${projectId}/boards/${boardId}/backlog`);
 }
 
 export function getSummary(projectId: number, boardId: number) {
-  return apiFetch<ProjectSummary>(`/Projects/${projectId}/Summary/${boardId}`);
+  return apiFetch<ProjectSummary>(`/projects/${projectId}/boards/${boardId}/summary`);
 }
 
 export function issuesByStatus(issues: BoardIssue[]): BoardColumns {
@@ -129,17 +146,25 @@ export function issuesByStatus(issues: BoardIssue[]): BoardColumns {
 export function getIssuesByType(projectId: number, boardId: number, types: string[]) {
   if (types.length === 0) return Promise.resolve([]);
   const qs = types.map((t) => `types=${t}`).join("&");
-  return apiFetch<ParentIssueOption[]>(`/Projects/${projectId}/Board/${boardId}/issues?${qs}`);
+  return apiFetch<ParentIssueOption[]>(`/projects/${projectId}/boards/${boardId}/issues?${qs}`);
 }
 
 export function getIssueSummary(projectId: number, boardId: number, filterType: "priority" | "type" | "assignee", value: string) {
   return apiFetch<IssueSummary[]>(
-    `/Projects/${projectId}/Summary/${boardId}/issue/${filterType}?value=${encodeURIComponent(value)}`,
+    `/projects/${projectId}/boards/${boardId}/summary/issues/${filterType}?value=${encodeURIComponent(value)}`,
   );
 }
 
 export function getComments(projectId: number, boardId: number, issueId: number) {
-  return apiFetch<IssueComment[]>(`/Projects/${projectId}/Board/${boardId}/${issueId}/Comments`);
+  return apiFetch<IssueComment[]>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments`);
+}
+
+export function getProjectMembers(projectId: number) {
+  return apiFetch<ProjectMember[]>(`/projects/${projectId}/members`);
+}
+
+export function searchUsers(query: string) {
+  return apiFetch<UserRef[]>(`/user/search?query=${encodeURIComponent(query)}&limit=10`);
 }
 
 // POST REQUEST
@@ -151,23 +176,66 @@ export function createUser(data: SignupFormVal) {
   return apiPost(`/user/register`, data);
 }
 
-export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
-  return apiPost(`/Projects/${projectId}/Board/${boardId}`, data);
+export function createProject(data: ProjectFormVal) {
+  return apiPost(`/projects`, data);
+}
+
+export function createBoard(projectId: number, data: BoardFormVal) {
+  return apiPost(`/projects/${projectId}/boards`, data);
 }
 
 export function createSprint(projectId: number, boardId: number, data: SprintFormVal) {
-  return apiPost(`/Projects/${projectId}/Backlog/${boardId}/Sprint`, data);
+  return apiPost(`/projects/${projectId}/boards/${boardId}/sprints`, data);
+}
+
+export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {
+  return apiPost(`/projects/${projectId}/boards/${boardId}/issues`, data);
 }
 
 export function createComment(projectId: number, boardId: number, issueId: number, data: CommentFormVal) {
-  return apiPost<IssueComment>(`/Projects/${projectId}/Board/${boardId}/${issueId}/Comments`, data);
+  return apiPost<IssueComment>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments`, data);
+}
+
+export function addMember(projectId: number, data: AddMemberVals) {
+  return apiPost(`/projects/${projectId}/members`, data);
 }
 
 // PUT REQUEST
 export function updateSpecificIssue(projectId: number, boardId: number, issueId: number, data: IssueFormVal) {
-  return apiPut<null>(`/Projects/${projectId}/Board/${boardId}/${issueId}`, data);
+  return apiPut<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}`, data);
 }
 
 export function updateUser(data: ProfileFormVals) {
   return apiPut<null>(`/user/edit`, data);
+}
+
+export function updateSpecificProject(projectId: number, data: SprintFormVal) {
+  return apiPut<null>(`/projects/${projectId}`, data);
+}
+
+export function updateSpecificBoard(projectId: number, boardId: number, data: BoardFormVal) {
+  return apiPut<null>(`/projects/${projectId}/boards/${boardId}`, data);
+}
+
+export function updateSpecificSprint(projectId: number, boardId: number, sprintId: number, data: SprintFormVal) {
+  return apiPut<null>(`projects/${projectId}/boards/${boardId}/sprints/${sprintId}`, data);
+}
+
+export function updateSpecificComment(
+  projectId: number,
+  boardId: number,
+  issueId: number,
+  commentId: number,
+  data: CommentFormVal,
+) {
+  return apiPut<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments/${commentId}`, data);
+}
+
+export function updateMember(projectId: number, userId: number, data: UpdateMemberVals) {
+  return apiPut<null>(`/projects/${projectId}/members/${userId}/role`, data);
+}
+
+// DELETE REQUEST
+export function removeMember(projectId: number, userId: number) {
+  return apiDelete<null>(`/projects/${projectId}/members/${userId}`);
 }
