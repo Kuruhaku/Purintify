@@ -19,7 +19,7 @@ export default function ProjectPicker() {
           onClick={() => setOpenCreate(true)}
           className="btn-secondary flex items-center gap-1.5 transition-all duration-200 hover:-translate-y-px hover:opacity-90"
         >
-          <Plus size={16} />
+          <Plus size={16} /> Create project
         </button>
       </div>
 
