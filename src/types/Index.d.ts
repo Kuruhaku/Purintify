@@ -29,6 +29,18 @@ export interface ProjectList {
   key: string;
   name: string;
   boards: BoardSumamry[];
+  role: ProjectRole;
+}
+
+export interface ProjectDetail {
+  id: number;
+  projectKey: string;
+  name: string;
+  description: string | null;
+  projectType: string;
+  leadId: number;
+  ownerId: number;
+  createdAt: string;
 }
 
 export interface TaskIssue {
@@ -243,6 +255,12 @@ export interface ProjectFormVal {
   description: string;
   projectType: string;
   leadId: number;
+}
+
+export interface UpdateProjectVal {
+  name: string;
+  description: string;
+  projectType: string;
 }
 
 export interface BoardFormVal {
