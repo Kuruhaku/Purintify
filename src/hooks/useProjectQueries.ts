@@ -28,6 +28,7 @@ import {
   updateSpecificProject,
   createBoard,
   updateSpecificBoard,
+  getSpecificProject,
 } from "../data/ApiFetch";
 
 import type {
@@ -256,7 +257,7 @@ export function useSearchUsers(query: string) {
   });
 }
 
-export function useProject(projectId: number | undefined) {
+export function useSpecificProject(projectId: number | undefined) {
   return useQuery({
     queryKey: ["projectDetail", projectId],
     queryFn: () => getSpecificProject(projectId!),

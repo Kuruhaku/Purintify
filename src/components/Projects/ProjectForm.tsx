@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import type { ProjectDetail, ProjectFormVal } from "../../types/Index";
-import { useUpdateProject, useCreateProject, useProject } from "../../hooks/useProjectQueries";
+import { useUpdateProject, useCreateProject, useSpecificProject } from "../../hooks/useProjectQueries";
 import { X } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 
@@ -28,6 +28,7 @@ function ProjectForm({ project, leadId, onClose }: ProjectFormProps) {
   const isEdit = project !== undefined;
   const createProject = useCreateProject();
   const updateProject = useUpdateProject();
+  console.log(updateProject);
 
   const {
     register,
@@ -108,7 +109,7 @@ function ProjectForm({ project, leadId, onClose }: ProjectFormProps) {
           />
 
           <p className="text-muted text-body-sm mt-1">
-            {isEdit ? "They key can't be change afte creation." : "Prefix for issue keys, e.g. PUR-12."}
+            {isEdit ? "They key can't be change after creation." : "Prefix for issue keys, e.g. PUR-12."}
           </p>
           {errors.projectKey && <p className="text-semantic-error text-body-sm mt-1">{errors.projectKey.message}</p>}
         </div>
@@ -166,7 +167,9 @@ function ProjectForm({ project, leadId, onClose }: ProjectFormProps) {
 export default function ProjectFormModal({ projectId, onClose }: ProjectFormModalProps) {
   const isEdit = projectId !== undefined;
   const { user } = useAuth();
-  const { data: project, isLoading } = useProject(projectId);
+  const { data: project, isLoading } = useSpecificProject(projectId);
+  console.log(projectId);
+  console.log(project);
 
   return (
     <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/70" onClick={onClose}>
