@@ -24,6 +24,11 @@ import {
   updateMember,
   removeMember,
   searchUsers,
+  createProject,
+  updateSpecificProject,
+  createBoard,
+  updateSpecificBoard,
+  getSpecificProject,
 } from "../data/ApiFetch";
 
 import type {
@@ -36,6 +41,9 @@ import type {
   CommentFormVal,
   AddMemberVals,
   UpdateMemberVals,
+  ProjectFormVal,
+  UpdateProjectVal,
+  BoardFormVal,
 } from "../types/Index";
 import { useAuth } from "./useAuth";
 
@@ -246,5 +254,54 @@ export function useSearchUsers(query: string) {
     queryFn: () => searchUsers(query),
     enabled: query.trim().length >= 2,
     staleTime: 30_000,
+  });
+}
+
+export function useSpecificProject(projectId: number | undefined) {
+  return useQuery({
+    queryKey: ["projectDetail", projectId],
+    queryFn: () => getSpecificProject(projectId!),
+    enabled: !!projectId,
+  });
+}
+
+export function useCreateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: ProjectFormVal) => createProject(data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["project"] }),
+  });
+}
+
+export function useUpdateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ projectId, data }: { projectId: number; data: UpdateProjectVal }) => updateSpecificProject(projectId, data),
+    onSuccess: (_result, { projectId }) => {
+      queryClient.invalidateQueries({ queryKey: ["project"] });
+      queryClient.invalidateQueries({ queryKey: ["projectDetail", projectId] });
+    },
+  });
+}
+
+export function useCreateBoard(projectId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: BoardFormVal) => createBoard(projectId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["boards", projectId] });
+      queryClient.invalidateQueries({ queryKey: ["project"] });
+    },
+  });
+}
+
+export function useUpdateBoard(projectId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ boardId, data }: { boardId: number; data: BoardFormVal }) => updateSpecificBoard(projectId, boardId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["boards", projectId] });
+      queryClient.invalidateQueries({ queryKey: ["project"] });
+    },
   });
 }

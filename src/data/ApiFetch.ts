@@ -24,6 +24,8 @@ import type {
   UpdateMemberVals,
   AddMemberVals,
   ProjectMember,
+  UpdateProjectVal,
+  ProjectDetail,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -100,6 +102,10 @@ async function apiDelete<T>(path: string): Promise<T | null> {
 // GET REQUEST
 export function getProjects() {
   return apiFetch<ProjectList[]>(`/projects`);
+}
+
+export function getSpecificProject(projectId: number) {
+  return apiFetch<ProjectDetail>(`/projects/${projectId}`);
 }
 
 export function getUser() {
@@ -209,7 +215,7 @@ export function updateUser(data: ProfileFormVals) {
   return apiPut<null>(`/user/edit`, data);
 }
 
-export function updateSpecificProject(projectId: number, data: SprintFormVal) {
+export function updateSpecificProject(projectId: number, data: UpdateProjectVal) {
   return apiPut<null>(`/projects/${projectId}`, data);
 }
 
@@ -218,7 +224,7 @@ export function updateSpecificBoard(projectId: number, boardId: number, data: Bo
 }
 
 export function updateSpecificSprint(projectId: number, boardId: number, sprintId: number, data: SprintFormVal) {
-  return apiPut<null>(`projects/${projectId}/boards/${boardId}/sprints/${sprintId}`, data);
+  return apiPut<null>(`/projects/${projectId}/boards/${boardId}/sprints/${sprintId}`, data);
 }
 
 export function updateSpecificComment(
