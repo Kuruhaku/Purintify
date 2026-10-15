@@ -2,7 +2,7 @@ import { useParams, useSearchParams } from "react-router";
 import BacklogCard from "../components/Backlog/BacklogCard";
 import FilterPopOver from "../components/Board/FilterPopover";
 import { useBacklog, useUserChoices } from "../hooks/useProjectQueries";
-import type { BoardFilters } from "../types/Index";
+import type { BacklogIssue, BoardFilters } from "../types/Index";
 import { useRef, useState } from "react";
 import CreateSprintForm from "../components/Backlog/CreateSprint";
 
@@ -26,16 +26,18 @@ export default function Backlog() {
     });
   }
 
-  const filteredBacklog = (backlog ?? []).map((sprint) => ({
-    ...sprint,
-    issues: sprint.issues.filter((i) => {
-      const matchSearch = i.title.toLowerCase().includes(search.toLowerCase());
-      const matchType = filter.issueType.length === 0 || filter.issueType.includes(i.issueType);
-      const matchStatus = filter.status.length === 0 || filter.status.includes(i.status);
-      const matchAssignee = filter.assigneeId.length === 0 || filter.assigneeId.includes(i.assigneeId ?? -1);
-      return matchSearch && matchType && matchStatus && matchAssignee;
-    }),
-  }));
+  const filteredBacklog = (i: BacklogIssue) => {
+    const matchSearch = i.title.toLowerCase().includes(search.toLowerCase());
+    const matchType = filter.issueType.length === 0 || filter.issueType.includes(i.issueType);
+    const matchStatus = filter.status.length === 0 || filter.status.includes(i.status);
+    const matchAssignee = filter.assigneeId.length === 0 || filter.assigneeId.includes(i.assigneeId ?? -1);
+    return matchSearch && matchType && matchStatus && matchAssignee;
+  };
+
+  console.log(backlog);
+  const sprint = (backlog?.sprints ?? []).map((s) => ({ ...s, issues: s.issues.filter(filteredBacklog) }));
+  const unassigned = (backlog?.unassigned ?? []).filter(filteredBacklog);
+  const isEmpty = sprint.length === 0 && unassigned.length === 0;
 
   const openCreate = () =>
     setSearchParams((prev) => {
@@ -54,18 +56,6 @@ export default function Backlog() {
       setSearch(searchRef.current?.value ?? "");
     }
   };
-
-  const SprintCard = (filteredBacklog ?? []).map((sprint) => {
-    return (
-      <BacklogCard
-        key={sprint.id}
-        name={sprint.name}
-        startDate={sprint.startDate}
-        endDate={sprint.endDate}
-        issues={sprint.issues}
-      />
-    );
-  });
 
   return (
     <section>
@@ -107,9 +97,24 @@ export default function Backlog() {
 
       {error && <p className="py-10 text-center text-red-600">Couldn't load this board.</p>}
 
-      {!isLoading && !error && backlog?.length === 0 && <p className="py-10 text-center">No issues yet.</p>}
+      {!isLoading && !error && isEmpty && <p className="py-10 text-center">No issues yet.</p>}
 
-      {!isLoading && !error && backlog && backlog.length > 0 && <div className="mb-10 flex flex-col gap-6">{SprintCard}</div>}
+      {!isLoading && !error && backlog && !isEmpty && (
+        <div className="mb-10 flex flex-col gap-6">
+          {sprint.map((s) => (
+            <BacklogCard
+              key={s.id}
+              name={s.name}
+              startDate={s.startDate}
+              endDate={s.endDate}
+              issues={s.issues}
+              isBacklog={false}
+            />
+          ))}
+
+          <BacklogCard key="backlog" name="Backlog" issues={unassigned} isBacklog={true} />
+        </div>
+      )}
 
       {isCreateOpen && <CreateSprintForm projectId={Number(projectId)} boardId={Number(boardId)} onClose={closeCreate} />}
     </section>

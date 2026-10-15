@@ -1,18 +1,23 @@
 import { Link2 } from "lucide-react";
 import type { SubtaskIssue } from "../../types/Index";
+import { NavLink } from "react-router";
 interface SubtaskSectionProps {
   subtask: SubtaskIssue[] | null | undefined;
 }
 
-function SubtaskRow({ issueKey, title, priority, assigneeInitials, status, avatarColor }: SubtaskIssue) {
+function SubtaskRow({ issueId, issueKey, title, priority, assigneeInitials, status, avatarColor }: SubtaskIssue) {
   return (
     <tr className="border-hairline hover:bg-canvas-soft border-b transition-colors duration-200 last:border-b-0">
       <td className="px-2 py-2.5">
         <div className="flex items-center gap-1.5 overflow-hidden">
           <Link2 size={14} className="text-primary shrink-0" />
-          <a href="#" className="text-primary shrink-0 text-sm transition-colors duration-200 hover:underline hover:opacity-80">
+          <NavLink
+            // to={{ pathname, search: `?task=${issueId}` }}
+            to={`?task=${issueId}`}
+            className="text-primary shrink-0 text-sm transition-colors duration-200 hover:underline hover:opacity-80"
+          >
             {issueKey}
-          </a>
+          </NavLink>
           <span className="text-ink truncate text-sm">{title}</span>
         </div>
       </td>

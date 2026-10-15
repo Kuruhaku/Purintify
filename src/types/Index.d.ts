@@ -92,6 +92,7 @@ export interface BoardIssue {
   title: string;
 }
 export interface SubtaskIssue {
+  issueId: number;
   issueKey: string;
   title: string;
   status: string;
@@ -102,11 +103,13 @@ export interface SubtaskIssue {
 }
 
 export interface BacklogIssue {
+  id: number;
   issueKey: string;
   issueType: IssueType;
   title: string;
   status: IssueStatus;
   priority: IssuePriority;
+  assigneeId: number;
   assigneeName: string;
   assigneeInitials: string;
   avatarColor: string;
@@ -124,6 +127,11 @@ export interface BacklogSprint {
   issues: BacklogIssue[];
   startDate: string;
   endDate: string;
+}
+
+export interface BacklogReponse {
+  sprints: BacklogSprint[];
+  unassigned: BacklogIssue[];
 }
 
 export interface PriorityBreakdown {

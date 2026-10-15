@@ -1,6 +1,6 @@
 import type {
   BoardIssue,
-  BacklogSprint,
+  BacklogReponse,
   ProjectSummary,
   ProjectList,
   BoardColumns,
@@ -133,7 +133,7 @@ export function getIssue(projectId: number, boardId: number, issueId: number) {
 }
 
 export function getBacklog(projectId: number, boardId: number) {
-  return apiFetch<BacklogSprint[]>(`/projects/${projectId}/boards/${boardId}/backlog`);
+  return apiFetch<BacklogReponse>(`/projects/${projectId}/boards/${boardId}/backlog`);
 }
 
 export function getSummary(projectId: number, boardId: number) {

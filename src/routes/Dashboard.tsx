@@ -70,8 +70,6 @@ export default function Dashboard() {
 
   const columns = issuesByStatus(filterIssue);
 
-  console.log(columns);
-
   const generateBoardColumn = Object.entries(columns).map(([status, issues]) => (
     <BoardColumn key={status} title={status} data={issues} onCardClick={openIssue} />
   ));
