@@ -214,16 +214,6 @@ export interface LoginResponseDto {
   token: string;
 }
 
-export interface IssueComment {
-  id: number;
-  authorId: number;
-  authorName: string;
-  authorInitials: string;
-  authorColor: string;
-  body: string;
-  createdAt: string;
-}
-
 export interface ProjectMember {
   id: number;
   userId: number;
@@ -232,6 +222,33 @@ export interface ProjectMember {
   teamId: number;
   teamName: string;
   role: ProjectRole;
+}
+
+// COMMENT
+export interface IssueComment {
+  id: number;
+  authorId: number;
+  authorName: string;
+  authorInitials: string;
+  authorColor: string;
+  body: string;
+  parentId: number | null;
+  isEdited: boolean;
+  createdAt: string;
+  updatedAt: string;
+  subComment: IssueReply[] | null;
+}
+
+export interface IssueReply {
+  id: number;
+  body: string;
+  parentId: number | null;
+  authorId: number;
+  authorName: string;
+  authorInitials: string;
+  authorColor: string;
+  isEdited: boolean;
+  createdAt: string;
 }
 
 // FORMS VALUE
@@ -255,6 +272,7 @@ export interface IssueFormVal {
 
 export interface CommentFormVal {
   body: string;
+  parentId: number | null;
 }
 
 export interface ProjectFormVal {

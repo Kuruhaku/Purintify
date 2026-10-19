@@ -12,7 +12,6 @@ function SubtaskRow({ issueId, issueKey, title, priority, assigneeInitials, stat
         <div className="flex items-center gap-1.5 overflow-hidden">
           <Link2 size={14} className="text-primary shrink-0" />
           <NavLink
-            // to={{ pathname, search: `?task=${issueId}` }}
             to={`?task=${issueId}`}
             className="text-primary shrink-0 text-sm transition-colors duration-200 hover:underline hover:opacity-80"
           >

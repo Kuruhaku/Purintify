@@ -3,7 +3,7 @@ import SubtasksSections from "./SubtaskSection";
 import { useIssue, useUpdateIssue } from "../../hooks/useProjectQueries";
 import type { IssueFormVal } from "../../types/Index";
 import IssueForm from "./IssueForm";
-import CommentSection from "./CommentSection";
+import CommentSection from "./Comment/CommentSection";
 
 interface BoardTaskProps {
   projectId: number;
