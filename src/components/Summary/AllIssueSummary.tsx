@@ -1,4 +1,4 @@
-import { useParams, useSearchParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import { useIssueSummary } from "../../hooks/useProjectQueries";
 import {
   CheckSquare,
@@ -117,7 +117,12 @@ export default function AllIssueSummary() {
                   <td className="p-3">
                     <div className="flex items-center gap-2">
                       {TypeIcon && <TypeIcon size={14} style={{ color: typeMeta.color }} />}
-                      {i.issueKey}
+                      <Link
+                        to={`/project/${projectId}/board/${boardId}?task=${i.id}`}
+                        className="text-primary shrink-0 text-sm transition-colors duration-200 hover:underline hover:opacity-80"
+                      >
+                        {i.issueKey}
+                      </Link>
                       <span>{i.title}</span>
                     </div>
                   </td>

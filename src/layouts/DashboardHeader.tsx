@@ -32,7 +32,13 @@ export default function DashboardHeader() {
     return (
       <NavLink
         to={to}
-        className="text-body-sm hover:border-primary flex items-center gap-2 border-b-2 border-transparent py-3 transition-colors"
+        end
+        className={({ isActive }) =>
+          `text-body-sm hover:border-primary flex items-center gap-2 border-b-2 border-transparent py-3 transition-colors ${
+            isActive ? "text-primary" : "text-muted"
+          }`
+        }
+        // className="text-body-sm hover:border-primary flex items-center gap-2 border-b-2 border-transparent py-3 transition-colors"
       >
         <Icon size={16} /> {label}
       </NavLink>

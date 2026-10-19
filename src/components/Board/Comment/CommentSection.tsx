@@ -1,0 +1,76 @@
+import { useState } from "react";
+import { currentUser } from "./CommentUtils";
+import { useComments } from "../../../hooks/useProjectQueries";
+import CommentBody from "./CommentBody";
+import CommentItem from "./CommentItem";
+
+interface CommentSectionProps {
+  projectId: number;
+  boardId: number;
+  issueId: number;
+}
+
+export default function CommentSection({ projectId, boardId, issueId }: CommentSectionProps) {
+  const { data: comments, isLoading } = useComments(projectId, boardId, issueId);
+  const user = currentUser();
+  const [reply, setReply] = useState<{ targetId: number; rootId: number; name: string } | null>(null);
+  const common = { projectId, boardId, issueId, user };
+
+  function replyBox(rootId: number) {
+    if (!reply || reply.rootId !== rootId) return null;
+    return (
+      <CommentBody
+        key={reply.targetId}
+        {...common}
+        parentId={rootId}
+        initialText={`@${reply.name} `}
+        placeholder="Write a reply…"
+        autoFocus
+        onDone={() => setReply(null)}
+      />
+    );
+  }
+
+  return (
+    <section className="bg-surface-card border-hairline rounded-lg border p-5">
+      <header className="mb-4 flex items-center justify-between">
+        <p className="text-ink text-sm font-semibold">Comments</p>
+      </header>
+
+      <div className="mb-6">
+        <CommentBody {...common} collapsible />
+      </div>
+
+      {isLoading && <p className="text-muted text-body-sm">Loading comments…</p>}
+      {!isLoading && comments?.length === 0 && <p className="text-muted text-body-sm">No comments yet.</p>}
+
+      <div className="flex flex-col gap-5">
+        {comments?.map((comment) => {
+          const replies = comment.subComment ?? [];
+
+          return (
+            <div key={comment.id} className="flex flex-col gap-3">
+              <CommentItem
+                {...comment}
+                onReply={() => setReply({ targetId: comment.id, rootId: comment.id, name: comment.authorName })}
+              />
+
+              {(replies.length > 0 || reply?.rootId === comment.id) && (
+                <div className="border-hairline ml-4 flex flex-col gap-4 border-l pl-6">
+                  {replies.map((reply) => (
+                    <CommentItem
+                      key={reply.id}
+                      {...reply}
+                      onReply={() => setReply({ targetId: reply.id, rootId: comment.id, name: reply.authorName })}
+                    />
+                  ))}
+                  {replyBox(comment.id)}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
