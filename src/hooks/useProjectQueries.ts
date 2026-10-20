@@ -29,6 +29,7 @@ import {
   createBoard,
   updateSpecificBoard,
   getSpecificProject,
+  updateSpecificComment,
 } from "../data/ApiFetch";
 
 import type {
@@ -184,6 +185,7 @@ export function useParentIssueOptions(projectId: number, boardId: number, types:
   });
 }
 
+// Comments
 export function useComments(projectId: number, boardId: number, issueId: number) {
   return useQuery({
     queryKey: ["comments", projectId, boardId, issueId],
@@ -196,6 +198,16 @@ export function useCreateComment(projectId: number, boardId: number, issueId: nu
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: CommentFormVal) => createComment(projectId, boardId, issueId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["comments", projectId, boardId, issueId] });
+    },
+  });
+}
+
+export function useUpdateComment(projectId: number, boardId: number, issueId: number, commentId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: CommentFormVal) => updateSpecificComment(projectId, boardId, issueId, commentId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["comments", projectId, boardId, issueId] });
     },

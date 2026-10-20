@@ -1,8 +1,8 @@
 import { X } from "lucide-react";
-import SubtasksSections from "./SubtaskSection";
+import SubtasksSections from "./Subtask/SubtaskSection";
 import { useIssue, useUpdateIssue } from "../../hooks/useProjectQueries";
 import type { IssueFormVal } from "../../types/Index";
-import IssueForm from "./IssueForm";
+import IssueForm from "./IssueForm/IssueForm";
 import CommentSection from "./Comment/CommentSection";
 
 interface BoardTaskProps {

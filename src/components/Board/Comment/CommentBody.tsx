@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useCreateComment } from "../../../hooks/useProjectQueries";
+import { useCreateComment, useUpdateComment } from "../../../hooks/useProjectQueries";
 import { getInitials } from "./CommentUtils";
 import type { Author } from "./CommentUtils";
 
@@ -8,6 +8,7 @@ interface CommentBodyProps {
   boardId: number;
   issueId: number;
   user: Author | null;
+  commentId?: number;
   parentId?: number | null;
   initialText?: string;
   autoFocus?: boolean;
@@ -21,6 +22,7 @@ export default function CommentBody({
   boardId,
   issueId,
   user,
+  commentId,
   parentId = null,
   initialText = "",
   autoFocus = false,
@@ -29,6 +31,7 @@ export default function CommentBody({
   onDone,
 }: CommentBodyProps) {
   const createComment = useCreateComment(projectId, boardId, issueId);
+  const updateComment = useUpdateComment(projectId, boardId, issueId, commentId ?? 0);
   const [draft, setDraft] = useState(initialText);
   const [isFocused, setIsFocused] = useState(false);
   const ref = useRef<HTMLTextAreaElement>(null);
@@ -51,7 +54,12 @@ export default function CommentBody({
 
   function handleSubmit() {
     if (!hasContent) return;
-    createComment.mutate({ body: draft.trim(), parentId }, { onSuccess: reset });
+
+    if (commentId) {
+      updateComment.mutate({ body: draft.trim() }, { onSuccess: reset });
+    } else {
+      createComment.mutate({ body: draft.trim(), parentId }, { onSuccess: reset });
+    }
   }
 
   return (

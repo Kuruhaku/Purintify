@@ -1,8 +1,8 @@
-import { useCreateIssue } from "../../hooks/useProjectQueries";
-import type { IssueFormVal } from "../../types/Index";
+import { useCreateIssue } from "../../../hooks/useProjectQueries";
+import type { IssueFormVal } from "../../../types/Index";
 import IssueForm from "./IssueForm";
 import { X } from "lucide-react";
-import SubtasksSections from "./SubtaskSection";
+import SubtasksSections from "../Subtask/SubtaskSection";
 
 interface createIssueProps {
   projectId: number;

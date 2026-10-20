@@ -272,7 +272,7 @@ export interface IssueFormVal {
 
 export interface CommentFormVal {
   body: string;
-  parentId: number | null;
+  parentId?: number | null;
 }
 
 export interface ProjectFormVal {

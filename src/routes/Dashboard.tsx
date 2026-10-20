@@ -1,12 +1,12 @@
+import { useState, useRef } from "react";
 import { useParams, useSearchParams } from "react-router";
 import { useBoard, useUserChoices } from "../hooks/useProjectQueries";
+import { issuesByStatus } from "../data/ApiFetch";
+import FilterPopOver from "../components/Board/FilterPopover";
+import CreateIssue from "../components/Board/IssueForm/CreateIssue";
 import BoardColumn from "../components/Board/BoardColumn";
 import BoardTask from "../components/Board/BoardTask";
-import { issuesByStatus } from "../data/ApiFetch";
-import CreateIssue from "../components/Board/CreateIssue";
-import { useState, useRef } from "react";
 import type { BoardFilters } from "../types/Index";
-import FilterPopOver from "../components/Board/FilterPopover";
 
 export default function Dashboard() {
   const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };

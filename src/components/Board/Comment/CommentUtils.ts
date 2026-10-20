@@ -27,11 +27,3 @@ export function formatTime(iso: string) {
 
   return `${date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })} at ${time}`;
 }
-
-export function currentUser(): Author | null {
-  try {
-    return JSON.parse(localStorage.getItem("user") ?? "null") as { displayName: string; avatarColor: string } | null;
-  } catch {
-    return null;
-  }
-}
