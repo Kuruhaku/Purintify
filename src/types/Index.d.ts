@@ -3,6 +3,8 @@ export type IssueType = "Epic" | "Story" | "Task" | "Bug" | "Subtask";
 export type IssueStatus = "Todo" | "InProgress" | "InReview" | "Done";
 export type IssuePriority = "Lowest" | "Low" | "Medium" | "High" | "Highest";
 export type ProjectRole = "Viewer" | "Member" | "Admin";
+export type SprintState = "planned" | "active" | "close";
+export type SprintAction = "backlog" | "moveToSprint";
 export interface BoardSummary {
   id: number;
   name: string;
@@ -11,6 +13,7 @@ export interface BoardSummary {
 export interface AllSprints {
   id: number;
   name: string;
+  state: SprintState;
 }
 
 export interface AllTeams {
@@ -123,7 +126,7 @@ export interface BacklogIssue {
 export interface BacklogSprint {
   id: number;
   name: string;
-  state: string;
+  state: SprintState;
   issues: BacklogIssue[];
   startDate: string;
   endDate: string;
@@ -328,4 +331,18 @@ export interface AddMemberVals {
 
 export interface UpdateMemberVals {
   role: ProjectRole;
+}
+
+// Sprint Backlog
+export interface CompleteSprintVal {
+  action: SprintAction;
+  targetSprintId?: number | null;
+}
+
+export interface SprintCompleteRes {
+  sprintId: number;
+  sprintName: string;
+  movedCount: number;
+  targetSprintId: number | null;
+  targetSprintName: string | null;
 }
