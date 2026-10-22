@@ -29,6 +29,9 @@ import {
   createBoard,
   updateSpecificBoard,
   getSpecificProject,
+  updateSpecificComment,
+  startSprint,
+  completeSprint,
 } from "../data/ApiFetch";
 
 import type {
@@ -44,7 +47,9 @@ import type {
   ProjectFormVal,
   UpdateProjectVal,
   BoardFormVal,
+  CompleteSprintVal,
 } from "../types/Index";
+
 import { useAuth } from "./useAuth";
 
 // GET
@@ -184,6 +189,7 @@ export function useParentIssueOptions(projectId: number, boardId: number, types:
   });
 }
 
+// Comments
 export function useComments(projectId: number, boardId: number, issueId: number) {
   return useQuery({
     queryKey: ["comments", projectId, boardId, issueId],
@@ -196,6 +202,16 @@ export function useCreateComment(projectId: number, boardId: number, issueId: nu
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: CommentFormVal) => createComment(projectId, boardId, issueId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["comments", projectId, boardId, issueId] });
+    },
+  });
+}
+
+export function useUpdateComment(projectId: number, boardId: number, issueId: number, commentId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: CommentFormVal) => updateSpecificComment(projectId, boardId, issueId, commentId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["comments", projectId, boardId, issueId] });
     },
@@ -257,6 +273,7 @@ export function useSearchUsers(query: string) {
   });
 }
 
+// Project and Board
 export function useSpecificProject(projectId: number | undefined) {
   return useQuery({
     queryKey: ["projectDetail", projectId],
@@ -302,6 +319,32 @@ export function useUpdateBoard(projectId: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["boards", projectId] });
       queryClient.invalidateQueries({ queryKey: ["project"] });
+    },
+  });
+}
+
+// Backlog
+export function useStartSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (sprintId: number) => startSprint(projectId, boardId, sprintId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
+
+export function useCompleteSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ sprintId, data }: { sprintId: number; data: CompleteSprintVal }) =>
+      completeSprint(projectId, boardId, sprintId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
     },
   });
 }

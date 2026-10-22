@@ -1,6 +1,6 @@
 import { useForm, useWatch } from "react-hook-form";
-import type { IssueFormVal, IssueType } from "../../types/Index";
-import { useParentIssueOptions, useSprint, useTeams, useUserChoices } from "../../hooks/useProjectQueries";
+import type { IssueFormVal, IssueType } from "../../../types/Index";
+import { useParentIssueOptions, useSprint, useTeams, useUserChoices } from "../../../hooks/useProjectQueries";
 
 interface IssueFormProps {
   defaultValues: IssueFormVal;

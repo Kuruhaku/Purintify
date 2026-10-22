@@ -1,14 +1,17 @@
-import { Reply } from "lucide-react";
+import { Pencil, Reply } from "lucide-react";
 import { formatTime } from "./CommentUtils";
 
 interface CommentItemProps {
+  id: number;
   authorName: string;
   authorInitials: string;
   authorColor: string;
   body: string;
   createdAt: string;
   isEdited: boolean;
+  canEdit: boolean;
   onReply: () => void;
+  onEdit: () => void;
 }
 
 export default function CommentItem({
@@ -18,7 +21,9 @@ export default function CommentItem({
   body,
   createdAt,
   isEdited,
+  canEdit,
   onReply,
+  onEdit,
 }: CommentItemProps) {
   return (
     <div className="flex items-start gap-3">
@@ -38,13 +43,25 @@ export default function CommentItem({
         </div>
 
         <p className="text-body text-body-sm mt-1 whitespace-pre-wrap">{body}</p>
-        <button
-          type="button"
-          onClick={onReply}
-          className="text-muted hover:text-primary mt-1 text-xs font-medium transition-colors duration-200"
-        >
-          <Reply size={16} /> Reply
-        </button>
+        <div className="mt-2 flex items-center gap-5">
+          <button
+            type="button"
+            onClick={onReply}
+            className="text-muted hover:text-primary flex gap-2 text-xs font-medium transition-colors duration-200"
+          >
+            <Reply size={16} /> Reply
+          </button>
+
+          {canEdit && (
+            <button
+              type="button"
+              onClick={onEdit}
+              className="text-muted hover:text-primary flex gap-2 text-xs font-medium transition-colors duration-200"
+            >
+              <Pencil size={16} /> Edit
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -26,6 +26,8 @@ import type {
   ProjectMember,
   UpdateProjectVal,
   ProjectDetail,
+  CompleteSprintVal,
+  SprintCompleteRes,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -192,6 +194,14 @@ export function createBoard(projectId: number, data: BoardFormVal) {
 
 export function createSprint(projectId: number, boardId: number, data: SprintFormVal) {
   return apiPost(`/projects/${projectId}/boards/${boardId}/sprints`, data);
+}
+
+export function startSprint(projectId: number, boardId: number, sprintId: number) {
+  return apiPost<null>(`/projects/${projectId}/boards/${boardId}/sprints/${sprintId}/start`, {});
+}
+
+export function completeSprint(projectId: number, boardId: number, sprintId: number, data: CompleteSprintVal) {
+  return apiPost<SprintCompleteRes>(`/projects/${projectId}/boards/${boardId}/sprints/${sprintId}/complete`, data);
 }
 
 export function createIssue(projectId: number, boardId: number, data: IssueFormVal) {

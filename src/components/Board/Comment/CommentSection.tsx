@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { currentUser } from "./CommentUtils";
 import { useComments } from "../../../hooks/useProjectQueries";
 import CommentBody from "./CommentBody";
 import CommentItem from "./CommentItem";
+import { useAuth } from "../../../hooks/useAuth";
+import type { IssueComment, IssueReply } from "../../../types/Index";
 
 interface CommentSectionProps {
   projectId: number;
@@ -12,8 +13,9 @@ interface CommentSectionProps {
 
 export default function CommentSection({ projectId, boardId, issueId }: CommentSectionProps) {
   const { data: comments, isLoading } = useComments(projectId, boardId, issueId);
-  const user = currentUser();
+  const { user } = useAuth();
   const [reply, setReply] = useState<{ targetId: number; rootId: number; name: string } | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
   const common = { projectId, boardId, issueId, user };
 
   function replyBox(rootId: number) {
@@ -27,6 +29,36 @@ export default function CommentSection({ projectId, boardId, issueId }: CommentS
         placeholder="Write a reply…"
         autoFocus
         onDone={() => setReply(null)}
+      />
+    );
+  }
+
+  function renderItem(c: IssueComment | IssueReply, rootId: number) {
+    if (c.id === editingId) {
+      return (
+        <CommentBody
+          key={`edit-${c.id}`}
+          {...common}
+          commentId={c.id}
+          initialText={c.body}
+          autoFocus
+          onDone={() => setEditingId(null)}
+        />
+      );
+    }
+
+    return (
+      <CommentItem
+        {...c}
+        canEdit={c.authorId === user?.id}
+        onReply={() => {
+          setEditingId(null);
+          setReply({ targetId: c.id, rootId, name: c.authorName });
+        }}
+        onEdit={() => {
+          setReply(null);
+          setEditingId(c.id);
+        }}
       />
     );
   }
@@ -49,20 +81,13 @@ export default function CommentSection({ projectId, boardId, issueId }: CommentS
           const replies = comment.subComment ?? [];
 
           return (
-            <div key={comment.id} className="flex flex-col gap-3">
-              <CommentItem
-                {...comment}
-                onReply={() => setReply({ targetId: comment.id, rootId: comment.id, name: comment.authorName })}
-              />
+            <div key={comment.id} className="flex flex-col gap-6">
+              {renderItem(comment, comment.id)}
 
               {(replies.length > 0 || reply?.rootId === comment.id) && (
-                <div className="border-hairline ml-4 flex flex-col gap-4 border-l pl-6">
+                <div className="border-hairline ml-4 flex flex-col gap-5 border-l pl-6">
                   {replies.map((reply) => (
-                    <CommentItem
-                      key={reply.id}
-                      {...reply}
-                      onReply={() => setReply({ targetId: reply.id, rootId: comment.id, name: reply.authorName })}
-                    />
+                    <div key={reply.id}>{renderItem(reply, comment.id)}</div>
                   ))}
                   {replyBox(comment.id)}
                 </div>

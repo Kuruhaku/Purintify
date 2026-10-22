@@ -34,7 +34,6 @@ export default function Backlog() {
     return matchSearch && matchType && matchStatus && matchAssignee;
   };
 
-  console.log(backlog);
   const sprint = (backlog?.sprints ?? []).map((s) => ({ ...s, issues: s.issues.filter(filteredBacklog) }));
   const unassigned = (backlog?.unassigned ?? []).filter(filteredBacklog);
   const isEmpty = sprint.length === 0 && unassigned.length === 0;
@@ -103,7 +102,9 @@ export default function Backlog() {
         <div className="mb-10 flex flex-col gap-6">
           {sprint.map((s) => (
             <BacklogCard
+              id={s.id}
               key={s.id}
+              state={s.state}
               name={s.name}
               startDate={s.startDate}
               endDate={s.endDate}
