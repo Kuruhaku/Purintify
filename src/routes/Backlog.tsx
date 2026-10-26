@@ -1,7 +1,7 @@
 import { useParams, useSearchParams } from "react-router";
 import BacklogCard from "../components/Backlog/BacklogCard";
 import FilterPopOver from "../components/Board/FilterPopover";
-import { useBacklog, useUserChoices } from "../hooks/useProjectQueries";
+import { useBacklog, useProjectsMembers } from "../hooks/useProjectQueries";
 import type { BacklogIssue, BoardFilters } from "../types/Index";
 import { useRef, useState } from "react";
 import CreateSprintForm from "../components/Backlog/CreateSprint";
@@ -16,7 +16,7 @@ export default function Backlog() {
   const [searchParams, setSearchParams] = useSearchParams();
   const isCreateOpen = searchParams.get("create") === "true";
   const { data: backlog, isLoading, error } = useBacklog(Number(projectId), Number(boardId));
-  const { data: user } = useUserChoices();
+  const { data: user } = useProjectsMembers(Number(projectId));
 
   function toggleFilter<K extends keyof BoardFilters>(key: K, value: BoardFilters[K][number]) {
     setFilters((prev) => {

@@ -1,6 +1,6 @@
 import { useForm, useWatch } from "react-hook-form";
 import type { IssueFormVal, IssueType } from "../../../types/Index";
-import { useParentIssueOptions, useSprint, useTeams, useUserChoices } from "../../../hooks/useProjectQueries";
+import { useParentIssueOptions, useProjectsMembers, useSprint, useTeams } from "../../../hooks/useProjectQueries";
 
 interface IssueFormProps {
   defaultValues: IssueFormVal;
@@ -23,6 +23,9 @@ const ParentRules: Record<IssueType, IssueType[]> = {
   Bug: ["Epic"],
   Subtask: ["Story", "Task", "Bug"],
 };
+const nullableNumber = {
+  setValueAs: (v: string) => (v === "" ? null : Number(v)),
+};
 
 const FormDesign =
   "detail-input w-35 min-w-0 rounded-md border border-hairline bg-canvas-soft p-2 " +
@@ -42,9 +45,11 @@ function FormRow({ label, required, children }: FormRowParam) {
 }
 
 export default function IssueForm({ defaultValues, onSubmit, submitLabel, children, projectId, boardId }: IssueFormProps) {
-  const { data: users } = useUserChoices();
+  const { data: users } = useProjectsMembers(projectId);
   const { data: sprints } = useSprint(projectId, boardId);
   const { data: teams } = useTeams();
+
+  console.log(boardId);
 
   const {
     register,
@@ -88,10 +93,10 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
           <div className="details border-hairline bg-surface-card rounded-lg border p-5">
             <h2 className="font-body text-title-sm text-ink mb-1 font-medium">Details</h2>
             <FormRow label="Assignee">
-              <select {...register("assigneeId")} className={FormDesign}>
+              <select {...register("assigneeId", nullableNumber)} className={FormDesign}>
                 <option value={""}>Unassigned</option>
                 {users?.map((user) => (
-                  <option key={user.id} value={user.id}>
+                  <option key={user.id} value={user.userId}>
                     {user.displayName}
                   </option>
                 ))}
@@ -119,7 +124,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Parent">
-              <select {...register("parentId")} disabled={isDisabled} className={FormDesign}>
+              <select {...register("parentId", nullableNumber)} disabled={isDisabled} className={FormDesign}>
                 <option value="">{isDisabled ? "N/A" : "None"}</option>
                 {parentOptions?.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -149,7 +154,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Team">
-              <select {...register("teamId")} className={FormDesign}>
+              <select {...register("teamId", nullableNumber)} className={FormDesign}>
                 <option value={""}>Unassigned</option>
                 {teams?.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -160,7 +165,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Sprint">
-              <select {...register("sprintId", { required: "Sprint is required" })} className={FormDesign}>
+              <select {...register("sprintId", nullableNumber)} className={FormDesign}>
                 <option value="">Unassigned</option>
                 {sprints?.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -175,10 +180,10 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Reporter">
-              <select {...register("reporterId")} className={FormDesign}>
+              <select {...register("reporterId", nullableNumber)} className={FormDesign}>
                 <option value={""}>Unassigned</option>
                 {users?.map((user) => (
-                  <option key={user.id} value={user.id}>
+                  <option key={user.id} value={user.userId}>
                     {user.displayName}
                   </option>
                 ))}

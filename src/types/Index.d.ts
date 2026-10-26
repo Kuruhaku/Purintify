@@ -31,7 +31,7 @@ export interface ProjectList {
   id: number;
   key: string;
   name: string;
-  boards: BoardSumamry[];
+  boards: BoardSummary[];
   role: ProjectRole;
 }
 
@@ -262,7 +262,7 @@ export interface IssueFormVal {
   status: IssueStatus;
   priority: IssuePriority | null;
   parentId: number | null;
-  parentIssueKey: string | null;
+  // parentIssueKey: string | null;
   parentTitle: string | null;
   dueDate: string | date | null;
   startDate: string | date | null;

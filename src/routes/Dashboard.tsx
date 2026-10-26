@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { useParams, useSearchParams } from "react-router";
-import { useBoard, useUserChoices } from "../hooks/useProjectQueries";
+import { useBoard, useProjectsMembers } from "../hooks/useProjectQueries";
 import { issuesByStatus } from "../data/ApiFetch";
 import FilterPopOver from "../components/Board/FilterPopover";
 import CreateIssue from "../components/Board/IssueForm/CreateIssue";
@@ -19,7 +19,7 @@ export default function Dashboard() {
   const selectedIssueId = searchParams.get("task");
   const isCreateOpen = searchParams.get("create") === "true";
   const { data: issues, isLoading, error } = useBoard(Number(projectId), Number(boardId));
-  const { data: user } = useUserChoices();
+  const { data: user } = useProjectsMembers(Number(projectId));
 
   const openIssue = (id: number) =>
     setSearchParams((prev) => {
@@ -75,10 +75,8 @@ export default function Dashboard() {
   ));
 
   return (
-    <section
-      className={`dashboard-container flex flex-col gap-5 py-5 ${selectedIssueId ? "overflow-hidden" : "overflow-y-auto"}`}
-    >
-      <div className="dashboard-query flex flex-row items-center justify-between">
+    <section>
+      <div className="dashboard-query flex flex-row items-center justify-between py-6">
         <div className="query-leftside flex flex-row items-center gap-10">
           <input
             className="text-input hover:border-hairline-strong transition-colors duration-200"
@@ -87,8 +85,12 @@ export default function Dashboard() {
             defaultValue={""}
             onKeyDown={handleEntered}
           />
+
           <div className="relative">
-            <button onClick={() => setIsFilterOpen((prev) => !prev)} className="btn-secondary flex items-center">
+            <button
+              onClick={() => setIsFilterOpen((prev) => !prev)}
+              className="btn-secondary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
+            >
               Filter
             </button>
 
@@ -106,12 +108,6 @@ export default function Dashboard() {
             Create Issue
           </button>
         </div>
-
-        <div className="query-rightside flex flex-row gap-4">
-          <button className="btn-primary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90">
-            Complete Sprint
-          </button>
-        </div>
       </div>
 
       {isLoading && <p className="py-10 text-center">Loading Project</p>}
@@ -126,7 +122,7 @@ export default function Dashboard() {
 
       {isCreateOpen && (
         <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeCreate}>
-          <div onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-7xl" onClick={(e) => e.stopPropagation()}>
             <CreateIssue projectId={Number(projectId)} boardId={Number(boardId)} onClose={closeCreate} />
           </div>
         </div>

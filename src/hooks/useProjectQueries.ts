@@ -69,7 +69,7 @@ export function useUserChoices() {
 
 export function useSprint(projectId: number, boardId: number) {
   return useQuery({
-    queryKey: ["sprint"],
+    queryKey: ["sprint", projectId, boardId],
     queryFn: () => getSprint(projectId, boardId),
   });
 }

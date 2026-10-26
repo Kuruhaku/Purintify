@@ -36,7 +36,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     status: issue.status,
     priority: issue.priority,
     parentId: issue.parentId,
-    parentIssueKey: issue.parentIssueKey,
+    // parentIssueKey: issue.parentIssueKey,
     parentTitle: issue.parentTitle,
     dueDate: issue.dueDate,
     startDate: issue.startDate,
