@@ -16,9 +16,10 @@ interface BacklogCardProps {
   startDate?: string;
   issues: BacklogIssue[];
   isBacklog: boolean;
+  onIssueClick: (id: number) => void;
 }
 
-export default function BacklogCard({ id, name, state, startDate, endDate, issues, isBacklog }: BacklogCardProps) {
+export default function BacklogCard({ id, name, state, startDate, endDate, issues, isBacklog, onIssueClick }: BacklogCardProps) {
   const { projectId, boardId } = useParams();
   const isAdmin = useProjectAdmin(Number(projectId));
   const startSprint = useStartSprint(Number(projectId), Number(boardId));
@@ -77,7 +78,7 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
       </div>
 
       {issues.map((issue) => {
-        return <IssueRow key={issue.id} {...issue} />;
+        return <IssueRow key={issue.id} {...issue} onClick={() => onIssueClick(issue.id)} />;
       })}
 
       {showComplete && id !== undefined && (

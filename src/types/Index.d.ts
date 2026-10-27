@@ -105,38 +105,6 @@ export interface SubtaskIssue {
   avatarColor: string;
 }
 
-export interface BacklogIssue {
-  id: number;
-  issueKey: string;
-  issueType: IssueType;
-  title: string;
-  status: IssueStatus;
-  priority: IssuePriority;
-  assigneeId: number;
-  assigneeName: string;
-  assigneeInitials: string;
-  avatarColor: string;
-  team: string | null;
-  sprintName: string;
-  storyPoint: number | null;
-  startDate: string | null;
-  dueDate: string | null;
-}
-
-export interface BacklogSprint {
-  id: number;
-  name: string;
-  state: SprintState;
-  issues: BacklogIssue[];
-  startDate: string;
-  endDate: string;
-}
-
-export interface BacklogReponse {
-  sprints: BacklogSprint[];
-  unassigned: BacklogIssue[];
-}
-
 export interface PriorityBreakdown {
   priority: string;
   count: number;
@@ -334,6 +302,39 @@ export interface UpdateMemberVals {
 }
 
 // Sprint Backlog
+export interface BacklogIssue {
+  id: number;
+  issueKey: string;
+  issueType: IssueType;
+  title: string;
+  status: IssueStatus;
+  priority: IssuePriority;
+  assigneeId: number;
+  assigneeName: string;
+  assigneeInitials: string;
+  avatarColor: string;
+  team: string | null;
+  sprintName: string;
+  storyPoint: number | null;
+  startDate: string | null;
+  dueDate: string | null;
+  onClick: () => void;
+}
+
+export interface BacklogSprint {
+  id: number;
+  name: string;
+  state: SprintState;
+  issues: BacklogIssue[];
+  startDate: string;
+  endDate: string;
+}
+
+export interface BacklogReponse {
+  sprints: BacklogSprint[];
+  unassigned: BacklogIssue[];
+}
+
 export interface CompleteSprintVal {
   action: SprintAction;
   targetSprintId?: number | null;

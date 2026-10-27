@@ -23,8 +23,9 @@ const ParentRules: Record<IssueType, IssueType[]> = {
   Bug: ["Epic"],
   Subtask: ["Story", "Task", "Bug"],
 };
+
 const nullableNumber = {
-  setValueAs: (v: string) => (v === "" ? null : Number(v)),
+  setValueAs: (v: string | number | null | undefined) => (v === "" || v === null || v === undefined ? null : Number(v)),
 };
 
 const FormDesign =

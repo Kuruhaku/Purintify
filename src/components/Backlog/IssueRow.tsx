@@ -1,9 +1,7 @@
 import { CheckSquare, Bookmark, GitFork, Zap, Bug, type LucideIcon, TriangleAlert, User } from "lucide-react";
 import type { BacklogIssue } from "../../types/Index";
-import { NavLink, useParams } from "react-router";
 
 export default function IssueRow({
-  id,
   issueKey,
   title,
   issueType,
@@ -13,6 +11,7 @@ export default function IssueRow({
   dueDate,
   assigneeInitials,
   avatarColor,
+  onClick,
 }: BacklogIssue) {
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
@@ -41,65 +40,62 @@ export default function IssueRow({
   const statusStyle = StatusType[status] ?? StatusType["ToDo"];
   const priorityStyle = PriorityStyle[priority] ?? PriorityStyle["Low"];
 
-  const { projectId, boardId } = useParams();
-
   return (
-    <NavLink to={`/project/${projectId}/board/${boardId}?task=${id}`}>
-      <div className="backlog-issuerow card-feature hover:bg-canvas-soft mt-4 flex items-center justify-between rounded-lg px-10 transition-colors duration-200">
-        <div className="flex gap-6">
-          <div className="flex items-center justify-center gap-4">
-            {Icon && <Icon size={18} style={{ color }} />}
-            <span className="text-body-sm text-muted">{issueKey}</span>
-          </div>
-
-          <h1 className="text-title-sm bg-time text-ink font-medium uppercase">{title}</h1>
+    <div
+      onClick={onClick}
+      className="backlog-issuerow card-feature hover:bg-canvas-soft mt-4 flex items-center justify-between rounded-lg px-10 transition-colors duration-200"
+    >
+      <div className="flex gap-6">
+        <div className="flex items-center justify-center gap-4">
+          {Icon && <Icon size={18} style={{ color }} />}
+          <span className="text-body-sm text-muted">{issueKey}</span>
         </div>
 
-        <div className="flex items-center justify-center gap-10">
-          {dueDate &&
-            (() => {
-              const daysLeft = Math.round((new Date(dueDate).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000);
-              const isWarning = daysLeft <= 3;
-              return (
-                <div
-                  className={`text-body-sm flex items-center gap-1 rounded-md border px-2 py-1 ${
-                    isWarning ? "border-semantic-error text-semantic-error" : "border-hairline text-muted"
-                  }`}
-                >
-                  {isWarning && <TriangleAlert size={14} />}
-                  {daysLeft < 0 ? `Overdue by ${Math.abs(daysLeft)}d` : daysLeft === 0 ? "Due today" : `${daysLeft}d left`}
-                </div>
-              );
-            })()}
-
-          <div className={`${statusStyle.bg} text-ink text-body-sm w-30 rounded-md px-2 py-2 text-center font-bold`}>
-            {status}
-          </div>
-
-          {storyPoint != null ? (
-            <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{storyPoint}</div>
-          ) : (
-            <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">-</div>
-          )}
-
-          <div className={`${priorityStyle.bg} text-ink text-body-sm w-20 rounded-md px-2 py-2 text-center font-medium`}>
-            {priority}
-          </div>
-
-          {assigneeInitials ? (
-            <div
-              className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
-              style={{ backgroundColor: avatarColor }}
-            >
-              {assigneeInitials}
-            </div>
-          ) : (
-            <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">
-              <User size={14} />
-            </div>
-          )}
-        </div>
+        <h1 className="text-title-sm bg-time text-ink font-medium uppercase">{title}</h1>
       </div>
-    </NavLink>
+
+      <div className="flex items-center justify-center gap-10">
+        {dueDate &&
+          (() => {
+            const daysLeft = Math.round((new Date(dueDate).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000);
+            const isWarning = daysLeft <= 3;
+            return (
+              <div
+                className={`text-body-sm flex items-center gap-1 rounded-md border px-2 py-1 ${
+                  isWarning ? "border-semantic-error text-semantic-error" : "border-hairline text-muted"
+                }`}
+              >
+                {isWarning && <TriangleAlert size={14} />}
+                {daysLeft < 0 ? `Overdue by ${Math.abs(daysLeft)}d` : daysLeft === 0 ? "Due today" : `${daysLeft}d left`}
+              </div>
+            );
+          })()}
+
+        <div className={`${statusStyle.bg} text-ink text-body-sm w-30 rounded-md px-2 py-2 text-center font-bold`}>{status}</div>
+
+        {storyPoint != null ? (
+          <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">{storyPoint}</div>
+        ) : (
+          <div className="bg-hairline-soft text-body-sm min-w-8 rounded-md px-2 py-1 text-center">-</div>
+        )}
+
+        <div className={`${priorityStyle.bg} text-ink text-body-sm w-20 rounded-md px-2 py-2 text-center font-medium`}>
+          {priority}
+        </div>
+
+        {assigneeInitials ? (
+          <div
+            className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
+            style={{ backgroundColor: avatarColor }}
+          >
+            {assigneeInitials}
+          </div>
+        ) : (
+          <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">
+            <User size={14} />
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
