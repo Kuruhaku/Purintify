@@ -1,10 +1,11 @@
 import { useParams, useSearchParams } from "react-router";
 import BacklogCard from "../components/Backlog/BacklogCard";
 import FilterPopOver from "../components/Board/FilterPopover";
-import { useBacklog, useUserChoices } from "../hooks/useProjectQueries";
+import { useBacklog, useProjectsMembers } from "../hooks/useProjectQueries";
 import type { BacklogIssue, BoardFilters } from "../types/Index";
 import { useRef, useState } from "react";
 import CreateSprintForm from "../components/Backlog/CreateSprint";
+import BoardTask from "../components/Board/BoardTask";
 
 export default function Backlog() {
   const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
@@ -15,8 +16,9 @@ export default function Backlog() {
   const { projectId, boardId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const isCreateOpen = searchParams.get("create") === "true";
+  const selectedIssueId = searchParams.get("task");
   const { data: backlog, isLoading, error } = useBacklog(Number(projectId), Number(boardId));
-  const { data: user } = useUserChoices();
+  const { data: user } = useProjectsMembers(Number(projectId));
 
   function toggleFilter<K extends keyof BoardFilters>(key: K, value: BoardFilters[K][number]) {
     setFilters((prev) => {
@@ -34,7 +36,9 @@ export default function Backlog() {
     return matchSearch && matchType && matchStatus && matchAssignee;
   };
 
-  const sprint = (backlog?.sprints ?? []).map((s) => ({ ...s, issues: s.issues.filter(filteredBacklog) }));
+  const sprint = (backlog?.sprints ?? [])
+    .filter((s) => s.state !== "close")
+    .map((s) => ({ ...s, issues: s.issues.filter(filteredBacklog) }));
   const unassigned = (backlog?.unassigned ?? []).filter(filteredBacklog);
   const isEmpty = sprint.length === 0 && unassigned.length === 0;
 
@@ -47,6 +51,18 @@ export default function Backlog() {
   const closeCreate = () =>
     setSearchParams((prev) => {
       prev.delete("create", "true");
+      return prev;
+    });
+
+  const openIssue = (id: number) =>
+    setSearchParams((prev) => {
+      prev.set("task", String(id));
+      return prev;
+    });
+
+  const closeIssue = () =>
+    setSearchParams((prev) => {
+      prev.delete("task");
       return prev;
     });
 
@@ -110,14 +126,28 @@ export default function Backlog() {
               endDate={s.endDate}
               issues={s.issues}
               isBacklog={false}
+              onIssueClick={openIssue}
             />
           ))}
 
-          <BacklogCard key="backlog" name="Backlog" issues={unassigned} isBacklog={true} />
+          <BacklogCard key="backlog" name="Backlog" issues={unassigned} isBacklog={true} onIssueClick={openIssue} />
         </div>
       )}
 
       {isCreateOpen && <CreateSprintForm projectId={Number(projectId)} boardId={Number(boardId)} onClose={closeCreate} />}
+
+      {selectedIssueId && (
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeIssue}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <BoardTask
+              projectId={Number(projectId)}
+              boardId={Number(boardId)}
+              issueId={Number(selectedIssueId)}
+              onClose={closeIssue}
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

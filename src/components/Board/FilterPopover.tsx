@@ -15,14 +15,13 @@ interface FilterPopOverProps {
   users: UserRef[] | undefined;
 }
 
-type FilterField = "parent" | "assignee" | "status" | "workType" | "labels";
+type FilterField = "parent" | "assignee" | "status" | "workType";
 
 const Filter_Fields: { key: FilterField; label: string }[] = [
-  { key: "parent", label: "Parent" },
+  // { key: "parent", label: "Parent" },
   { key: "assignee", label: "Assignee" },
   { key: "status", label: "Status" },
   { key: "workType", label: "Work type" },
-  { key: "labels", label: "Labels" },
 ];
 
 const Status_Options: { value: IssueStatus; label: string; color: string }[] = [
@@ -128,10 +127,6 @@ export default function FilterPopOver({ filter, onToggle, onClear, users }: Filt
                 <span className="text-ink">{u.displayName}</span>
               </label>
             ))}
-
-          {(activeField === "parent" || activeField === "labels") && (
-            <p className="text-muted px-3 py-4 text-sm">Not available yet.</p>
-          )}
         </div>
 
         <div className="border-hairline text-muted flex items-center justify-between border-t px-3 py-2 text-xs">

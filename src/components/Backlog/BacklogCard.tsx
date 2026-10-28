@@ -1,4 +1,4 @@
-import { Ellipsis } from "lucide-react";
+import { Ellipsis, Plus } from "lucide-react";
 import IssueCountSummary from "./IssueCountSummary";
 import IssueRow from "./IssueRow";
 import type { BacklogIssue, SprintState } from "../../types/Index";
@@ -6,6 +6,7 @@ import { useProjectAdmin, useStartSprint } from "../../hooks/useProjectQueries";
 import { useParams } from "react-router";
 import { useState } from "react";
 import CompleteSprintForm from "./CompleteSprintForm";
+import CreateIssue from "../Board/IssueForm/CreateIssue";
 
 interface BacklogCardProps {
   id?: number;
@@ -15,13 +16,15 @@ interface BacklogCardProps {
   startDate?: string;
   issues: BacklogIssue[];
   isBacklog: boolean;
+  onIssueClick: (id: number) => void;
 }
 
-export default function BacklogCard({ id, name, state, startDate, endDate, issues, isBacklog }: BacklogCardProps) {
+export default function BacklogCard({ id, name, state, startDate, endDate, issues, isBacklog, onIssueClick }: BacklogCardProps) {
   const { projectId, boardId } = useParams();
   const isAdmin = useProjectAdmin(Number(projectId));
   const startSprint = useStartSprint(Number(projectId), Number(boardId));
   const [showComplete, setShowComplete] = useState(false);
+  const [showCreate, setShowCreate] = useState(false);
 
   const counts = {
     todo: issues.filter((i) => i.status === "Todo").length,
@@ -43,6 +46,13 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
 
         <div className="flex items-center gap-4">
           <IssueCountSummary {...counts} />
+
+          <button
+            onClick={() => setShowCreate(true)}
+            className="border-hairline hover:bg-canvas-soft hover:text-ink text-body-sm flex cursor-pointer items-center gap-1 rounded-md border px-2 py-2 transition-colors duration-200"
+          >
+            <Plus size={14} />
+          </button>
 
           {!isBacklog && isAdmin && state == "planned" && id !== undefined && (
             <button
@@ -68,7 +78,7 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
       </div>
 
       {issues.map((issue) => {
-        return <IssueRow key={issue.id} {...issue} />;
+        return <IssueRow key={issue.id} {...issue} onClick={() => onIssueClick(issue.id)} />;
       })}
 
       {showComplete && id !== undefined && (
@@ -80,6 +90,17 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
           incompleteCount={incompleteCount}
           onClose={() => setShowComplete(false)}
         />
+      )}
+
+      {showCreate && (
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70">
+          <CreateIssue
+            projectId={Number(projectId)}
+            boardId={Number(boardId)}
+            defaultSprintId={isBacklog ? null : (id ?? null)}
+            onClose={() => setShowCreate(false)}
+          />
+        </div>
       )}
     </div>
   );

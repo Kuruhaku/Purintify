@@ -31,7 +31,7 @@ export interface ProjectList {
   id: number;
   key: string;
   name: string;
-  boards: BoardSumamry[];
+  boards: BoardSummary[];
   role: ProjectRole;
 }
 
@@ -105,38 +105,7 @@ export interface SubtaskIssue {
   avatarColor: string;
 }
 
-export interface BacklogIssue {
-  id: number;
-  issueKey: string;
-  issueType: IssueType;
-  title: string;
-  status: IssueStatus;
-  priority: IssuePriority;
-  assigneeId: number;
-  assigneeName: string;
-  assigneeInitials: string;
-  avatarColor: string;
-  team: string | null;
-  sprintName: string;
-  storyPoint: number | null;
-  startDate: string | null;
-  dueDate: string | null;
-}
-
-export interface BacklogSprint {
-  id: number;
-  name: string;
-  state: SprintState;
-  issues: BacklogIssue[];
-  startDate: string;
-  endDate: string;
-}
-
-export interface BacklogReponse {
-  sprints: BacklogSprint[];
-  unassigned: BacklogIssue[];
-}
-
+// Summary
 export interface PriorityBreakdown {
   priority: string;
   count: number;
@@ -174,11 +143,59 @@ export interface ProjectSummary {
   teamWorkload: TeamWorkload[];
 }
 
+// Sprint Backlog
+export interface BacklogIssue {
+  id: number;
+  issueKey: string;
+  issueType: IssueType;
+  title: string;
+  status: IssueStatus;
+  priority: IssuePriority;
+  assigneeId: number;
+  assigneeName: string;
+  assigneeInitials: string;
+  avatarColor: string;
+  team: string | null;
+  sprintName: string;
+  storyPoint: number | null;
+  startDate: string | null;
+  dueDate: string | null;
+  onClick: () => void;
+}
+
+export interface BacklogSprint {
+  id: number;
+  name: string;
+  state: SprintState;
+  issues: BacklogIssue[];
+  startDate: string;
+  endDate: string;
+}
+
+export interface BacklogReponse {
+  sprints: BacklogSprint[];
+  unassigned: BacklogIssue[];
+}
+
+export interface CompleteSprintVal {
+  action: SprintAction;
+  targetSprintId?: number | null;
+}
+
+export interface SprintCompleteRes {
+  sprintId: number;
+  sprintName: string;
+  movedCount: number;
+  targetSprintId: number | null;
+  targetSprintName: string | null;
+}
+
 export interface ParentIssueOption {
   id: number;
   issueKey: string;
   title: string;
   issueType: IssueType;
+  sprintId: number | null;
 }
 
 export interface BoardFilters {
@@ -227,7 +244,7 @@ export interface ProjectMember {
   role: ProjectRole;
 }
 
-// COMMENT
+// Comment
 export interface IssueComment {
   id: number;
   authorId: number;
@@ -254,7 +271,7 @@ export interface IssueReply {
   createdAt: string;
 }
 
-// FORMS VALUE
+// Forms Value
 export interface IssueFormVal {
   title: string;
   description: string;
@@ -262,7 +279,7 @@ export interface IssueFormVal {
   status: IssueStatus;
   priority: IssuePriority | null;
   parentId: number | null;
-  parentIssueKey: string | null;
+  // parentIssueKey: string | null;
   parentTitle: string | null;
   dueDate: string | date | null;
   startDate: string | date | null;
@@ -331,18 +348,4 @@ export interface AddMemberVals {
 
 export interface UpdateMemberVals {
   role: ProjectRole;
-}
-
-// Sprint Backlog
-export interface CompleteSprintVal {
-  action: SprintAction;
-  targetSprintId?: number | null;
-}
-
-export interface SprintCompleteRes {
-  sprintId: number;
-  sprintName: string;
-  movedCount: number;
-  targetSprintId: number | null;
-  targetSprintName: string | null;
 }

@@ -1,6 +1,6 @@
 import { useForm, useWatch } from "react-hook-form";
-import type { IssueFormVal, IssueType } from "../../../types/Index";
-import { useParentIssueOptions, useSprint, useTeams, useUserChoices } from "../../../hooks/useProjectQueries";
+import type { AllSprints, AllTeams, IssueFormVal, IssueType, ProjectMember } from "../../../types/Index";
+import { useParentIssueOptions } from "../../../hooks/useProjectQueries";
 
 interface IssueFormProps {
   defaultValues: IssueFormVal;
@@ -9,6 +9,9 @@ interface IssueFormProps {
   children?: React.ReactNode;
   projectId: number;
   boardId: number;
+  preloadedUsers: ProjectMember[];
+  preloadedSprints: AllSprints[];
+  preloadedTeams: AllTeams[];
 }
 interface FormRowParam {
   label: string;
@@ -22,6 +25,10 @@ const ParentRules: Record<IssueType, IssueType[]> = {
   Task: ["Epic"],
   Bug: ["Epic"],
   Subtask: ["Story", "Task", "Bug"],
+};
+
+const nullableNumber = {
+  setValueAs: (v: string | number | null | undefined) => (v === "" || v === null || v === undefined ? null : Number(v)),
 };
 
 const FormDesign =
@@ -41,11 +48,17 @@ function FormRow({ label, required, children }: FormRowParam) {
   );
 }
 
-export default function IssueForm({ defaultValues, onSubmit, submitLabel, children, projectId, boardId }: IssueFormProps) {
-  const { data: users } = useUserChoices();
-  const { data: sprints } = useSprint(projectId, boardId);
-  const { data: teams } = useTeams();
-
+export default function IssueForm({
+  defaultValues,
+  onSubmit,
+  submitLabel,
+  children,
+  projectId,
+  boardId,
+  preloadedUsers,
+  preloadedSprints,
+  preloadedTeams,
+}: IssueFormProps) {
   const {
     register,
     handleSubmit,
@@ -54,13 +67,22 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
   } = useForm<IssueFormVal>({ defaultValues });
 
   const issueType = useWatch({ control, name: "issueType" });
+  const parentId = useWatch({ control, name: "parentId" });
   const allowedTypes = ParentRules[issueType] ?? [];
   const isDisabled = allowedTypes.length === 0;
-
+  const users = preloadedUsers;
+  const sprints = preloadedSprints;
+  const teams = preloadedTeams;
   const { data: parentOptions } = useParentIssueOptions(projectId, boardId, allowedTypes);
+  const withParent = issueType === "Subtask" && !!parentId;
+  const parentSprintId = parentOptions?.find((p) => p.id === parentId)?.sprintId ?? null;
+
+  function handleFormSubmit(data: IssueFormVal) {
+    onSubmit(withParent ? { ...data, sprintId: parentSprintId } : data);
+  }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form onSubmit={handleSubmit(handleFormSubmit)}>
       <div className="mt-10 flex flex-col gap-10 lg:flex-row">
         <div className="min-w-0 flex-2">
           <div>
@@ -88,13 +110,34 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
           <div className="details border-hairline bg-surface-card rounded-lg border p-5">
             <h2 className="font-body text-title-sm text-ink mb-1 font-medium">Details</h2>
             <FormRow label="Assignee">
-              <select {...register("assigneeId")} className={FormDesign}>
+              <select {...register("assigneeId", nullableNumber)} className={FormDesign}>
                 <option value={""}>Unassigned</option>
                 {users?.map((user) => (
-                  <option key={user.id} value={user.id}>
+                  <option key={user.id} value={user.userId}>
                     {user.displayName}
                   </option>
                 ))}
+              </select>
+            </FormRow>
+
+            <FormRow label="Reporter">
+              <select {...register("reporterId", nullableNumber)} className={FormDesign}>
+                <option value={""}>Unassigned</option>
+                {users?.map((user) => (
+                  <option key={user.id} value={user.userId}>
+                    {user.displayName}
+                  </option>
+                ))}
+              </select>
+            </FormRow>
+            <FormRow label="Labels">
+              <select {...register("issueType")} className={FormDesign}>
+                <option value="">None</option>
+                <option value="Epic">Epic</option>
+                <option value="Story">Story</option>
+                <option value="Task">Task</option>
+                <option value="Bug">Bug</option>
+                <option value="Subtask">Subtask</option>
               </select>
             </FormRow>
 
@@ -119,7 +162,7 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
             </FormRow>
 
             <FormRow label="Parent">
-              <select {...register("parentId")} disabled={isDisabled} className={FormDesign}>
+              <select {...register("parentId", nullableNumber)} disabled={isDisabled} className={FormDesign}>
                 <option value="">{isDisabled ? "N/A" : "None"}</option>
                 {parentOptions?.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -129,27 +172,8 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
               </select>
             </FormRow>
 
-            <FormRow label="Due date">
-              <input type="date" {...register("dueDate")} className={FormDesign} />
-            </FormRow>
-
-            <FormRow label="Labels">
-              <select {...register("issueType")} className={FormDesign}>
-                <option value="">None</option>
-                <option value="Epic">Epic</option>
-                <option value="Story">Story</option>
-                <option value="Task">Task</option>
-                <option value="Bug">Bug</option>
-                <option value="Subtask">Subtask</option>
-              </select>
-            </FormRow>
-
-            <FormRow label="Start date">
-              <input type="date" {...register("startDate")} className={FormDesign} />
-            </FormRow>
-
             <FormRow label="Team">
-              <select {...register("teamId")} className={FormDesign}>
+              <select {...register("teamId", nullableNumber)} className={FormDesign}>
                 <option value={""}>Unassigned</option>
                 {teams?.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -159,30 +183,34 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
               </select>
             </FormRow>
 
-            <FormRow label="Sprint">
-              <select {...register("sprintId", { required: "Sprint is required" })} className={FormDesign}>
-                <option value="">Unassigned</option>
-                {sprints?.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-            </FormRow>
-
             <FormRow label="Points">
               <input type="number" {...register("storyPoints", { valueAsNumber: true })} className={FormDesign} />
             </FormRow>
 
-            <FormRow label="Reporter">
-              <select {...register("reporterId")} className={FormDesign}>
-                <option value={""}>Unassigned</option>
-                {users?.map((user) => (
-                  <option key={user.id} value={user.id}>
-                    {user.displayName}
-                  </option>
-                ))}
+            <FormRow label="Sprint">
+              <select
+                {...register("sprintId", nullableNumber)}
+                disabled={withParent}
+                value={withParent ? (parentSprintId ?? "") : undefined}
+                className={FormDesign}
+              >
+                <option value="">Unassigned</option>
+                {sprints
+                  ?.filter((s) => s.state != "close")
+                  .map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
               </select>
+            </FormRow>
+
+            <FormRow label="Start date">
+              <input type="date" {...register("startDate")} className={FormDesign} />
+            </FormRow>
+
+            <FormRow label="Due date">
+              <input type="date" {...register("dueDate")} className={FormDesign} />
             </FormRow>
           </div>
         </div>

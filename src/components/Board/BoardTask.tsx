@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import SubtasksSections from "./Subtask/SubtaskSection";
-import { useIssue, useUpdateIssue } from "../../hooks/useProjectQueries";
+import { useIssue, useProjectsMembers, useSprint, useTeams, useUpdateIssue } from "../../hooks/useProjectQueries";
 import type { IssueFormVal } from "../../types/Index";
 import IssueForm from "./IssueForm/IssueForm";
 import CommentSection from "./Comment/CommentSection";
@@ -13,19 +13,34 @@ interface BoardTaskProps {
 }
 
 export default function BoardTask({ projectId, boardId, issueId, onClose }: BoardTaskProps) {
-  const { data: issue, isLoading } = useIssue(projectId, boardId, issueId);
+  const { data: issue, isLoading: issueLoading, isFetching: issueFetching } = useIssue(projectId, boardId, issueId);
+  const { data: users, isLoading: usersLoading } = useProjectsMembers(projectId);
+  const { data: sprints, isLoading: sprintsLoading } = useSprint(projectId, boardId);
+  const { data: teams, isLoading: teamsLoading } = useTeams();
   const updateIssue = useUpdateIssue(projectId, boardId, issueId);
 
-  if (isLoading && !issue) {
-    return <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">Loading…</div>;
-  }
+  const isStaleIssue = issue?.id !== issueId;
+  const isReady =
+    !issueLoading &&
+    !issueFetching &&
+    !usersLoading &&
+    !sprintsLoading &&
+    !teamsLoading &&
+    !isStaleIssue &&
+    !!issue &&
+    !!users &&
+    !!sprints &&
+    !!teams;
 
-  if (!issue) {
-    return <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">Issue not found.</div>;
+  if (!isReady) {
+    return (
+      <div className="bg-canvas border-hairline max-2 max-h-[80vh] w-full max-w-7xl overflow-y-auto rounded-lg border p-10">
+        Loading…
+      </div>
+    );
   }
 
   function handleUpdate(data: IssueFormVal) {
-    console.log("submitting:", data);
     updateIssue.mutate(data, { onSuccess: onClose });
   }
 
@@ -36,7 +51,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     status: issue.status,
     priority: issue.priority,
     parentId: issue.parentId,
-    parentIssueKey: issue.parentIssueKey,
+    // parentIssueKey: issue.parentIssueKey,
     parentTitle: issue.parentTitle,
     dueDate: issue.dueDate,
     startDate: issue.startDate,
@@ -62,11 +77,15 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
       </div>
 
       <IssueForm
+        key={issue.id}
         defaultValues={defaultValues}
         onSubmit={handleUpdate}
         submitLabel="Save Changes"
         projectId={projectId}
         boardId={boardId}
+        preloadedUsers={users}
+        preloadedSprints={sprints}
+        preloadedTeams={teams}
       >
         <div className="subtask mt-6">
           <SubtasksSections subtask={issue.subTasks} />
