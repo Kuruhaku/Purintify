@@ -13,14 +13,15 @@ interface BoardTaskProps {
 }
 
 export default function BoardTask({ projectId, boardId, issueId, onClose }: BoardTaskProps) {
-  const { data: issue, isLoading } = useIssue(projectId, boardId, issueId);
+  const { data: issue, isLoading, isFetching } = useIssue(projectId, boardId, issueId);
   const updateIssue = useUpdateIssue(projectId, boardId, issueId);
+  const isStale = issue?.id !== issueId;
 
-  if (isLoading && !issue) {
+  if ((isLoading || isFetching) && !issue && isStale) {
     return <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">Loading…</div>;
   }
 
-  if (!issue) {
+  if (!issue || isStale) {
     return <div className="ticket-modal bg-canvas border-hairline mx-20 rounded-lg border p-10">Issue not found.</div>;
   }
 
@@ -36,7 +37,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     status: issue.status,
     priority: issue.priority,
     parentId: issue.parentId,
-    // parentIssueKey: issue.parentIssueKey,
+    parentIssueKey: issue.parentIssueKey,
     parentTitle: issue.parentTitle,
     dueDate: issue.dueDate,
     startDate: issue.startDate,
@@ -62,6 +63,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
       </div>
 
       <IssueForm
+        key={issue.id}
         defaultValues={defaultValues}
         onSubmit={handleUpdate}
         submitLabel="Save Changes"

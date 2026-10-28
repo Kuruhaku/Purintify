@@ -36,7 +36,9 @@ export default function Backlog() {
     return matchSearch && matchType && matchStatus && matchAssignee;
   };
 
-  const sprint = (backlog?.sprints ?? []).map((s) => ({ ...s, issues: s.issues.filter(filteredBacklog) }));
+  const sprint = (backlog?.sprints ?? [])
+    .filter((s) => s.state !== "close")
+    .map((s) => ({ ...s, issues: s.issues.filter(filteredBacklog) }));
   const unassigned = (backlog?.unassigned ?? []).filter(filteredBacklog);
   const isEmpty = sprint.length === 0 && unassigned.length === 0;
 
