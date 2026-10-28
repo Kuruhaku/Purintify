@@ -1,6 +1,6 @@
 import { useForm, useWatch } from "react-hook-form";
-import type { IssueFormVal, IssueType } from "../../../types/Index";
-import { useParentIssueOptions, useProjectsMembers, useSprint, useTeams } from "../../../hooks/useProjectQueries";
+import type { AllSprints, AllTeams, IssueFormVal, IssueType, ProjectMember } from "../../../types/Index";
+import { useParentIssueOptions } from "../../../hooks/useProjectQueries";
 
 interface IssueFormProps {
   defaultValues: IssueFormVal;
@@ -9,6 +9,9 @@ interface IssueFormProps {
   children?: React.ReactNode;
   projectId: number;
   boardId: number;
+  preloadedUsers: ProjectMember[];
+  preloadedSprints: AllSprints[];
+  preloadedTeams: AllTeams[];
 }
 interface FormRowParam {
   label: string;
@@ -45,7 +48,17 @@ function FormRow({ label, required, children }: FormRowParam) {
   );
 }
 
-export default function IssueForm({ defaultValues, onSubmit, submitLabel, children, projectId, boardId }: IssueFormProps) {
+export default function IssueForm({
+  defaultValues,
+  onSubmit,
+  submitLabel,
+  children,
+  projectId,
+  boardId,
+  preloadedUsers,
+  preloadedSprints,
+  preloadedTeams,
+}: IssueFormProps) {
   const {
     register,
     handleSubmit,
@@ -57,9 +70,9 @@ export default function IssueForm({ defaultValues, onSubmit, submitLabel, childr
   const parentId = useWatch({ control, name: "parentId" });
   const allowedTypes = ParentRules[issueType] ?? [];
   const isDisabled = allowedTypes.length === 0;
-  const { data: users } = useProjectsMembers(projectId);
-  const { data: sprints } = useSprint(projectId, boardId);
-  const { data: teams } = useTeams();
+  const users = preloadedUsers;
+  const sprints = preloadedSprints;
+  const teams = preloadedTeams;
   const { data: parentOptions } = useParentIssueOptions(projectId, boardId, allowedTypes);
   const withParent = issueType === "Subtask" && !!parentId;
   const parentSprintId = parentOptions?.find((p) => p.id === parentId)?.sprintId ?? null;
