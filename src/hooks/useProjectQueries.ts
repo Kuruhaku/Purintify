@@ -32,6 +32,9 @@ import {
   updateSpecificComment,
   startSprint,
   completeSprint,
+  getSpecificSprint,
+  updateSpecificSprint,
+  removeSprint,
 } from "../data/ApiFetch";
 
 import type {
@@ -71,6 +74,14 @@ export function useSprint(projectId: number, boardId: number) {
   return useQuery({
     queryKey: ["sprint", projectId, boardId],
     queryFn: () => getSprint(projectId, boardId),
+  });
+}
+
+export function useSprintDetail(projectId: number, boardId: number, sprintId: number) {
+  return useQuery({
+    queryKey: ["sprintDetail", projectId, boardId, sprintId],
+    queryFn: () => getSpecificSprint(projectId, boardId, sprintId),
+    enabled: !!sprintId,
   });
 }
 
@@ -181,10 +192,10 @@ export function useUpdateIssue(projectId: number, boardId: number, issueId: numb
   });
 }
 
-export function useParentIssueOptions(projectId: number, boardId: number, types: IssueType[]) {
+export function useParentIssueOptions(projectId: number, boardId: number, types: IssueType[], sprintId?: number | null) {
   return useQuery({
-    queryKey: ["parentIssues", projectId, types],
-    queryFn: () => getIssuesByType(projectId, boardId, types),
+    queryKey: ["parentIssues", projectId, types, sprintId ?? null],
+    queryFn: () => getIssuesByType(projectId, boardId, types, sprintId ?? null),
     enabled: types.length > 0,
   });
 }
@@ -324,6 +335,31 @@ export function useUpdateBoard(projectId: number) {
 }
 
 // Backlog
+export function useUpdateSprint(projectId: number, boardId: number, sprintId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: SprintFormVal) => updateSpecificSprint(projectId, boardId, sprintId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprintDetail", projectId, boardId, sprintId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
+
+export function useDeleteSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (sprintId: number) => removeSprint(projectId, boardId, sprintId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
+
 export function useStartSprint(projectId: number, boardId: number) {
   const queryClient = useQueryClient();
   return useMutation({

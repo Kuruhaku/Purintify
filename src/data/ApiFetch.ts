@@ -8,6 +8,7 @@ import type {
   IssueFormVal,
   UserRef,
   AllSprints,
+  SprintDetail,
   AllTeams,
   GetAllBoard,
   ParentIssueOption,
@@ -118,6 +119,10 @@ export function getSprint(projectId: number, boardId: number) {
   return apiFetch<AllSprints[]>(`/projects/${projectId}/boards/${boardId}/sprints`);
 }
 
+export function getSpecificSprint(projectId: number, boardId: number, sprintId: number) {
+  return apiFetch<SprintDetail>(`/projects/${projectId}/boards/${boardId}/sprints/${sprintId}`);
+}
+
 export function getTeams() {
   return apiFetch<AllTeams[]>(`/team`);
 }
@@ -151,10 +156,11 @@ export function issuesByStatus(issues: BoardIssue[]): BoardColumns {
   };
 }
 
-export function getIssuesByType(projectId: number, boardId: number, types: string[]) {
+export function getIssuesByType(projectId: number, boardId: number, types: string[], sprintId?: number | null) {
   if (types.length === 0) return Promise.resolve([]);
   const qs = types.map((t) => `types=${t}`).join("&");
-  return apiFetch<ParentIssueOption[]>(`/projects/${projectId}/boards/${boardId}/issues?${qs}`);
+  const sprintQs = sprintId !== null && sprintId !== undefined ? `&sprintId=${sprintId}` : "";
+  return apiFetch<ParentIssueOption[]>(`/projects/${projectId}/boards/${boardId}/issues?${qs}${sprintQs}`);
 }
 
 export function getIssueSummary(projectId: number, boardId: number, filterType: "priority" | "type" | "assignee", value: string) {
@@ -254,4 +260,8 @@ export function updateMember(projectId: number, userId: number, data: UpdateMemb
 // DELETE REQUEST
 export function removeMember(projectId: number, userId: number) {
   return apiDelete<null>(`/projects/${projectId}/members/${userId}`);
+}
+
+export function removeSprint(projectId: number, boardId: number, sprintId: number) {
+  return apiDelete<null>(`/projects/${projectId}/boards/${boardId}/sprints/${sprintId}`);
 }

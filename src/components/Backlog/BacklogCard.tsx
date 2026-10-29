@@ -1,12 +1,13 @@
-import { Ellipsis, Plus } from "lucide-react";
+import { Pencil, Plus, Trash } from "lucide-react";
 import IssueCountSummary from "./IssueCountSummary";
 import IssueRow from "./IssueRow";
 import type { BacklogIssue, SprintState } from "../../types/Index";
-import { useProjectAdmin, useStartSprint } from "../../hooks/useProjectQueries";
+import { useDeleteSprint, useProjectAdmin, useStartSprint } from "../../hooks/useProjectQueries";
 import { useParams } from "react-router";
 import { useState } from "react";
 import CompleteSprintForm from "./CompleteSprintForm";
 import CreateIssue from "../Board/IssueForm/CreateIssue";
+import EditSprintForm from "./EditSprintForm";
 
 interface BacklogCardProps {
   id?: number;
@@ -23,8 +24,10 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
   const { projectId, boardId } = useParams();
   const isAdmin = useProjectAdmin(Number(projectId));
   const startSprint = useStartSprint(Number(projectId), Number(boardId));
+  const deleteSprint = useDeleteSprint(Number(projectId), Number(boardId));
   const [showComplete, setShowComplete] = useState(false);
   const [showCreate, setShowCreate] = useState(false);
+  const [showEdit, setShowEdit] = useState(false);
 
   const counts = {
     todo: issues.filter((i) => i.status === "Todo").length,
@@ -33,6 +36,12 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
   };
 
   const incompleteCount = issues.filter((i) => i.status != "Done").length;
+
+  function handleDelete() {
+    if (id === undefined) return;
+    if (!window.confirm(`Delete sprint "${name}"? This can't be undone.`)) return;
+    deleteSprint.mutate(id);
+  }
 
   return (
     <div className="backlog-project bg-surface-card/40 border-hairline hover:border-hairline-strong gap-4 rounded-2xl border px-6 py-3 transition-colors duration-200">
@@ -73,7 +82,26 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
             </button>
           )}
 
-          <Ellipsis size={25} />
+          {!isBacklog && isAdmin && id !== undefined && (
+            <button
+              type="button"
+              onClick={() => setShowEdit(true)}
+              className="border-hairline text-muted hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
+            >
+              <Pencil size={16} />
+            </button>
+          )}
+
+          {!isBacklog && isAdmin && id !== undefined && (
+            <button
+              type="button"
+              onClick={handleDelete}
+              disabled={deleteSprint.isPending}
+              className="border-hairline text-muted hover:bg-canvas-soft hover:text-semantic-error rounded-md border p-2 transition-normal hover:-translate-y-px"
+            >
+              <Trash size={16} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -101,6 +129,15 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
             onClose={() => setShowCreate(false)}
           />
         </div>
+      )}
+
+      {showEdit && id !== undefined && (
+        <EditSprintForm
+          projectId={Number(projectId)}
+          boardId={Number(boardId)}
+          sprintId={id}
+          onClose={() => setShowEdit(false)}
+        />
       )}
     </div>
   );

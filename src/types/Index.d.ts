@@ -16,6 +16,17 @@ export interface AllSprints {
   state: SprintState;
 }
 
+export interface SprintDetail {
+  id: number;
+  boardId: number;
+  name: string;
+  goal: string;
+  state: SprintState;
+  startDate: string | null;
+  endDate: string | null;
+  completeDate: string | null;
+}
+
 export interface AllTeams {
   id: number;
   name: string;
