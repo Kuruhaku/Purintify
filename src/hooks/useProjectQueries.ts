@@ -35,6 +35,11 @@ import {
   getSpecificSprint,
   updateSpecificSprint,
   removeSprint,
+  removeProject,
+  removeBoard,
+  removeIssue,
+  removeComment,
+  removeAccount,
 } from "../data/ApiFetch";
 
 import type {
@@ -55,7 +60,7 @@ import type {
 
 import { useAuth } from "./useAuth";
 
-// GET
+// PROJECTS
 export function useProjects() {
   return useQuery({
     queryKey: ["project"],
@@ -63,35 +68,45 @@ export function useProjects() {
   });
 }
 
-export function useUserChoices() {
+export function useSpecificProject(projectId: number | undefined) {
   return useQuery({
-    queryKey: ["projectUsers"],
-    queryFn: () => getUser(),
+    queryKey: ["projectDetail", projectId],
+    queryFn: () => getSpecificProject(projectId!),
+    enabled: !!projectId,
   });
 }
 
-export function useSprint(projectId: number, boardId: number) {
-  return useQuery({
-    queryKey: ["sprint", projectId, boardId],
-    queryFn: () => getSprint(projectId, boardId),
+export function useCreateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: ProjectFormVal) => createProject(data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["project"] }),
   });
 }
 
-export function useSprintDetail(projectId: number, boardId: number, sprintId: number) {
-  return useQuery({
-    queryKey: ["sprintDetail", projectId, boardId, sprintId],
-    queryFn: () => getSpecificSprint(projectId, boardId, sprintId),
-    enabled: !!sprintId,
+export function useUpdateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ projectId, data }: { projectId: number; data: UpdateProjectVal }) => updateSpecificProject(projectId, data),
+    onSuccess: (_result, { projectId }) => {
+      queryClient.invalidateQueries({ queryKey: ["project"] });
+      queryClient.invalidateQueries({ queryKey: ["projectDetail", projectId] });
+    },
   });
 }
 
-export function useTeams() {
-  return useQuery({
-    queryKey: ["team"],
-    queryFn: () => getTeams(),
+export function useDeleteProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (projectId: number) => removeProject(projectId),
+    onSuccess: (_result, projectId) => {
+      queryClient.invalidateQueries({ queryKey: ["project"] });
+      queryClient.removeQueries({ queryKey: ["projectDetail", projectId] });
+    },
   });
 }
 
+// BOARDS & ISSUES
 export function useGetBoards(projectId: number) {
   return useQuery({
     queryKey: ["boards", projectId],
@@ -106,17 +121,36 @@ export function useBoard(projectId: number, boardId: number) {
   });
 }
 
-export function useSummary(projectId: number, boardId: number) {
-  return useQuery({
-    queryKey: ["summary", projectId, boardId],
-    queryFn: () => getSummary(projectId, boardId),
+export function useCreateBoard(projectId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: BoardFormVal) => createBoard(projectId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["boards", projectId] });
+      queryClient.invalidateQueries({ queryKey: ["project"] });
+    },
   });
 }
 
-export function useBacklog(projectId: number, boardId: number) {
-  return useQuery({
-    queryKey: ["backlog", projectId, boardId],
-    queryFn: () => getBacklog(projectId, boardId),
+export function useUpdateBoard(projectId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ boardId, data }: { boardId: number; data: BoardFormVal }) => updateSpecificBoard(projectId, boardId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["boards", projectId] });
+      queryClient.invalidateQueries({ queryKey: ["project"] });
+    },
+  });
+}
+
+export function useDeleteBoard(projectId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (boardId: number) => removeBoard(projectId, boardId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["boards", projectId] });
+      queryClient.invalidateQueries({ queryKey: ["project"] });
+    },
   });
 }
 
@@ -128,45 +162,11 @@ export function useIssue(projectId: number, boardId: number, issueId: number) {
   });
 }
 
-export function useIssueSummary(
-  projectId: number,
-  boardId: number,
-  filterType: "priority" | "type" | "assignee" | null,
-  value: string | null,
-) {
+export function useParentIssueOptions(projectId: number, boardId: number, types: IssueType[], sprintId?: number | null) {
   return useQuery({
-    queryKey: ["filteredIssues", projectId, boardId, filterType, value],
-    queryFn: () => getIssueSummary(projectId, boardId, filterType!, value!),
-    enabled: !!filterType && !!value,
-  });
-}
-
-export function useLogin() {
-  return useMutation({
-    mutationFn: (data: LoginFormVal) => loginUser(data),
-  });
-}
-
-export function useSignUp() {
-  return useMutation({
-    mutationFn: (data: SignupFormVal) => createUser(data),
-  });
-}
-
-export function useEditUser() {
-  return useMutation({
-    mutationFn: (data: ProfileFormVals) => updateUser(data),
-  });
-}
-
-export function useCreateSprint(projectId: number, boardId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (data: SprintFormVal) => createSprint(projectId, boardId, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
-    },
+    queryKey: ["parentIssues", projectId, types, sprintId ?? null],
+    queryFn: () => getIssuesByType(projectId, boardId, types, sprintId ?? null),
+    enabled: types.length > 0,
   });
 }
 
@@ -192,15 +192,103 @@ export function useUpdateIssue(projectId: number, boardId: number, issueId: numb
   });
 }
 
-export function useParentIssueOptions(projectId: number, boardId: number, types: IssueType[], sprintId?: number | null) {
-  return useQuery({
-    queryKey: ["parentIssues", projectId, types, sprintId ?? null],
-    queryFn: () => getIssuesByType(projectId, boardId, types, sprintId ?? null),
-    enabled: types.length > 0,
+export function useDeleteIssue(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (issueId: number) => removeIssue(projectId, boardId, issueId),
+    onSuccess: (_result, issueId) => {
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.removeQueries({ queryKey: ["issue", projectId, boardId, issueId] });
+    },
   });
 }
 
-// Comments
+// BACKLOG & SPRINTS
+export function useBacklog(projectId: number, boardId: number) {
+  return useQuery({
+    queryKey: ["backlog", projectId, boardId],
+    queryFn: () => getBacklog(projectId, boardId),
+  });
+}
+
+export function useSprint(projectId: number, boardId: number) {
+  return useQuery({
+    queryKey: ["sprint", projectId, boardId],
+    queryFn: () => getSprint(projectId, boardId),
+  });
+}
+
+export function useSprintDetail(projectId: number, boardId: number, sprintId: number) {
+  return useQuery({
+    queryKey: ["sprintDetail", projectId, boardId, sprintId],
+    queryFn: () => getSpecificSprint(projectId, boardId, sprintId),
+    enabled: !!sprintId,
+  });
+}
+
+export function useCreateSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: SprintFormVal) => createSprint(projectId, boardId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+    },
+  });
+}
+
+export function useUpdateSprint(projectId: number, boardId: number, sprintId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: SprintFormVal) => updateSpecificSprint(projectId, boardId, sprintId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprintDetail", projectId, boardId, sprintId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
+
+export function useDeleteSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (sprintId: number) => removeSprint(projectId, boardId, sprintId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
+
+export function useStartSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (sprintId: number) => startSprint(projectId, boardId, sprintId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
+
+export function useCompleteSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ sprintId, data }: { sprintId: number; data: CompleteSprintVal }) =>
+      completeSprint(projectId, boardId, sprintId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
+
+// COMMENTS
 export function useComments(projectId: number, boardId: number, issueId: number) {
   return useQuery({
     queryKey: ["comments", projectId, boardId, issueId],
@@ -229,7 +317,70 @@ export function useUpdateComment(projectId: number, boardId: number, issueId: nu
   });
 }
 
-// Projects Members
+export function useDeleteComment(projectId: number, boardId: number, issueId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (commentId: number) => removeComment(projectId, boardId, issueId, commentId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["comments", projectId, boardId, issueId] });
+    },
+  });
+}
+
+// SUMMARY
+export function useSummary(projectId: number, boardId: number) {
+  return useQuery({
+    queryKey: ["summary", projectId, boardId],
+    queryFn: () => getSummary(projectId, boardId),
+  });
+}
+
+export function useIssueSummary(
+  projectId: number,
+  boardId: number,
+  filterType: "priority" | "type" | "assignee" | null,
+  value: string | null,
+) {
+  return useQuery({
+    queryKey: ["filteredIssues", projectId, boardId, filterType, value],
+    queryFn: () => getIssueSummary(projectId, boardId, filterType!, value!),
+    enabled: !!filterType && !!value,
+  });
+}
+
+// USERS
+export function useUserChoices() {
+  return useQuery({
+    queryKey: ["projectUsers"],
+    queryFn: () => getUser(),
+  });
+}
+
+export function useLogin() {
+  return useMutation({
+    mutationFn: (data: LoginFormVal) => loginUser(data),
+  });
+}
+
+export function useSignUp() {
+  return useMutation({
+    mutationFn: (data: SignupFormVal) => createUser(data),
+  });
+}
+
+export function useEditUser() {
+  return useMutation({
+    mutationFn: (data: ProfileFormVals) => updateUser(data),
+  });
+}
+
+export function useDeleteUser() {
+  return useMutation({
+    mutationFn: () => removeAccount(),
+  });
+}
+
+// PROJECTS MEMBER
 export function useProjectsMembers(projectId: number) {
   return useQuery({
     queryKey: ["members", projectId],
@@ -284,103 +435,9 @@ export function useSearchUsers(query: string) {
   });
 }
 
-// Project and Board
-export function useSpecificProject(projectId: number | undefined) {
+export function useTeams() {
   return useQuery({
-    queryKey: ["projectDetail", projectId],
-    queryFn: () => getSpecificProject(projectId!),
-    enabled: !!projectId,
-  });
-}
-
-export function useCreateProject() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (data: ProjectFormVal) => createProject(data),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["project"] }),
-  });
-}
-
-export function useUpdateProject() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({ projectId, data }: { projectId: number; data: UpdateProjectVal }) => updateSpecificProject(projectId, data),
-    onSuccess: (_result, { projectId }) => {
-      queryClient.invalidateQueries({ queryKey: ["project"] });
-      queryClient.invalidateQueries({ queryKey: ["projectDetail", projectId] });
-    },
-  });
-}
-
-export function useCreateBoard(projectId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (data: BoardFormVal) => createBoard(projectId, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["boards", projectId] });
-      queryClient.invalidateQueries({ queryKey: ["project"] });
-    },
-  });
-}
-
-export function useUpdateBoard(projectId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({ boardId, data }: { boardId: number; data: BoardFormVal }) => updateSpecificBoard(projectId, boardId, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["boards", projectId] });
-      queryClient.invalidateQueries({ queryKey: ["project"] });
-    },
-  });
-}
-
-// Backlog
-export function useUpdateSprint(projectId: number, boardId: number, sprintId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (data: SprintFormVal) => updateSpecificSprint(projectId, boardId, sprintId, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["sprintDetail", projectId, boardId, sprintId] });
-      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
-    },
-  });
-}
-
-export function useDeleteSprint(projectId: number, boardId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (sprintId: number) => removeSprint(projectId, boardId, sprintId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
-    },
-  });
-}
-
-export function useStartSprint(projectId: number, boardId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (sprintId: number) => startSprint(projectId, boardId, sprintId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
-    },
-  });
-}
-
-export function useCompleteSprint(projectId: number, boardId: number) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: ({ sprintId, data }: { sprintId: number; data: CompleteSprintVal }) =>
-      completeSprint(projectId, boardId, sprintId, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
-      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
-    },
+    queryKey: ["team"],
+    queryFn: () => getTeams(),
   });
 }

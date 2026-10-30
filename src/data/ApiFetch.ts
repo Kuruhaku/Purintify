@@ -258,10 +258,29 @@ export function updateMember(projectId: number, userId: number, data: UpdateMemb
 }
 
 // DELETE REQUEST
+export function removeProject(projectId: number) {
+  return apiDelete<null>(`/projects/${projectId}`);
+}
+
+export function removeBoard(projectId: number, boardId: number) {
+  return apiDelete<null>(`/projects/${projectId}/boards/${boardId}`);
+}
+
+export function removeIssue(projectId: number, boardId: number, issueId: number) {
+  return apiDelete<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}`);
+}
+
+export function removeComment(projectId: number, boardId: number, issueId: number, commentId: number) {
+  return apiDelete<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments/${commentId}`);
+}
 export function removeMember(projectId: number, userId: number) {
   return apiDelete<null>(`/projects/${projectId}/members/${userId}`);
 }
 
 export function removeSprint(projectId: number, boardId: number, sprintId: number) {
   return apiDelete<null>(`/projects/${projectId}/boards/${boardId}/sprints/${sprintId}`);
+}
+
+export function removeAccount() {
+  return apiDelete<null>(`user/delete`);
 }
