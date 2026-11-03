@@ -3,7 +3,7 @@ import {
   getSpecificBoard,
   getSummary,
   getBacklog,
-  getProjects,
+  getAllProject,
   getIssue,
   getUser,
   getSprint,
@@ -64,7 +64,7 @@ import { useAuth } from "./useAuth";
 export function useProjects() {
   return useQuery({
     queryKey: ["project"],
-    queryFn: () => getProjects(),
+    queryFn: () => getAllProject(),
   });
 }
 
@@ -188,6 +188,7 @@ export function useUpdateIssue(projectId: number, boardId: number, issueId: numb
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["issue", projectId, boardId, issueId] });
       queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
     },
   });
 }
@@ -234,6 +235,7 @@ export function useCreateSprint(projectId: number, boardId: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
       queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
     },
   });
 }
@@ -243,10 +245,10 @@ export function useUpdateSprint(projectId: number, boardId: number, sprintId: nu
   return useMutation({
     mutationFn: (data: SprintFormVal) => updateSpecificSprint(projectId, boardId, sprintId, data),
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
       queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
       queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
       queryClient.invalidateQueries({ queryKey: ["sprintDetail", projectId, boardId, sprintId] });
-      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
     },
   });
 }

@@ -5,40 +5,9 @@ export type IssuePriority = "Lowest" | "Low" | "Medium" | "High" | "Highest";
 export type ProjectRole = "Viewer" | "Member" | "Admin";
 export type SprintState = "planned" | "active" | "close";
 export type SprintAction = "backlog" | "moveToSprint";
-export interface BoardSummary {
-  id: number;
-  name: string;
-}
 
-export interface AllSprints {
-  id: number;
-  name: string;
-  state: SprintState;
-}
-
-export interface SprintDetail {
-  id: number;
-  boardId: number;
-  name: string;
-  goal: string;
-  state: SprintState;
-  startDate: string | null;
-  endDate: string | null;
-  completeDate: string | null;
-}
-
-export interface AllTeams {
-  id: number;
-  name: string;
-}
-
-export interface UserRef {
-  id: number;
-  displayName: string;
-  avatarColor: string;
-}
-
-export interface ProjectList {
+// PROJECTS
+export interface AllProject {
   id: number;
   key: string;
   name: string;
@@ -46,7 +15,7 @@ export interface ProjectList {
   role: ProjectRole;
 }
 
-export interface ProjectDetail {
+export interface SpecificProject {
   id: number;
   projectKey: string;
   name: string;
@@ -57,6 +26,7 @@ export interface ProjectDetail {
   createdAt: string;
 }
 
+// BOARDS & ISSUES
 export interface TaskIssue {
   assignee: string | null;
   dueDate: string | null;
@@ -82,12 +52,24 @@ export interface TaskIssue {
   sprintId: number | null;
 }
 
+export interface BoardSummary {
+  id: number;
+  name: string;
+}
+
 export interface GetAllBoard {
   id: number;
   projectId: number;
   name: string;
   boardType: string;
   createdAt: string;
+}
+
+export interface BoardColumns {
+  Todo: BoardIssue[];
+  InProgress: BoardIssue[];
+  InReview: BoardIssue[];
+  Done: BoardIssue[];
 }
 
 export interface BoardIssue {
@@ -116,45 +98,38 @@ export interface SubtaskIssue {
   avatarColor: string;
 }
 
-// Summary
-export interface PriorityBreakdown {
-  priority: string;
-  count: number;
+export interface BoardFilters {
+  issueType: IssueType[];
+  status: IssueStatus[];
+  assigneeId: number[];
 }
 
-export interface StatusOverview {
-  status: string;
-  percentage: number;
-  fill: string;
+export interface ParentIssueOption {
+  id: number;
+  issueKey: string;
+  title: string;
+  issueType: IssueType;
+  sprintId: number | null;
 }
 
-export interface WorkTypeBreakdown {
-  type: string;
-  percentage: number;
-}
-
-export interface TeamWorkload {
+// BACKLOG & SPRINTS
+export interface AllSprints {
+  id: number;
   name: string;
-  initials: string;
-  percentage: number;
-  fill: string;
+  state: SprintState;
 }
 
-export interface BoardColumns {
-  Todo: BoardIssue[];
-  InProgress: BoardIssue[];
-  InReview: BoardIssue[];
-  Done: BoardIssue[];
+export interface SprintDetail {
+  id: number;
+  boardId: number;
+  name: string;
+  goal: string;
+  state: SprintState;
+  startDate: string | null;
+  endDate: string | null;
+  completeDate: string | null;
 }
 
-export interface ProjectSummary {
-  priority: PriorityBreakdown[];
-  status: StatusOverview[];
-  workType: WorkTypeBreakdown[];
-  teamWorkload: TeamWorkload[];
-}
-
-// Sprint Backlog
 export interface BacklogIssue {
   id: number;
   issueKey: string;
@@ -201,61 +176,7 @@ export interface SprintCompleteRes {
   targetSprintName: string | null;
 }
 
-export interface ParentIssueOption {
-  id: number;
-  issueKey: string;
-  title: string;
-  issueType: IssueType;
-  sprintId: number | null;
-}
-
-export interface BoardFilters {
-  issueType: IssueType[];
-  status: IssueStatus[];
-  assigneeId: number[];
-}
-
-export interface IssueSummary {
-  id: number;
-  issueKey: string;
-  title: string;
-  priority: IssuePriority | null;
-  status: IssueStatus | null;
-  issueType: IssueType | null;
-  reporterId: number | null;
-  reporterName: string | null;
-  reporterInitials: string | null;
-  reporterColor: string | null;
-  assigneeId: number | null;
-  assigneeName: string | null;
-  assigneeInitials: string | null;
-  assigneeColor: string | null;
-  startDate: string | null;
-  dueDate: string | null;
-  resolvedAt: string | null;
-}
-
-export interface LoginResponseDto {
-  id: number;
-  email: string;
-  displayName: string;
-  avatarColor: string;
-  initials: string;
-  username: string;
-  token: string;
-}
-
-export interface ProjectMember {
-  id: number;
-  userId: number;
-  displayName: string;
-  avatarColor: string;
-  teamId: number;
-  teamName: string;
-  role: ProjectRole;
-}
-
-// Comment
+// COMMENTS
 export interface IssueComment {
   id: number;
   authorId: number;
@@ -282,7 +203,89 @@ export interface IssueReply {
   createdAt: string;
 }
 
-// Forms Value
+// SUMMARY
+export interface PriorityBreakdown {
+  priority: string;
+  count: number;
+}
+
+export interface StatusOverview {
+  status: string;
+  percentage: number;
+  fill: string;
+}
+
+export interface WorkTypeBreakdown {
+  type: string;
+  percentage: number;
+}
+
+export interface TeamWorkload {
+  name: string;
+  initials: string;
+  percentage: number;
+  fill: string;
+}
+export interface ProjectSummary {
+  priority: PriorityBreakdown[];
+  status: StatusOverview[];
+  workType: WorkTypeBreakdown[];
+  teamWorkload: TeamWorkload[];
+}
+
+export interface IssueSummary {
+  id: number;
+  issueKey: string;
+  title: string;
+  priority: IssuePriority | null;
+  status: IssueStatus | null;
+  issueType: IssueType | null;
+  reporterId: number | null;
+  reporterName: string | null;
+  reporterInitials: string | null;
+  reporterColor: string | null;
+  assigneeId: number | null;
+  assigneeName: string | null;
+  assigneeInitials: string | null;
+  assigneeColor: string | null;
+  startDate: string | null;
+  dueDate: string | null;
+  resolvedAt: string | null;
+}
+
+// USERS
+export interface UserRef {
+  id: number;
+  displayName: string;
+  avatarColor: string;
+}
+
+export interface AllTeams {
+  id: number;
+  name: string;
+}
+
+export interface ProjectMember {
+  id: number;
+  userId: number;
+  displayName: string;
+  avatarColor: string;
+  teamId: number;
+  teamName: string;
+  role: ProjectRole;
+}
+
+export interface LoginResponseDto {
+  id: number;
+  email: string;
+  displayName: string;
+  avatarColor: string;
+  initials: string;
+  username: string;
+  token: string;
+}
+
+// FORMS VALUE
 export interface IssueFormVal {
   title: string;
   description: string;

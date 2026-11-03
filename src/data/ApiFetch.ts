@@ -2,7 +2,6 @@ import type {
   BoardIssue,
   BacklogReponse,
   ProjectSummary,
-  ProjectList,
   BoardColumns,
   TaskIssue,
   IssueFormVal,
@@ -26,9 +25,10 @@ import type {
   AddMemberVals,
   ProjectMember,
   UpdateProjectVal,
-  ProjectDetail,
+  SpecificProject,
   CompleteSprintVal,
   SprintCompleteRes,
+  AllProject,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -103,12 +103,12 @@ async function apiDelete<T>(path: string): Promise<T | null> {
 }
 
 // GET REQUEST
-export function getProjects() {
-  return apiFetch<ProjectList[]>(`/projects`);
+export function getAllProject() {
+  return apiFetch<AllProject[]>(`/projects`);
 }
 
 export function getSpecificProject(projectId: number) {
-  return apiFetch<ProjectDetail>(`/projects/${projectId}`);
+  return apiFetch<SpecificProject>(`/projects/${projectId}`);
 }
 
 export function getUser() {
