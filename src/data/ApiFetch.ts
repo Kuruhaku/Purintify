@@ -2,12 +2,12 @@ import type {
   BoardIssue,
   BacklogReponse,
   ProjectSummary,
-  ProjectList,
   BoardColumns,
   TaskIssue,
   IssueFormVal,
   UserRef,
   AllSprints,
+  SprintDetail,
   AllTeams,
   GetAllBoard,
   ParentIssueOption,
@@ -25,9 +25,10 @@ import type {
   AddMemberVals,
   ProjectMember,
   UpdateProjectVal,
-  ProjectDetail,
+  SpecificProject,
   CompleteSprintVal,
   SprintCompleteRes,
+  AllProject,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -102,12 +103,12 @@ async function apiDelete<T>(path: string): Promise<T | null> {
 }
 
 // GET REQUEST
-export function getProjects() {
-  return apiFetch<ProjectList[]>(`/projects`);
+export function getAllProject() {
+  return apiFetch<AllProject[]>(`/projects`);
 }
 
 export function getSpecificProject(projectId: number) {
-  return apiFetch<ProjectDetail>(`/projects/${projectId}`);
+  return apiFetch<SpecificProject>(`/projects/${projectId}`);
 }
 
 export function getUser() {
@@ -116,6 +117,10 @@ export function getUser() {
 
 export function getSprint(projectId: number, boardId: number) {
   return apiFetch<AllSprints[]>(`/projects/${projectId}/boards/${boardId}/sprints`);
+}
+
+export function getSpecificSprint(projectId: number, boardId: number, sprintId: number) {
+  return apiFetch<SprintDetail>(`/projects/${projectId}/boards/${boardId}/sprints/${sprintId}`);
 }
 
 export function getTeams() {
@@ -151,10 +156,11 @@ export function issuesByStatus(issues: BoardIssue[]): BoardColumns {
   };
 }
 
-export function getIssuesByType(projectId: number, boardId: number, types: string[]) {
+export function getIssuesByType(projectId: number, boardId: number, types: string[], sprintId?: number | null) {
   if (types.length === 0) return Promise.resolve([]);
   const qs = types.map((t) => `types=${t}`).join("&");
-  return apiFetch<ParentIssueOption[]>(`/projects/${projectId}/boards/${boardId}/issues?${qs}`);
+  const sprintQs = sprintId !== null && sprintId !== undefined ? `&sprintId=${sprintId}` : "";
+  return apiFetch<ParentIssueOption[]>(`/projects/${projectId}/boards/${boardId}/issues?${qs}${sprintQs}`);
 }
 
 export function getIssueSummary(projectId: number, boardId: number, filterType: "priority" | "type" | "assignee", value: string) {
@@ -252,6 +258,29 @@ export function updateMember(projectId: number, userId: number, data: UpdateMemb
 }
 
 // DELETE REQUEST
+export function removeProject(projectId: number) {
+  return apiDelete<null>(`/projects/${projectId}`);
+}
+
+export function removeBoard(projectId: number, boardId: number) {
+  return apiDelete<null>(`/projects/${projectId}/boards/${boardId}`);
+}
+
+export function removeIssue(projectId: number, boardId: number, issueId: number) {
+  return apiDelete<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}`);
+}
+
+export function removeComment(projectId: number, boardId: number, issueId: number, commentId: number) {
+  return apiDelete<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/comments/${commentId}`);
+}
 export function removeMember(projectId: number, userId: number) {
   return apiDelete<null>(`/projects/${projectId}/members/${userId}`);
+}
+
+export function removeSprint(projectId: number, boardId: number, sprintId: number) {
+  return apiDelete<null>(`/projects/${projectId}/boards/${boardId}/sprints/${sprintId}`);
+}
+
+export function removeAccount() {
+  return apiDelete<null>(`user/delete`);
 }

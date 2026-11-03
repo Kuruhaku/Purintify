@@ -1,16 +1,23 @@
 import { Link, useParams } from "react-router";
-import { useGetBoards, useProjectAdmin } from "../hooks/useProjectQueries";
+import { useDeleteBoard, useGetBoards, useProjectAdmin } from "../hooks/useProjectQueries";
 import { useState } from "react";
 import type { GetAllBoard } from "../types/Index";
-import { Pencil, Plus } from "lucide-react";
+import { Pencil, Plus, Trash } from "lucide-react";
 import BoardForm from "../components/Projects/BoardForm";
 
 export default function BoardPicker() {
   const { projectId } = useParams();
   const { data: boards, isLoading, error } = useGetBoards(Number(projectId));
+  const deleteBoard = useDeleteBoard(Number(projectId));
   const isAdmin = useProjectAdmin(Number(projectId));
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingBoard, setEditingBoard] = useState<GetAllBoard | null>(null);
+
+  function handleDelete(id: number, name: string) {
+    if (id === undefined) return;
+    if (!window.confirm(`Delete board "${name}"? This can't be undone`)) return;
+    deleteBoard.mutate(id);
+  }
 
   return (
     <section className="mx-auto max-w-2xl py-10">
@@ -46,13 +53,24 @@ export default function BoardPicker() {
               </div>
 
               {isAdmin && (
-                <button
-                  type="button"
-                  onClick={() => setEditingBoard(board)}
-                  className="border-hairline text-muted hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
-                >
-                  <Pencil size={16} />
-                </button>
+                <div className="flex gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setEditingBoard(board)}
+                    className="border-hairline text-muted hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
+                  >
+                    <Pencil size={16} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(board.id, board.name)}
+                    disabled={deleteBoard.isPending}
+                    className="border-hairline text-muted hover:bg-canvas-soft hover:text-semantic-error rounded-md border p-2 transition-normal hover:-translate-y-px"
+                  >
+                    <Trash size={16} />
+                  </button>
+                </div>
               )}
             </div>
           );

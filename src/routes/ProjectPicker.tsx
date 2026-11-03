@@ -1,13 +1,20 @@
 import { Link } from "react-router";
-import { useProjects } from "../hooks/useProjectQueries";
+import { useDeleteProject, useProjects } from "../hooks/useProjectQueries";
 import { useState } from "react";
-import { Pencil, Plus } from "lucide-react";
+import { Pencil, Plus, Trash } from "lucide-react";
 import ProjectFormModal from "../components/Projects/ProjectForm";
 
 export default function ProjectPicker() {
   const { data: projects, isLoading, error } = useProjects();
+  const deleteProject = useDeleteProject();
   const [openCreate, setOpenCreate] = useState(false);
   const [editingProject, setEditingProject] = useState<number | null>(null);
+
+  function handleDelete(id: number) {
+    if (id === undefined) return;
+    if (!window.confirm(`Delete project ${id}? This can't be undone`)) return;
+    deleteProject.mutate(id);
+  }
 
   return (
     <section className="mx-auto max-w-2xl py-10">
@@ -35,7 +42,6 @@ export default function ProjectPicker() {
           return (
             <div key={project.id} className="border-hairline flex items-center justify-between gap-4 rounded-md border p-4">
               <div>
-                {" "}
                 <p className="font-medium">{project.name}</p>
                 {firstBoard ? (
                   <Link to={`/project/${project.id}/board`} className="text-primary text-body-sm">
@@ -51,14 +57,25 @@ export default function ProjectPicker() {
               </div>
 
               {isAdmin && (
-                <button
-                  type="button"
-                  aria-label={`Edit ${project.name}`}
-                  onClick={() => setEditingProject(project.id)}
-                  className="border-hairline text-muted hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
-                >
-                  <Pencil size={16} />
-                </button>
+                <div className="flex gap-4">
+                  <button
+                    type="button"
+                    aria-label={`Edit ${project.name}`}
+                    onClick={() => setEditingProject(project.id)}
+                    className="border-hairline text-muted hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
+                  >
+                    <Pencil size={16} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(project.id)}
+                    disabled={deleteProject.isPending}
+                    className="border-hairline text-muted hover:bg-canvas-soft hover:text-semantic-error rounded-md border p-2 transition-normal hover:-translate-y-px"
+                  >
+                    <Trash size={16} />
+                  </button>
+                </div>
               )}
             </div>
           );
