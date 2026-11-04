@@ -1,10 +1,13 @@
 import { useForm, useWatch } from "react-hook-form";
 import type { AllSprints, AllTeams, IssueFormVal, IssueType, ProjectMember } from "../../../types/Index";
 import { useParentIssueOptions } from "../../../hooks/useProjectQueries";
+import { Trash } from "lucide-react";
 
 interface IssueFormProps {
+  issueId: number | undefined;
   defaultValues: IssueFormVal;
   onSubmit: (data: IssueFormVal) => void;
+  onDelete?: (id: number, name: string) => void;
   submitLabel: string;
   children?: React.ReactNode;
   projectId: number;
@@ -49,8 +52,10 @@ function FormRow({ label, required, children }: FormRowParam) {
 }
 
 export default function IssueForm({
+  issueId,
   defaultValues,
   onSubmit,
+  onDelete,
   submitLabel,
   children,
   projectId,
@@ -74,6 +79,7 @@ export default function IssueForm({
   const sprints = preloadedSprints;
   const teams = preloadedTeams;
   const { data: parentOptions } = useParentIssueOptions(projectId, boardId, allowedTypes);
+
   const withParent = issueType === "Subtask" && !!parentId;
   const parentSprintId = parentOptions?.find((p) => p.id === parentId)?.sprintId ?? null;
 
@@ -216,7 +222,17 @@ export default function IssueForm({
         </div>
       </div>
 
-      <div className="mt-6 flex justify-end">
+      <div className={`mt-6 flex gap-5 ${issueId !== undefined && onDelete !== undefined ? "justify-between" : "justify-end"}`}>
+        {issueId !== undefined && onDelete !== undefined && (
+          <button
+            type="button"
+            onClick={() => onDelete(issueId, defaultValues.title)}
+            className="border-hairline text-muted hover:bg-canvas-soft hover:text-semantic-error hover:border-semantic-error flex items-center justify-center gap-3 rounded-md border p-2 transition-normal hover:-translate-y-px"
+          >
+            <Trash size={16} /> Delete Issue
+          </button>
+        )}
+
         <button
           type="submit"
           disabled={!isDirty || isSubmitting}

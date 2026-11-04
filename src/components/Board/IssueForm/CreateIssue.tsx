@@ -37,15 +37,13 @@ export default function CreateIssue({ projectId, boardId, defaultSprintId = null
     status: "Todo",
     priority: null,
     parentId: null,
-    // parentIssueKey: null,
-    parentTitle: null,
-    dueDate: null,
-    startDate: null,
     reporterId: null,
     assigneeId: null,
     teamId: null,
     sprintId: defaultSprintId,
     storyPoints: null,
+    dueDate: null,
+    startDate: null,
   };
 
   return (
@@ -61,6 +59,7 @@ export default function CreateIssue({ projectId, boardId, defaultSprintId = null
       </div>
 
       <IssueForm
+        issueId={undefined}
         defaultValues={emptyDefaults}
         onSubmit={handleCreate}
         submitLabel="Create issue"

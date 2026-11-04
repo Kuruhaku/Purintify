@@ -1,4 +1,4 @@
-import { Pencil, Reply } from "lucide-react";
+import { Pencil, Reply, Trash2 } from "lucide-react";
 import { formatTime } from "./CommentUtils";
 
 interface CommentItemProps {
@@ -10,8 +10,10 @@ interface CommentItemProps {
   createdAt: string;
   isEdited: boolean;
   canEdit: boolean;
+  canDelete: boolean;
   onReply: () => void;
   onEdit: () => void;
+  onDelete: () => void;
 }
 
 export default function CommentItem({
@@ -22,8 +24,10 @@ export default function CommentItem({
   createdAt,
   isEdited,
   canEdit,
+  canDelete,
   onReply,
   onEdit,
+  onDelete,
 }: CommentItemProps) {
   return (
     <div className="flex items-start gap-3">
@@ -59,6 +63,16 @@ export default function CommentItem({
               className="text-muted hover:text-primary flex gap-2 text-xs font-medium transition-colors duration-200"
             >
               <Pencil size={16} /> Edit
+            </button>
+          )}
+
+          {canDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="text-muted flex gap-2 text-xs font-medium transition-colors duration-200 hover:text-red-500"
+            >
+              <Trash2 size={16} /> Delete
             </button>
           )}
         </div>

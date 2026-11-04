@@ -293,8 +293,6 @@ export interface IssueFormVal {
   status: IssueStatus;
   priority: IssuePriority | null;
   parentId: number | null;
-  // parentIssueKey: string | null;
-  parentTitle: string | null;
   dueDate: string | date | null;
   startDate: string | date | null;
   reporterId: number | null;
