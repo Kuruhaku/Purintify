@@ -112,6 +112,10 @@ export interface ParentIssueOption {
   sprintId: number | null;
 }
 
+export interface PatchIssueVal {
+  status: IssueStatus;
+}
+
 // BACKLOG & SPRINTS
 export interface AllSprints {
   id: number;

@@ -29,6 +29,7 @@ import type {
   CompleteSprintVal,
   SprintCompleteRes,
   AllProject,
+  PatchIssueVal,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -85,6 +86,19 @@ async function apiPut<T>(path: string, data: unknown): Promise<T | null> {
   });
 
   if (!res.ok) throw new Error(`PUT ${path} failed: ${res.status}`);
+  if (res.status === 204) return null;
+
+  return res.json() as Promise<T>;
+}
+
+async function apiPatch<T>(path: string, data: unknown): Promise<T | null> {
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...authHeader() },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) throw new Error(`PATCH ${path} failed: ${res.status}`);
   if (res.status === 204) return null;
 
   return res.json() as Promise<T>;
@@ -255,6 +269,11 @@ export function updateSpecificComment(
 
 export function updateMember(projectId: number, userId: number, data: UpdateMemberVals) {
   return apiPut<null>(`/projects/${projectId}/members/${userId}/role`, data);
+}
+
+// PATCH REQUEST
+export function patchSpecificIssue(projectId: number, boardId: number, issueId: number, data: PatchIssueVal) {
+  return apiPatch<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}`, data);
 }
 
 // DELETE REQUEST
