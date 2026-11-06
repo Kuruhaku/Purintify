@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { IssueStatus, IssueType, UserRef } from "../../types/Index";
 import { Search } from "lucide-react";
+import type { IssueStatus, IssueType, ProjectMember } from "../../types/Index";
 
 interface BoardFilters {
   issueType: IssueType[];
@@ -12,13 +12,12 @@ interface FilterPopOverProps {
   filter: BoardFilters;
   onToggle: <K extends keyof BoardFilters>(key: K, value: BoardFilters[K][number]) => void;
   onClear: () => void;
-  users: UserRef[] | undefined;
+  users: ProjectMember[] | null | undefined;
 }
 
 type FilterField = "parent" | "assignee" | "status" | "workType";
 
 const Filter_Fields: { key: FilterField; label: string }[] = [
-  // { key: "parent", label: "Parent" },
   { key: "assignee", label: "Assignee" },
   { key: "status", label: "Status" },
   { key: "workType", label: "Work type" },
@@ -36,8 +35,6 @@ const Type_Options: IssueType[] = ["Epic", "Story", "Task", "Bug", "Subtask"];
 export default function FilterPopOver({ filter, onToggle, onClear, users }: FilterPopOverProps) {
   const [activeField, setActiveField] = useState<FilterField>("status");
   const [valueSearch, setValueSearch] = useState("");
-
-  // const activeCount = filter.issueType.length + filter.status.length + filter.assigneeId.length;
 
   const statusOptions = Status_Options.filter((o) => o.label.toLowerCase().includes(valueSearch.toLowerCase()));
   const typeOptions = Type_Options.filter((t) => t.toLowerCase().includes(valueSearch.toLowerCase()));

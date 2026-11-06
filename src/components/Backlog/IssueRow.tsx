@@ -1,7 +1,9 @@
 import { CheckSquare, Bookmark, GitFork, Zap, Bug, type LucideIcon, TriangleAlert, User } from "lucide-react";
 import type { BacklogIssue } from "../../types/Index";
+import { useDraggable } from "@dnd-kit/react";
 
 export default function IssueRow({
+  id,
   issueKey,
   title,
   issueType,
@@ -40,8 +42,13 @@ export default function IssueRow({
   const statusStyle = StatusType[status] ?? StatusType["ToDo"];
   const priorityStyle = PriorityStyle[priority] ?? PriorityStyle["Low"];
 
+  const { ref } = useDraggable({
+    id: id,
+  });
+
   return (
     <div
+      ref={ref}
       onClick={onClick}
       className="backlog-issuerow card-feature hover:bg-canvas-soft mt-4 flex items-center justify-between rounded-lg px-10 transition-colors duration-200"
     >

@@ -105,8 +105,9 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      {/* Everything project-specific renders here — ProjectList, or ProjectLayout + its children */}
       <main className="flex-1 overflow-y-auto">
+        {" "}
+        {/* Everything project-specific renders here — ProjectList, or ProjectLayout + its children */}
         <Outlet />
       </main>
     </div>

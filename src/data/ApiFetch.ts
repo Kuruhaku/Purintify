@@ -30,6 +30,7 @@ import type {
   SprintCompleteRes,
   AllProject,
   PatchIssueVal,
+  MoveIssueSprintVal,
 } from "../types/Index";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
@@ -274,6 +275,10 @@ export function updateMember(projectId: number, userId: number, data: UpdateMemb
 // PATCH REQUEST
 export function patchSpecificIssue(projectId: number, boardId: number, issueId: number, data: PatchIssueVal) {
   return apiPatch<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}`, data);
+}
+
+export function moveIssueToSprint(projectId: number, boardId: number, issueId: number, data: MoveIssueSprintVal) {
+  return apiPatch<null>(`/projects/${projectId}/boards/${boardId}/issues/${issueId}/sprint`, data);
 }
 
 // DELETE REQUEST

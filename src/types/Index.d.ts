@@ -180,6 +180,10 @@ export interface SprintCompleteRes {
   targetSprintName: string | null;
 }
 
+export interface MoveIssueSprintVal {
+  sprintId: number | null;
+}
+
 // COMMENTS
 export interface IssueComment {
   id: number;
@@ -260,8 +264,12 @@ export interface IssueSummary {
 // USERS
 export interface UserRef {
   id: number;
+  userId: number;
   displayName: string;
   avatarColor: string;
+  role: string;
+  teamId: string;
+  teamName: string;
 }
 
 export interface AllTeams {

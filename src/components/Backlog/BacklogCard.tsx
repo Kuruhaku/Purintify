@@ -8,6 +8,7 @@ import { useState } from "react";
 import CompleteSprintForm from "./CompleteSprintForm";
 import CreateIssue from "../Board/IssueForm/CreateIssue";
 import EditSprintForm from "./EditSprintForm";
+import { useDroppable } from "@dnd-kit/react";
 
 interface BacklogCardProps {
   id?: number;
@@ -43,8 +44,13 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
     deleteSprint.mutate(id);
   }
 
+  const { ref } = useDroppable({ id: isBacklog ? "backlog" : `sprint-${id}`, data: { sprintId: isBacklog ? null : id } });
+
   return (
-    <div className="backlog-project bg-surface-card/40 border-hairline hover:border-hairline-strong gap-4 rounded-2xl border px-6 py-3 transition-colors duration-200">
+    <div
+      ref={ref}
+      className="backlog-project bg-surface-card/40 border-hairline hover:border-hairline-strong gap-4 rounded-2xl border px-6 py-3 transition-colors duration-200"
+    >
       <div className="backlog-toolbar flex items-center justify-between">
         <div className="flex gap-4">
           <h1 className="text-title-sm text-ink font-medium uppercase">{name}</h1>

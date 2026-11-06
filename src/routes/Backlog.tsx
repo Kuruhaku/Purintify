@@ -1,11 +1,12 @@
 import { useParams, useSearchParams } from "react-router";
 import BacklogCard from "../components/Backlog/BacklogCard";
 import FilterPopOver from "../components/Board/FilterPopover";
-import { useBacklog, useProjectsMembers } from "../hooks/useProjectQueries";
+import { useBacklog, useMoveIssueToSprint, useProjectsMembers } from "../hooks/useProjectQueries";
 import type { BacklogIssue, BoardFilters } from "../types/Index";
 import { useRef, useState } from "react";
 import CreateSprintForm from "../components/Backlog/CreateSprint";
 import BoardTask from "../components/Board/BoardTask";
+import { DragDropProvider, type DragEndEvent } from "@dnd-kit/react";
 
 export default function Backlog() {
   const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
@@ -19,6 +20,7 @@ export default function Backlog() {
   const selectedIssueId = searchParams.get("task");
   const { data: backlog, isLoading, error } = useBacklog(Number(projectId), Number(boardId));
   const { data: user } = useProjectsMembers(Number(projectId));
+  const moveIssue = useMoveIssueToSprint(Number(projectId), Number(boardId));
 
   function toggleFilter<K extends keyof BoardFilters>(key: K, value: BoardFilters[K][number]) {
     setFilters((prev) => {
@@ -72,6 +74,18 @@ export default function Backlog() {
     }
   };
 
+  function handleDragEnd(event: DragEndEvent) {
+    if (event.canceled) return;
+
+    const { source, target } = event.operation;
+    if (!source || !target) return;
+
+    const targetSprintId = (target.data?.sprintId ?? null) as number | null;
+    const currentSprintId = backlog?.sprints.find((s) => s.issues.some((i) => i.id === source.id))?.id ?? null;
+    if (currentSprintId === targetSprintId) return;
+    moveIssue.mutate({ issueId: Number(source.id), data: { sprintId: targetSprintId } });
+  }
+
   return (
     <section>
       <div className="backlog-query flex flex-row items-center justify-between py-6">
@@ -115,23 +129,25 @@ export default function Backlog() {
       {!isLoading && !error && isEmpty && <p className="py-10 text-center">No issues yet.</p>}
 
       {!isLoading && !error && backlog && !isEmpty && (
-        <div className="mb-10 flex flex-col gap-6">
-          {sprint.map((s) => (
-            <BacklogCard
-              id={s.id}
-              key={s.id}
-              state={s.state}
-              name={s.name}
-              startDate={s.startDate}
-              endDate={s.endDate}
-              issues={s.issues}
-              isBacklog={false}
-              onIssueClick={openIssue}
-            />
-          ))}
+        <DragDropProvider onDragEnd={handleDragEnd}>
+          <div className="mb-10 flex flex-col gap-6">
+            {sprint.map((s) => (
+              <BacklogCard
+                id={s.id}
+                key={s.id}
+                state={s.state}
+                name={s.name}
+                startDate={s.startDate}
+                endDate={s.endDate}
+                issues={s.issues}
+                isBacklog={false}
+                onIssueClick={openIssue}
+              />
+            ))}
 
-          <BacklogCard key="backlog" name="Backlog" issues={unassigned} isBacklog={true} onIssueClick={openIssue} />
-        </div>
+            <BacklogCard key="backlog" name="Backlog" issues={unassigned} isBacklog={true} onIssueClick={openIssue} />
+          </div>
+        </DragDropProvider>
       )}
 
       {isCreateOpen && <CreateSprintForm projectId={Number(projectId)} boardId={Number(boardId)} onClose={closeCreate} />}

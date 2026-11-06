@@ -41,6 +41,7 @@ import {
   removeComment,
   removeAccount,
   patchSpecificIssue,
+  moveIssueToSprint,
 } from "../data/ApiFetch";
 
 import type {
@@ -59,6 +60,7 @@ import type {
   CompleteSprintVal,
   PatchIssueVal,
   BoardIssue,
+  MoveIssueSprintVal,
 } from "../types/Index";
 
 import { useAuth } from "./useAuth";
@@ -315,6 +317,18 @@ export function useCompleteSprint(projectId: number, boardId: number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
       queryClient.invalidateQueries({ queryKey: ["sprint", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
+
+export function useMoveIssueToSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ issueId, data }: { issueId: number; data: MoveIssueSprintVal }) =>
+      moveIssueToSprint(projectId, boardId, issueId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
       queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
     },
   });
