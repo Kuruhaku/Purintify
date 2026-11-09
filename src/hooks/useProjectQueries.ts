@@ -333,7 +333,6 @@ export function useMoveIssueToSprint(projectId: number, boardId: number) {
     },
   });
 }
-
 // COMMENTS
 export function useComments(projectId: number, boardId: number, issueId: number) {
   return useQuery({

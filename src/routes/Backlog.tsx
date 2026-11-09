@@ -6,21 +6,26 @@ import type { BacklogIssue, BoardFilters } from "../types/Index";
 import { useRef, useState } from "react";
 import CreateSprintForm from "../components/Backlog/CreateSprint";
 import BoardTask from "../components/Board/BoardTask";
-import { DragDropProvider, type DragEndEvent } from "@dnd-kit/react";
+import { DragDropProvider, DragOverlay, type DragEndEvent } from "@dnd-kit/react";
+import { IssueRowView } from "../components/Backlog/IssueRow";
 
 export default function Backlog() {
-  const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
-  const searchRef = useRef<HTMLInputElement>(null);
-  const [search, setSearch] = useState("");
-  const [filter, setFilters] = useState<BoardFilters>(emptyFilters);
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const { projectId, boardId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const isCreateOpen = searchParams.get("create") === "true";
-  const selectedIssueId = searchParams.get("task");
+
+  const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
+  const searchRef = useRef<HTMLInputElement>(null);
+
   const { data: backlog, isLoading, error } = useBacklog(Number(projectId), Number(boardId));
   const { data: user } = useProjectsMembers(Number(projectId));
   const moveIssue = useMoveIssueToSprint(Number(projectId), Number(boardId));
+
+  const [search, setSearch] = useState("");
+  const [filter, setFilters] = useState<BoardFilters>(emptyFilters);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+
+  const isCreateOpen = searchParams.get("create") === "true";
+  const selectedIssueId = searchParams.get("task");
 
   function toggleFilter<K extends keyof BoardFilters>(key: K, value: BoardFilters[K][number]) {
     setFilters((prev) => {
@@ -29,6 +34,8 @@ export default function Backlog() {
       return { ...prev, [key]: next };
     });
   }
+
+  // const keyOf = (items: Items, id: number) => Object.keys(items).find((k) => items[k].includes(id));
 
   const filteredBacklog = (i: BacklogIssue) => {
     const matchSearch = i.title.toLowerCase().includes(search.toLowerCase());
@@ -41,8 +48,12 @@ export default function Backlog() {
   const sprint = (backlog?.sprints ?? [])
     .filter((s) => s.state !== "close")
     .map((s) => ({ ...s, issues: s.issues.filter(filteredBacklog) }));
+
   const unassigned = (backlog?.unassigned ?? []).filter(filteredBacklog);
+
   const isEmpty = sprint.length === 0 && unassigned.length === 0;
+
+  const allIssues = [...(backlog?.sprints.flatMap((s) => s.issues) ?? []), ...(backlog?.unassigned ?? [])];
 
   const openCreate = () =>
     setSearchParams((prev) => {
@@ -83,6 +94,7 @@ export default function Backlog() {
     const targetSprintId = (target.data?.sprintId ?? null) as number | null;
     const currentSprintId = backlog?.sprints.find((s) => s.issues.some((i) => i.id === source.id))?.id ?? null;
     if (currentSprintId === targetSprintId) return;
+
     moveIssue.mutate({ issueId: Number(source.id), data: { sprintId: targetSprintId } });
   }
 
@@ -147,6 +159,13 @@ export default function Backlog() {
 
             <BacklogCard key="backlog" name="Backlog" issues={unassigned} isBacklog={true} onIssueClick={openIssue} />
           </div>
+
+          <DragOverlay>
+            {(source) => {
+              const issue = allIssues.find((i) => i.id === source.id);
+              return issue ? <IssueRowView {...issue} onClick={() => {}} /> : null;
+            }}
+          </DragOverlay>
         </DragDropProvider>
       )}
 

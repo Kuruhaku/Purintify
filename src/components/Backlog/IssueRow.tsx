@@ -2,8 +2,12 @@ import { CheckSquare, Bookmark, GitFork, Zap, Bug, type LucideIcon, TriangleAler
 import type { BacklogIssue } from "../../types/Index";
 import { useDraggable } from "@dnd-kit/react";
 
-export default function IssueRow({
-  id,
+type IssueRowViewProps = BacklogIssue & {
+  dragRef?: (element: Element | null) => void;
+  isDragging?: boolean;
+};
+
+export function IssueRowView({
   issueKey,
   title,
   issueType,
@@ -14,7 +18,9 @@ export default function IssueRow({
   assigneeInitials,
   avatarColor,
   onClick,
-}: BacklogIssue) {
+  dragRef,
+  isDragging,
+}: IssueRowViewProps) {
   const IconType: Record<string, { icon: LucideIcon; color: string }> = {
     Task: { icon: CheckSquare, color: "#378ADD" },
     Story: { icon: Bookmark, color: "#6FCF97" },
@@ -42,15 +48,13 @@ export default function IssueRow({
   const statusStyle = StatusType[status] ?? StatusType["ToDo"];
   const priorityStyle = PriorityStyle[priority] ?? PriorityStyle["Low"];
 
-  const { ref } = useDraggable({
-    id: id,
-  });
-
   return (
     <div
-      ref={ref}
+      ref={dragRef}
       onClick={onClick}
-      className="backlog-issuerow card-feature hover:bg-canvas-soft mt-4 flex items-center justify-between rounded-lg px-10 transition-colors duration-200"
+      className={`backlog-issuerow card-feature hover:bg-canvas-soft mt-4 flex items-center justify-between rounded-lg px-10 transition-colors duration-200 ${
+        isDragging ? "opacity-40" : ""
+      }`}
     >
       <div className="flex gap-6">
         <div className="flex items-center justify-center gap-4">
@@ -105,4 +109,13 @@ export default function IssueRow({
       </div>
     </div>
   );
+}
+
+export default function IssueRow(props: BacklogIssue) {
+  const { ref, isDragging } = useDraggable({
+    id: props.id,
+    disabled: props.issueType === "Subtask", // server rejects moving a subtask on its own
+  });
+
+  return <IssueRowView {...props} dragRef={ref} isDragging={isDragging} />;
 }
