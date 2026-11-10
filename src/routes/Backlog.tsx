@@ -35,8 +35,6 @@ export default function Backlog() {
     });
   }
 
-  // const keyOf = (items: Items, id: number) => Object.keys(items).find((k) => items[k].includes(id));
-
   const filteredBacklog = (i: BacklogIssue) => {
     const matchSearch = i.title.toLowerCase().includes(search.toLowerCase());
     const matchType = filter.issueType.length === 0 || filter.issueType.includes(i.issueType);
