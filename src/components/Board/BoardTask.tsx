@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import SubtasksSections from "./Subtask/SubtaskSection";
-import { useIssue, useProjectsMembers, useSprint, useTeams, useUpdateIssue } from "../../hooks/useProjectQueries";
+import { useDeleteIssue, useIssue, useProjectsMembers, useSprint, useTeams, useUpdateIssue } from "../../hooks/useProjectQueries";
 import type { IssueFormVal } from "../../types/Index";
 import IssueForm from "./IssueForm/IssueForm";
 import CommentSection from "./Comment/CommentSection";
@@ -18,6 +18,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
   const { data: sprints, isLoading: sprintsLoading } = useSprint(projectId, boardId);
   const { data: teams, isLoading: teamsLoading } = useTeams();
   const updateIssue = useUpdateIssue(projectId, boardId, issueId);
+  const deleteIssue = useDeleteIssue(projectId, boardId);
 
   const isStaleIssue = issue?.id !== issueId;
   const isReady =
@@ -44,6 +45,12 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     updateIssue.mutate(data, { onSuccess: onClose });
   }
 
+  function handleDelete(id: number, name: string) {
+    if (id === undefined) return;
+    if (!window.confirm(`Delete issue ${id}, "${name}"? This can't be undone.`)) return;
+    deleteIssue.mutate(id, { onSuccess: onClose });
+  }
+
   const defaultValues: IssueFormVal = {
     title: issue.title,
     description: issue.description ?? "",
@@ -51,8 +58,6 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
     status: issue.status,
     priority: issue.priority,
     parentId: issue.parentId,
-    // parentIssueKey: issue.parentIssueKey,
-    parentTitle: issue.parentTitle,
     dueDate: issue.dueDate,
     startDate: issue.startDate,
     reporterId: issue.reporterId,
@@ -78,8 +83,10 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
 
       <IssueForm
         key={issue.id}
+        issueId={issue.id}
         defaultValues={defaultValues}
         onSubmit={handleUpdate}
+        onDelete={handleDelete}
         submitLabel="Save Changes"
         projectId={projectId}
         boardId={boardId}

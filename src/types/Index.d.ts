@@ -112,6 +112,10 @@ export interface ParentIssueOption {
   sprintId: number | null;
 }
 
+export interface PatchIssueVal {
+  status: IssueStatus;
+}
+
 // BACKLOG & SPRINTS
 export interface AllSprints {
   id: number;
@@ -174,6 +178,10 @@ export interface SprintCompleteRes {
   movedCount: number;
   targetSprintId: number | null;
   targetSprintName: string | null;
+}
+
+export interface MoveIssueSprintVal {
+  sprintId: number | null;
 }
 
 // COMMENTS
@@ -256,8 +264,12 @@ export interface IssueSummary {
 // USERS
 export interface UserRef {
   id: number;
+  userId: number;
   displayName: string;
   avatarColor: string;
+  role: string;
+  teamId: string;
+  teamName: string;
 }
 
 export interface AllTeams {
@@ -293,8 +305,6 @@ export interface IssueFormVal {
   status: IssueStatus;
   priority: IssuePriority | null;
   parentId: number | null;
-  // parentIssueKey: string | null;
-  parentTitle: string | null;
   dueDate: string | date | null;
   startDate: string | date | null;
   reporterId: number | null;

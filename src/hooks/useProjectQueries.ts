@@ -40,6 +40,8 @@ import {
   removeIssue,
   removeComment,
   removeAccount,
+  patchSpecificIssue,
+  moveIssueToSprint,
 } from "../data/ApiFetch";
 
 import type {
@@ -56,6 +58,9 @@ import type {
   UpdateProjectVal,
   BoardFormVal,
   CompleteSprintVal,
+  PatchIssueVal,
+  BoardIssue,
+  MoveIssueSprintVal,
 } from "../types/Index";
 
 import { useAuth } from "./useAuth";
@@ -193,6 +198,33 @@ export function useUpdateIssue(projectId: number, boardId: number, issueId: numb
   });
 }
 
+export function usePatchIssue(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ issueId, data }: { issueId: number; data: PatchIssueVal }) =>
+      patchSpecificIssue(projectId, boardId, issueId, data),
+    onMutate: async ({ issueId, data }) => {
+      await queryClient.cancelQueries({ queryKey: ["board", projectId, boardId] });
+      const previousBoard = queryClient.getQueryData<BoardIssue[]>(["board", projectId, boardId]);
+
+      queryClient.setQueryData<BoardIssue[]>(["board", projectId, boardId], (old) =>
+        old?.map((issue) => (issue.id === issueId ? { ...issue, status: data.status } : issue)),
+      );
+
+      return { previousBoard };
+    },
+    onError: (_err, _vars, context) => {
+      if (context?.previousBoard) {
+        queryClient.setQueryData(["board", projectId, boardId], context.previousBoard);
+      }
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+    },
+  });
+}
+
 export function useDeleteIssue(projectId: number, boardId: number) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -290,6 +322,17 @@ export function useCompleteSprint(projectId: number, boardId: number) {
   });
 }
 
+export function useMoveIssueToSprint(projectId: number, boardId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ issueId, data }: { issueId: number; data: MoveIssueSprintVal }) =>
+      moveIssueToSprint(projectId, boardId, issueId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["backlog", projectId, boardId] });
+      queryClient.invalidateQueries({ queryKey: ["board", projectId, boardId] });
+    },
+  });
+}
 // COMMENTS
 export function useComments(projectId: number, boardId: number, issueId: number) {
   return useQuery({

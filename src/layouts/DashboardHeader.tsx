@@ -1,4 +1,4 @@
-import { Share2, Circle, Rows3, LayoutGrid, UserPlus, User } from "lucide-react";
+import { Circle, Rows3, LayoutGrid, UserPlus, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { NavLink, useParams } from "react-router";
 import { useProjectAdmin, useProjects } from "../hooks/useProjectQueries";
@@ -11,6 +11,25 @@ interface NavTabValue {
   label: string;
   icon: LucideIcon;
 }
+
+function NavTab({ to, label, icon: Icon }: NavTabValue) {
+  return (
+    <NavLink
+      to={to}
+      end
+      className={({ isActive }) =>
+        `text-body-sm hover:border-primary flex shrink-0 items-center gap-2 border-b-2 border-transparent py-3 whitespace-nowrap transition-colors ${
+          isActive ? "text-primary" : "text-muted"
+        }`
+      }
+    >
+      <Icon size={16} /> {label}
+    </NavLink>
+  );
+}
+
+const actionBtn =
+  "border-hairline hover:bg-canvas-soft hover:text-ink transition-normal flex items-center gap-1.5 rounded-md border px-3 py-2.5 text-sm hover:-translate-y-px sm:py-2";
 
 export default function DashboardHeader() {
   const { boardId, projectId } = useParams();
@@ -28,56 +47,25 @@ export default function DashboardHeader() {
     { to: `board/${boardId}`, label: "Board", icon: LayoutGrid },
   ];
 
-  function NavTab({ to, label, icon: Icon }: NavTabValue) {
-    return (
-      <NavLink
-        to={to}
-        end
-        className={({ isActive }) =>
-          `text-body-sm hover:border-primary flex items-center gap-2 border-b-2 border-transparent py-3 transition-colors ${
-            isActive ? "text-primary" : "text-muted"
-          }`
-        }
-        // className="text-body-sm hover:border-primary flex items-center gap-2 border-b-2 border-transparent py-3 transition-colors"
-      >
-        <Icon size={16} /> {label}
-      </NavLink>
-    );
-  }
-
   return (
     <header className="border-hairline bg-canvas border-b">
-      <div className="mb-4 flex items-center justify-between pt-3">
-        <div className="flex items-center gap-1.5">
-          <h1 className="text-ink text-display-md font-bold">{boardName}</h1>
-        </div>
+      <div className="mb-3 flex flex-col gap-3 pt-3 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-ink text-display-md font-bold">{boardName}</h1>
 
-        <div className="text-muted flex items-center gap-3">
-          <button className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal">
-            <Share2 size={18} />
-          </button>
+        {isAdmin && (
+          <div className="text-muted flex flex-wrap items-center gap-2 sm:gap-5">
+            <button onClick={() => setIsAddOpen(true)} className={actionBtn}>
+              <UserPlus size={16} /> Add Member
+            </button>
 
-          {isAdmin && (
-            <>
-              <button
-                onClick={() => setIsAddOpen(true)}
-                className="border-hairline hover:bg-canvas-soft hover:text-ink flex items-center gap-1.5 rounded-md border px-3 py-2 text-sm transition-normal hover:-translate-y-px"
-              >
-                <UserPlus size={16} /> Add Member
-              </button>
-
-              <button
-                onClick={() => setIsManageOpen(true)}
-                className="border-hairline hover:bg-canvas-soft hover:text-ink flex items-center gap-1.5 rounded-md border px-3 py-2 text-sm transition-normal hover:-translate-y-px"
-              >
-                <User size={16} /> Manage Member
-              </button>
-            </>
-          )}
-        </div>
+            <button onClick={() => setIsManageOpen(true)} className={actionBtn}>
+              <User size={16} /> Manage Member
+            </button>
+          </div>
+        )}
       </div>
 
-      <nav className="border-hairline flex items-center gap-10 border-b">
+      <nav className="border-hairline -mx-4 flex items-center gap-10 overflow-x-auto border-b px-4 sm:mx-0 sm:gap-10 sm:px-0">
         {tabs.map((tab) => (
           <NavTab key={tab.to} {...tab} />
         ))}

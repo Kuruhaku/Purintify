@@ -1,12 +1,13 @@
 import { useState, useRef } from "react";
 import { useParams, useSearchParams } from "react-router";
-import { useBoard, useProjectsMembers } from "../hooks/useProjectQueries";
+import { useBoard, usePatchIssue, useProjectsMembers } from "../hooks/useProjectQueries";
 import { issuesByStatus } from "../data/ApiFetch";
 import FilterPopOver from "../components/Board/FilterPopover";
 import CreateIssue from "../components/Board/IssueForm/CreateIssue";
 import BoardColumn from "../components/Board/BoardColumn";
 import BoardTask from "../components/Board/BoardTask";
-import type { BoardFilters } from "../types/Index";
+import { DragDropProvider, type DragEndEvent } from "@dnd-kit/react";
+import type { BoardFilters, IssueStatus } from "../types/Index";
 
 export default function Dashboard() {
   const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
@@ -20,6 +21,7 @@ export default function Dashboard() {
   const isCreateOpen = searchParams.get("create") === "true";
   const { data: issues, isLoading, error } = useBoard(Number(projectId), Number(boardId));
   const { data: user } = useProjectsMembers(Number(projectId));
+  const moveIssue = usePatchIssue(Number(projectId), Number(boardId));
 
   const openIssue = (id: number) =>
     setSearchParams((prev) => {
@@ -71,8 +73,21 @@ export default function Dashboard() {
   const columns = issuesByStatus(filterIssue);
 
   const generateBoardColumn = Object.entries(columns).map(([status, issues]) => (
-    <BoardColumn key={status} title={status} data={issues} onCardClick={openIssue} />
+    <BoardColumn key={status} id={status} title={status} data={issues} onCardClick={openIssue} />
   ));
+
+  function handleDragEnd(event: DragEndEvent) {
+    if (event.canceled) return;
+
+    const { source, target } = event.operation;
+    if (!source || !target) return;
+
+    const issue = issues?.find((i) => i.id === source.id);
+    if (!issue || issue.status === target.id) return;
+
+    console.log(target.id);
+    moveIssue.mutate({ issueId: issue.id, data: { status: target.id as IssueStatus } });
+  }
 
   return (
     <section>
@@ -117,7 +132,9 @@ export default function Dashboard() {
       {!isLoading && !error && issues?.length === 0 && <p className="py-10 text-center">No issues yet.</p>}
 
       {!isLoading && !error && issues && issues.length > 0 && (
-        <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
+        <DragDropProvider onDragEnd={handleDragEnd}>
+          <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
+        </DragDropProvider>
       )}
 
       {isCreateOpen && (

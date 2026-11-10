@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { BoardIssue } from "../../types/Index";
+import { useDraggable } from "@dnd-kit/react";
 interface BoardCardProps {
   data: BoardIssue;
   onClick: () => void;
@@ -39,10 +40,14 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
 
   const { icon: TaskIcon, color: taskColor } = taskIcons[data.issueType] ?? {};
   const { icon: PriorityIcon, color: priorityColor } = priorityIcons[data.priority] ?? {};
+  const { ref } = useDraggable({
+    id: data.id,
+  });
 
   return (
     <>
       <div
+        ref={ref}
         onClick={onClick}
         className="card-container card-feature flex flex-col gap-3 rounded-lg p-4 transition-all duration-200 hover:-translate-0.5 hover:shadow-2xl active:translate-y-0"
       >

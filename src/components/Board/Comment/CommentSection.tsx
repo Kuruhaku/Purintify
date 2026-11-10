@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useComments } from "../../../hooks/useProjectQueries";
+import { useComments, useDeleteComment } from "../../../hooks/useProjectQueries";
 import CommentBody from "./CommentBody";
 import CommentItem from "./CommentItem";
 import { useAuth } from "../../../hooks/useAuth";
@@ -14,9 +14,19 @@ interface CommentSectionProps {
 export default function CommentSection({ projectId, boardId, issueId }: CommentSectionProps) {
   const { data: comments, isLoading } = useComments(projectId, boardId, issueId);
   const { user } = useAuth();
+  const deleteComment = useDeleteComment(projectId, boardId, issueId);
   const [reply, setReply] = useState<{ targetId: number; rootId: number; name: string } | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const common = { projectId, boardId, issueId, user };
+
+  function handleDelete(id: number, replyCount: number) {
+    const message =
+      replyCount > 0
+        ? `Delete this comment and its ${replyCount} ${replyCount === 1 ? "reply" : "replies"}? This can't be undone.`
+        : "Delete this comment? This can't be undone.";
+    if (!window.confirm(message)) return;
+    deleteComment.mutate(id);
+  }
 
   function replyBox(rootId: number) {
     if (!reply || reply.rootId !== rootId) return null;
@@ -47,10 +57,13 @@ export default function CommentSection({ projectId, boardId, issueId }: CommentS
       );
     }
 
+    const replyCount = "subComment" in c ? (c.subComment?.length ?? 0) : 0;
+
     return (
       <CommentItem
         {...c}
         canEdit={c.authorId === user?.id}
+        canDelete={c.authorId === user?.id}
         onReply={() => {
           setEditingId(null);
           setReply({ targetId: c.id, rootId, name: c.authorName });
@@ -59,6 +72,7 @@ export default function CommentSection({ projectId, boardId, issueId }: CommentS
           setReply(null);
           setEditingId(c.id);
         }}
+        onDelete={() => handleDelete(c.id, replyCount)}
       />
     );
   }

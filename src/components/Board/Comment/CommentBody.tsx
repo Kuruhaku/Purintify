@@ -32,6 +32,7 @@ export default function CommentBody({
 }: CommentBodyProps) {
   const createComment = useCreateComment(projectId, boardId, issueId);
   const updateComment = useUpdateComment(projectId, boardId, issueId, commentId ?? 0);
+
   const [draft, setDraft] = useState(initialText);
   const [isFocused, setIsFocused] = useState(false);
   const ref = useRef<HTMLTextAreaElement>(null);

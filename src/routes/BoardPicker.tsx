@@ -5,6 +5,9 @@ import type { GetAllBoard } from "../types/Index";
 import { Pencil, Plus, Trash } from "lucide-react";
 import BoardForm from "../components/Projects/BoardForm";
 
+const iconBtn =
+  "border-hairline text-muted hover:bg-canvas-soft transition-normal shrink-0 rounded-md border p-2.5 hover:-translate-y-px sm:p-2";
+
 export default function BoardPicker() {
   const { projectId } = useParams();
   const { data: boards, isLoading, error } = useGetBoards(Number(projectId));
@@ -20,9 +23,9 @@ export default function BoardPicker() {
   }
 
   return (
-    <section className="mx-auto max-w-2xl py-10">
-      <div className="mb-6 flex justify-between">
-        <h1 className="text-display-md mb-6 font-bold">All Boards</h1>
+    <section className="mx-auto w-full max-w-2xl px-6 py-10 md:px-4 md:py-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-display-md font-bold">All Boards</h1>
 
         {isAdmin && (
           <button
@@ -44,21 +47,20 @@ export default function BoardPicker() {
       <div className="flex flex-col gap-3">
         {boards?.map((board) => {
           return (
-            <div key={board.id} className="border-hairline flex items-center justify-between gap-4 rounded-md border p-4">
-              <div>
-                <p className="font-medium">{board.name}</p>
+            <div
+              key={board.id}
+              className="border-hairline flex items-center justify-between gap-4 rounded-md border p-4 md:gap-3 md:p-3"
+            >
+              <div className="min-w-0">
+                <p className="truncate font-medium">{board.name}</p>
                 <Link to={`/project/${projectId}/summary/${board.id}`} className="text-primary text-body-sm">
                   Open board →
                 </Link>
               </div>
 
               {isAdmin && (
-                <div className="flex gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setEditingBoard(board)}
-                    className="border-hairline text-muted hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
-                  >
+                <div className="flex shrink-0 gap-4 md:gap-2">
+                  <button type="button" onClick={() => setEditingBoard(board)} className={`${iconBtn} hover:text-ink`}>
                     <Pencil size={16} />
                   </button>
 
@@ -66,7 +68,7 @@ export default function BoardPicker() {
                     type="button"
                     onClick={() => handleDelete(board.id, board.name)}
                     disabled={deleteBoard.isPending}
-                    className="border-hairline text-muted hover:bg-canvas-soft hover:text-semantic-error rounded-md border p-2 transition-normal hover:-translate-y-px"
+                    className={`${iconBtn} hover:text-semantic-error`}
                   >
                     <Trash size={16} />
                   </button>
