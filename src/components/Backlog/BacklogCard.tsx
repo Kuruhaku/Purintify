@@ -9,6 +9,7 @@ import CompleteSprintForm from "./CompleteSprintForm";
 import CreateIssue from "../Board/IssueForm/CreateIssue";
 import EditSprintForm from "./EditSprintForm";
 import { useDroppable } from "@dnd-kit/react";
+import { ModalOverlay } from "./Modal";
 
 interface BacklogCardProps {
   id?: number;
@@ -21,6 +22,12 @@ interface BacklogCardProps {
   onIssueClick: (id: number) => void;
 }
 
+const textBtn =
+  "border-hairline hover:bg-canvas-soft hover:text-ink text-body-sm min-h-11 cursor-pointer rounded-md border px-3 py-2 transition-colors duration-200 disabled:opacity-50 sm:min-h-0 sm:px-2";
+
+const iconBtn =
+  "border-hairline text-muted hover:bg-canvas-soft transition-normal flex items-center justify-center rounded-md border p-3 hover:-translate-y-px sm:p-2";
+
 export default function BacklogCard({ id, name, state, startDate, endDate, issues, isBacklog, onIssueClick }: BacklogCardProps) {
   const { projectId, boardId } = useParams();
   const isAdmin = useProjectAdmin(Number(projectId));
@@ -30,90 +37,97 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
   const [showCreate, setShowCreate] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
 
-  const counts = {
-    todo: issues.filter((i) => i.status === "Todo").length,
-    inProgress: issues.filter((i) => i.status === "InProgress" || i.status === "InReview").length,
-    done: issues.filter((i) => i.status === "Done").length,
-  };
-
-  const incompleteCount = issues.filter((i) => i.status != "Done").length;
-
   function handleDelete() {
     if (id === undefined) return;
     if (!window.confirm(`Delete sprint "${name}"? This can't be undone.`)) return;
     deleteSprint.mutate(id);
   }
 
+  const counts = { todo: 0, inProgress: 0, done: 0 };
+
+  for (const i of issues) {
+    if (i.status === "Todo") counts.todo++;
+    else if (i.status === "InProgress" || i.status === "InReview") counts.inProgress++;
+    else if (i.status === "Done") counts.done++;
+  }
+
+  const incompleteCount = issues.length - counts.done;
+
   const { ref } = useDroppable({ id: isBacklog ? "backlog" : `sprint-${id}`, data: { sprintId: isBacklog ? null : id } });
+
+  const canManage = !isBacklog && isAdmin && id !== undefined;
 
   return (
     <div
       ref={ref}
-      className="backlog-project bg-surface-card/40 border-hairline hover:border-hairline-strong gap-4 rounded-2xl border px-6 py-3 transition-colors duration-200"
+      className="backlog-project bg-surface-card/40 border-hairline hover:border-hairline-strong rounded-2xl border px-5 py-5 transition-colors duration-200 sm:px-6"
     >
-      <div className="backlog-toolbar flex items-center justify-between">
-        <div className="flex gap-4">
-          <h1 className="text-title-sm text-ink font-medium uppercase">{name}</h1>
-          <p className="text-body-sm text-muted">
-            {startDate} - {endDate}
-          </p>
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h2 className="text-title-sm text-ink font-medium uppercase">{name}</h2>
+          {startDate && endDate && (
+            <p className="text-body-sm text-muted">
+              {startDate} - {endDate}
+            </p>
+          )}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <IssueCountSummary {...counts} />
 
           <button
+            type="button"
             onClick={() => setShowCreate(true)}
-            className="border-hairline hover:bg-canvas-soft hover:text-ink text-body-sm flex cursor-pointer items-center gap-1 rounded-md border px-2 py-2 transition-colors duration-200"
+            aria-label="Create issue"
+            className={`${iconBtn} hover:text-ink text-body-sm flex shrink-0 gap-2`}
           >
-            <Plus size={14} />
+            <Plus size={14} /> Create new task
           </button>
 
-          {!isBacklog && isAdmin && state == "planned" && id !== undefined && (
-            <button
-              onClick={() => startSprint.mutate(id)}
-              disabled={startSprint.isPending}
-              className="border-hairline hover:bg-canvas-soft hover:text-ink text-body-sm cursor-pointer rounded-md border px-2 py-2 transition-colors duration-200 disabled:opacity-50"
-            >
-              {startSprint.isPending ? "Starting..." : "Start Sprint"}
+          {canManage && state == "planned" && (
+            <button type="button" onClick={() => startSprint.mutate(id)} disabled={startSprint.isPending} className={textBtn}>
+              {startSprint.isPending ? "Starting…" : "Start Sprint"}
             </button>
           )}
 
-          {!isBacklog && isAdmin && state == "active" && (
-            <button
-              onClick={() => setShowComplete(true)}
-              className="border-hairline hover:bg-canvas-soft hover:text-ink text-body-sm cursor-pointer rounded-md border px-2 py-2 transition-colors duration-200"
-            >
+          {canManage && state == "active" && (
+            <button type="button" onClick={() => setShowComplete(true)} className={textBtn}>
               Complete Sprint
             </button>
           )}
 
-          {!isBacklog && isAdmin && id !== undefined && (
-            <button
-              type="button"
-              onClick={() => setShowEdit(true)}
-              className="border-hairline text-muted hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
-            >
-              <Pencil size={16} />
-            </button>
-          )}
+          {canManage && (
+            <>
+              <button
+                type="button"
+                onClick={() => setShowEdit(true)}
+                aria-label={`Edit ${name}`}
+                className={`${iconBtn} hover:text-ink`}
+              >
+                <Pencil size={16} />
+              </button>
 
-          {!isBacklog && isAdmin && id !== undefined && (
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={deleteSprint.isPending}
-              className="border-hairline text-muted hover:bg-canvas-soft hover:text-semantic-error rounded-md border p-2 transition-normal hover:-translate-y-px"
-            >
-              <Trash size={16} />
-            </button>
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={deleteSprint.isPending}
+                aria-label={`Delete ${name}`}
+                className={`${iconBtn} hover:text-semantic-error`}
+              >
+                <Trash size={16} />
+              </button>
+            </>
           )}
         </div>
       </div>
 
-      {issues.map((issue) => {
-        return <IssueRow key={issue.id} {...issue} onClick={() => onIssueClick(issue.id)} />;
-      })}
+      {issues.length > 0 && (
+        <div className="mt-4 flex flex-col gap-3">
+          {issues.map((issue) => (
+            <IssueRow key={issue.id} {...issue} onClick={() => onIssueClick(issue.id)} />
+          ))}
+        </div>
+      )}
 
       {showComplete && id !== undefined && (
         <CompleteSprintForm
@@ -127,14 +141,14 @@ export default function BacklogCard({ id, name, state, startDate, endDate, issue
       )}
 
       {showCreate && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70">
+        <ModalOverlay onClose={() => setShowCreate(false)}>
           <CreateIssue
             projectId={Number(projectId)}
             boardId={Number(boardId)}
             defaultSprintId={isBacklog ? null : (id ?? null)}
             onClose={() => setShowCreate(false)}
           />
-        </div>
+        </ModalOverlay>
       )}
 
       {showEdit && id !== undefined && (

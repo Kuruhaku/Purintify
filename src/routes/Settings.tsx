@@ -14,25 +14,25 @@ export default function Settings() {
     try {
       await updateProfile.mutateAsync(data);
       showToast("Update Account successfully.");
-      console.log(data);
-    } catch (error) {
-      console.log(error);
+    } catch {
       showToast("Failed to update account.");
     }
   }
 
   return (
-    <ProfileSettings
-      currentUser={{
-        id: user.id,
-        displayName: user.displayName,
-        username: user.username,
-        email: user.email,
-        avatarColor: user.avatarColor,
-        initials: user.initials,
-      }}
+    <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
+      <ProfileSettings
+        currentUser={{
+          id: user.id,
+          displayName: user.displayName,
+          username: user.username,
+          email: user.email,
+          avatarColor: user.avatarColor,
+          initials: user.initials,
+        }}
 
-      onSave={handleSave}
-    />
+        onSave={handleSave}
+      />
+    </div>
   );
 }
