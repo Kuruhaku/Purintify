@@ -12,9 +12,11 @@ import type { BoardFilters, IssueStatus } from "../types/Index";
 export default function Dashboard() {
   const emptyFilters: BoardFilters = { issueType: [], status: [], assigneeId: [] };
   const searchRef = useRef<HTMLInputElement>(null);
+  const columnScrollRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [filter, setFilters] = useState<BoardFilters>(emptyFilters);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [activeColumn, setActiveColumn] = useState(0);
   const { projectId, boardId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedIssueId = searchParams.get("task");
@@ -71,10 +73,26 @@ export default function Dashboard() {
   });
 
   const columns = issuesByStatus(filterIssue);
+  const columnStatus = Object.keys(columns);
+  console.log(columnStatus);
 
   const generateBoardColumn = Object.entries(columns).map(([status, issues]) => (
     <BoardColumn key={status} id={status} title={status} data={issues} onCardClick={openIssue} />
   ));
+
+  function handleColumnScroll() {
+    const el = columnScrollRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const index = Math.round(el.scrollLeft / el.clientWidth);
+    setActiveColumn(Math.min(Math.max(index, 0), columnStatus.length - 1));
+  }
+
+  function scrollToColumn(index: number) {
+    const el = columnScrollRef.current;
+    if (!el) return;
+    el.scrollTo({ left: index * el.clientWidth, behavior: "smooth" });
+    setActiveColumn(index);
+  }
 
   function handleDragEnd(event: DragEndEvent) {
     if (event.canceled) return;
@@ -100,11 +118,11 @@ export default function Dashboard() {
             defaultValue={""}
             onKeyDown={handleEntered}
           />
-          <div className="flex items-center gap-3">
-            <div className="relative">
+          <div className="flex items-center gap-5 sm:w-85">
+            <div className="relative flex-1">
               <button
                 onClick={() => setIsFilterOpen((prev) => !prev)}
-                className="btn-secondary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
+                className="btn-secondary w-full items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
               >
                 Filter
               </button>
@@ -118,7 +136,7 @@ export default function Dashboard() {
 
             <button
               onClick={openCreate}
-              className="btn-secondary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
+              className="btn-secondary justify-acenter flex flex-1 items-center justify-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
             >
               Create Issue
             </button>
@@ -134,8 +152,22 @@ export default function Dashboard() {
 
       {!isLoading && !error && issues && issues.length > 0 && (
         <DragDropProvider onDragEnd={handleDragEnd}>
-          <div className="dashboard-ticket -mx-4 flex snap-x snap-mandatory flex-row gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 md:grid md:snap-none md:grid-cols-2 md:overflow-visible lg:flex lg:grid-cols-none lg:flex-row">
+          <div
+            ref={columnScrollRef}
+            onScroll={handleColumnScroll}
+            className="dashboard-ticket flex snap-x snap-mandatory flex-row overflow-x-auto scroll-smooth pb-2 md:grid md:snap-none md:grid-cols-2 md:gap-4 md:overflow-visible lg:flex lg:grid-cols-none lg:flex-row"
+          >
             {generateBoardColumn}
+          </div>
+
+          <div className="mt-3 flex items-center justify-center gap-2 md:hidden">
+            {columnStatus.map((status, i) => (
+              <button
+                key={status}
+                onClick={() => scrollToColumn(i)}
+                className={`h-1.5 rounded-full transition-all duration-200 ${activeColumn === i ? "bg-primary w-5" : "bg-hairline-strong w-1.5"}`}
+              />
+            ))}
           </div>
         </DragDropProvider>
       )}
