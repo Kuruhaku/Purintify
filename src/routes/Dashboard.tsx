@@ -90,38 +90,39 @@ export default function Dashboard() {
   }
 
   return (
-    <section>
-      <div className="dashboard-query flex flex-row items-center justify-between py-6">
-        <div className="query-leftside flex flex-row items-center gap-10">
+    <section className="px-4 sm:px-0">
+      <div className="dashboard-query flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:py-6">
+        <div className="query-leftside flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
           <input
-            className="text-input hover:border-hairline-strong transition-colors duration-200"
+            className="text-input hover:border-hairline-strong w-full transition-colors duration-200 sm:w-56"
             ref={searchRef}
             type="text"
             defaultValue={""}
             onKeyDown={handleEntered}
           />
+          <div className="flex items-center gap-3">
+            <div className="relative">
+              <button
+                onClick={() => setIsFilterOpen((prev) => !prev)}
+                className="btn-secondary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
+              >
+                Filter
+              </button>
 
-          <div className="relative">
+              {isFilterOpen && (
+                <div className="absolute top-full left-0 z-10 mt-2 max-w-[calc(100vw-2rem)]">
+                  <FilterPopOver filter={filter} onToggle={toggleFilter} onClear={() => setFilters(emptyFilters)} users={user} />
+                </div>
+              )}
+            </div>
+
             <button
-              onClick={() => setIsFilterOpen((prev) => !prev)}
+              onClick={openCreate}
               className="btn-secondary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
             >
-              Filter
+              Create Issue
             </button>
-
-            {isFilterOpen && (
-              <div className="absolute top-full z-10 mt-2">
-                <FilterPopOver filter={filter} onToggle={toggleFilter} onClear={() => setFilters(emptyFilters)} users={user} />
-              </div>
-            )}
           </div>
-
-          <button
-            onClick={openCreate}
-            className="btn-secondary flex items-center transition-all duration-200 hover:-translate-y-px hover:opacity-90"
-          >
-            Create Issue
-          </button>
         </div>
       </div>
 
@@ -133,21 +134,23 @@ export default function Dashboard() {
 
       {!isLoading && !error && issues && issues.length > 0 && (
         <DragDropProvider onDragEnd={handleDragEnd}>
-          <div className="dashboard-ticket flex flex-row gap-4">{generateBoardColumn}</div>
+          <div className="dashboard-ticket -mx-4 flex snap-x snap-mandatory flex-row gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 md:grid md:snap-none md:grid-cols-2 md:overflow-visible lg:flex lg:grid-cols-none lg:flex-row">
+            {generateBoardColumn}
+          </div>
         </DragDropProvider>
       )}
 
       {isCreateOpen && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeCreate}>
-          <div className="w-full max-w-7xl" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70 p-4" onClick={closeCreate}>
+          <div className="max-h-full w-full max-w-7xl overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <CreateIssue projectId={Number(projectId)} boardId={Number(boardId)} onClose={closeCreate} />
           </div>
         </div>
       )}
 
       {selectedIssueId && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70" onClick={closeIssue}>
-          <div onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70 p-4" onClick={closeIssue}>
+          <div className="max-h-full w-full max-w-7xl" onClick={(e) => e.stopPropagation()}>
             <BoardTask
               projectId={Number(projectId)}
               boardId={Number(boardId)}

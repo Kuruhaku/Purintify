@@ -49,9 +49,9 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
       <div
         ref={ref}
         onClick={onClick}
-        className="card-container card-feature flex flex-col gap-3 rounded-lg p-4 transition-all duration-200 hover:-translate-0.5 hover:shadow-2xl active:translate-y-0"
+        className="card-container card-feature flex flex-col gap-3 rounded-lg p-3 transition-all duration-200 hover:-translate-0.5 hover:shadow-2xl active:translate-y-0 sm:p-4"
       >
-        <h1 className="text-body-md text-ink font-medium">{data.title}</h1>
+        <h1 className="text-body-md text-ink font-medium wrap-break-word">{data.title}</h1>
 
         {data.dueDate &&
           (() => {
@@ -61,7 +61,7 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
             const isWarning = daysLeft <= 3;
             return (
               <div
-                className={`text-body-sm flex items-center gap-1 rounded-md border px-2 py-1 ${
+                className={`text-body-sm flex w-fit items-center gap-1 rounded-md border px-2 py-1 ${
                   isWarning ? "border-semantic-error text-semantic-error" : "border-hairline text-muted"
                 }`}
               >
@@ -71,13 +71,13 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
             );
           })()}
 
-        <div className="card-subtags-container flex flex-row justify-between">
+        <div className="card-subtags-container flex flex-row flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             {TaskIcon && <TaskIcon size={18} style={{ color: taskColor }} />}
             <p className="text-body-sm text-muted">{data.issueKey}</p>
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3 sm:gap-5">
             {PriorityIcon && <PriorityIcon size={18} style={{ color: priorityColor }} />}
 
             {data.storyPoint ? (
@@ -88,13 +88,13 @@ export default function BoardCard({ data, onClick }: BoardCardProps) {
 
             {data.assigneeInitials ? (
               <div
-                className="flex h-8.5 w-8.5 items-center justify-center rounded-full text-[10px] font-semibold text-white"
+                className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white"
                 style={{ backgroundColor: data.avatarColor }}
               >
                 {data.assigneeInitials}
               </div>
             ) : (
-              <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 items-center justify-center rounded-full">
+              <div className="bg-hairline-soft text-muted flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full">
                 <User size={14} />
               </div>
             )}

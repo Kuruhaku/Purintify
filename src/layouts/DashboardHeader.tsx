@@ -48,9 +48,9 @@ export default function DashboardHeader() {
   ];
 
   return (
-    <header className="border-hairline bg-canvas border-b">
+    <header className="border-hairline bg-canvas border-b px-4 sm:px-0">
       <div className="mb-3 flex flex-col gap-3 pt-3 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-ink text-display-md font-bold">{boardName}</h1>
+        <h1 className="text-ink text-display-sm sm:text-display-md min-w-0 truncate font-bold">{boardName}</h1>
 
         {isAdmin && (
           <div className="text-muted flex flex-wrap items-center gap-2 sm:gap-5">
@@ -65,7 +65,7 @@ export default function DashboardHeader() {
         )}
       </div>
 
-      <nav className="border-hairline -mx-4 flex items-center gap-10 overflow-x-auto border-b px-4 sm:mx-0 sm:gap-10 sm:px-0">
+      <nav className="border-hairline -mx-4 flex items-center gap-8 overflow-x-auto border-b px-4 sm:mx-0 sm:gap-10 sm:px-0">
         {tabs.map((tab) => (
           <NavTab key={tab.to} {...tab} />
         ))}

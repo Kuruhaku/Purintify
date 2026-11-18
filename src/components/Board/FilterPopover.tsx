@@ -32,6 +32,9 @@ const Status_Options: { value: IssueStatus; label: string; color: string }[] = [
 
 const Type_Options: IssueType[] = ["Epic", "Story", "Task", "Bug", "Subtask"];
 
+const clearBtn =
+  "text-muted hover:text-ink hover:bg-canvas-soft shrink-0 px-3 py-2 text-left text-sm whitespace-nowrap transition-colors duration-200";
+
 export default function FilterPopOver({ filter, onToggle, onClear, users }: FilterPopOverProps) {
   const [activeField, setActiveField] = useState<FilterField>("status");
   const [valueSearch, setValueSearch] = useState("");
@@ -50,9 +53,9 @@ export default function FilterPopOver({ filter, onToggle, onClear, users }: Filt
           : 0;
 
   return (
-    <div className="bg-canvas border-hairline flex w-105 overflow-hidden rounded-lg border shadow-lg">
-      <div className="border-hairline flex w-32 flex-col justify-between border-r py-2">
-        <div>
+    <div className="bg-canvas border-hairline flex w-[min(90vw,26rem)] flex-col overflow-hidden rounded-lg border shadow-lg sm:w-105 sm:flex-row">
+      <div className="border-hairline flex shrink-0 flex-col border-b py-1 sm:w-32 sm:justify-between sm:border-r sm:border-b-0 sm:py-2">
+        <div className="flex flex-row overflow-x-auto sm:flex-col sm:overflow-visible">
           {Filter_Fields.map((f) => (
             <button
               key={f.key}
@@ -60,7 +63,7 @@ export default function FilterPopOver({ filter, onToggle, onClear, users }: Filt
                 setActiveField(f.key);
                 setValueSearch("");
               }}
-              className={`w-full border-l-2 px-3 py-2 text-left text-sm transition-colors duration-200 ${
+              className={`shrink-0 border-l-2 px-3 py-2 text-left text-sm whitespace-nowrap transition-colors duration-200 sm:w-full ${
                 activeField === f.key
                   ? "border-primary bg-canvas-soft text-ink font-medium"
                   : "text-muted hover:text-ink hover:bg-canvas-soft border-transparent"
@@ -71,10 +74,7 @@ export default function FilterPopOver({ filter, onToggle, onClear, users }: Filt
           ))}
         </div>
 
-        <button
-          onClick={onClear}
-          className="text-muted hover:text-ink hover:bg-canvas-soft px-3 py-2 text-left text-sm transition-colors duration-200"
-        >
+        <button onClick={onClear} className={`${clearBtn} border-l-2 border-transparent sm:hidden`}>
           Clear all
         </button>
       </div>
