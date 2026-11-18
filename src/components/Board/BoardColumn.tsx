@@ -17,9 +17,13 @@ export default function BoardColumn({ id, title, data, onCardClick }: BoardColum
   const dataCard = data.map((issue) => <BoardCard key={issue.id} data={issue} onClick={() => onCardClick(issue.id)} />);
 
   return (
-    <div ref={ref} className="dashboard-column bg-surface-card/40 flex min-h-100 w-1/4 flex-col gap-4 rounded-2xl p-3">
-      <div className="column-header bg-">
-        <h1>{title}</h1>
+    <div
+      ref={ref}
+      className="dashboard-column bg-surface-card/40 flex min-h-100 w-full shrink-0 snap-start flex-col gap-4 rounded-2xl p-3 md:max-w-none md:shrink lg:w-1/4"
+    >
+      <div className="column-header bg-surface-card/60 sticky top-0 flex items-center justify-between rounded-md px-2 py-1.5">
+        <h1 className="text-body-sm text-ink font-medium">{title}</h1>
+        <span className="text-muted text-body-sm">{data.length}</span>
       </div>
 
       <div className="column-card flex flex-col gap-4">{dataCard}</div>

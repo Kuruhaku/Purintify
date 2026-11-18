@@ -71,10 +71,12 @@ export default function AppLayout() {
   }
 
   return (
-    <div className="flex h-dvh flex-col lg:flex-row">
-      <div className="border-hairline bg-canvas flex items-center gap-3 border-b px-4 py-3 lg:hidden">
+    <div className="app-shell flex h-dvh flex-col overflow-hidden xl:flex-row">
+      <div className="border-hairline bg-canvas flex items-center gap-3 border-b px-4 py-3 xl:hidden">
         <button
           type="button"
+          aria-label="Open navigation"
+          aria-expanded={isSidebarOpen}
           onClick={() => setIsSidebarOpen(true)}
           className="text-muted hover:bg-canvas-soft hover:text-ink -ml-2 rounded-md p-2"
         >
@@ -84,21 +86,26 @@ export default function AppLayout() {
       </div>
 
       {isSidebarOpen && (
-        <button type="button" onClick={() => setIsSidebarOpen(false)} className="fixed inset-0 z-30 bg-black/40 lg:hidden" />
+        <button
+          type="button"
+          aria-label="Close navigation"
+          onClick={() => setIsSidebarOpen(false)}
+          className="fixed inset-0 z-30 bg-black/40 xl:hidden"
+        />
       )}
 
       <aside
-        className={`border-hairline bg-canvas fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r py-5 transition-transform duration-200 lg:static lg:w-56 lg:translate-x-0 ${
+        className={`border-hairline bg-canvas fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r py-5 transition-transform duration-200 xl:static xl:z-auto xl:w-56 xl:translate-x-0 ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="item-center flex justify-between gap-2 px-5 pb-6">
+        <div className="flex items-center justify-between gap-2 px-5 pb-6">
           <Brand />
           <button
             type="button"
             aria-label="Close navigation"
             onClick={() => setIsSidebarOpen(false)}
-            className="text-muted hover:bg-canvas-soft hover:text-ink rounded-md p-2 lg:hidden"
+            className="text-muted hover:bg-canvas-soft hover:text-ink rounded-md p-2 xl:hidden"
           >
             <X size={20} />
           </button>
@@ -115,7 +122,8 @@ export default function AppLayout() {
             <ShowNavItem to="/settings" label="Account" icon={Settings} />
 
             <button
-              onClick={() => handleLogout()}
+              type="button"
+              onClick={handleLogout}
               className="text-muted hover:bg-canvas-soft hover:text-ink text-body-sm flex w-full items-center gap-3 rounded-md px-3 py-3 font-medium transition-normal"
             >
               <LogOut size={18} />
@@ -144,7 +152,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 overflow-y-auto">
+      <main className="relative min-w-0 flex-1 overflow-y-auto">
         <Outlet />
       </main>
     </div>

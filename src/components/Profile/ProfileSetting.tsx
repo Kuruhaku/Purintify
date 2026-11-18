@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Pencil, Check, X } from "lucide-react";
 import type { ProfileFormVals } from "../../types/Index";
+import { inputClass, InputField, labelClass } from "../Login/InputField";
 
 interface ProfileProps {
   currentUser: {
@@ -34,6 +35,9 @@ const PALETTE = [
   "#78716C",
 ];
 
+const actionBtn =
+  "text-body-sm transition-normal flex min-h-11 items-center justify-center gap-1.5 rounded-md px-4 py-2 font-medium sm:min-h-0";
+
 export default function ProfileSettings({ currentUser, onSave }: ProfileProps) {
   const [isEditing, setIsEditing] = useState(false);
 
@@ -43,7 +47,7 @@ export default function ProfileSettings({ currentUser, onSave }: ProfileProps) {
     watch,
     setValue,
     reset,
-    formState: { isDirty },
+    formState: { isDirty, errors },
   } = useForm<ProfileFormVals>({
     defaultValues: {
       id: currentUser.id,
@@ -62,27 +66,28 @@ export default function ProfileSettings({ currentUser, onSave }: ProfileProps) {
 
   function onSubmit(data: ProfileFormVals) {
     onSave(data);
+    reset(data);
     setIsEditing(false);
   }
 
   return (
     <section className="mx-auto max-w-2xl py-10">
-      <h1 className="font-display text-display-md text-ink mb-6 font-bold">Account</h1>
+      <h1 className="font-display text-display-md text-ink mb-4 font-bold sm:mb-6">Account</h1>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="border-hairline bg-surface-card rounded-lg border p-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <div className="border-hairline bg-surface-card rounded-lg border p-4 sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-4">
               <div
-                className="text-title-sm flex h-16 w-16 shrink-0 items-center justify-center rounded-full font-semibold text-white transition-colors"
+                className="text-title-sm flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-semibold text-white transition-colors sm:h-16 sm:w-16"
                 style={{ backgroundColor: selectedColor }}
               >
                 {currentUser.initials}
               </div>
 
-              <div>
-                <p className="text-ink text-title-sm font-medium">{currentUser.displayName}</p>
-                <p className="text-muted text-body-sm">{currentUser.email}</p>
+              <div className="min-w-0">
+                <p className="text-ink text-title-sm truncate font-medium">{currentUser.displayName}</p>
+                <p className="text-muted text-body-sm truncate">{currentUser.email}</p>
               </div>
             </div>
 
@@ -90,7 +95,7 @@ export default function ProfileSettings({ currentUser, onSave }: ProfileProps) {
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="border-hairline text-ink hover:bg-canvas-soft text-body-sm flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-medium transition-normal"
+                className={`${actionBtn} border-hairline text-ink hover:bg-canvas-soft w-full border sm:w-auto`}
               >
                 <Pencil size={14} />
                 Edit
@@ -100,53 +105,57 @@ export default function ProfileSettings({ currentUser, onSave }: ProfileProps) {
 
           {isEditing && (
             <div className="mt-6 flex flex-col gap-5">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="username" className="text-body-sm text-ink mb-1.5 block font-medium">
-                    Username
-                  </label>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4">
+                <InputField id="username" label="Username" error={errors.username?.message}>
                   <input
                     id="username"
-                    {...register("username")}
-                    className="font-body text-body-sm text-ink bg-canvas-soft border-hairline focus:border-hairline-strong w-full rounded-md border px-3 py-2 outline-none"
+                    type="text"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    {...register("username", { required: "Enter a username" })}
+                    className={inputClass}
                   />
-                </div>
+                </InputField>
 
-                <div>
-                  <label htmlFor="displayName" className="text-body-sm text-ink mb-1.5 block font-medium">
-                    Display name
-                  </label>
+                <InputField id="displayName" label="Display name" error={errors.displayName?.message}>
                   <input
                     id="displayName"
-                    {...register("displayName")}
-                    className="font-body text-body-sm text-ink bg-canvas-soft border-hairline focus:border-hairline-strong w-full rounded-md border px-3 py-2 outline-none"
+                    type="text"
+                    autoComplete="name"
+                    enterKeyHint="done"
+                    {...register("displayName", { required: "Enter a display name" })}
+                    className={inputClass}
                   />
-                </div>
+                </InputField>
               </div>
 
               <div>
-                <span className="text-body-sm text-ink mb-2 block font-medium">Avatar color</span>
-                <div className="flex flex-wrap gap-2">
+                <span className={`${labelClass} mb-2 block`}>Avatar color</span>
+                <div className="flex flex-wrap gap-2.5 sm:gap-2">
                   {PALETTE.map((color) => (
                     <button
                       key={color}
                       type="button"
                       onClick={() => setValue("avatarColor", color, { shouldDirty: true })}
                       style={{ backgroundColor: color }}
-                      className={`h-8 w-8 rounded-full transition-normal ${
+                      className={`h-9 w-9 rounded-full transition-normal sm:h-8 sm:w-8 ${
                         selectedColor === color ? "ring-primary ring-2 ring-offset-2" : "hover:opacity-80"
                       }`}
+                      aria-pressed={selectedColor === color}
                       aria-label={color}
                     />
                   ))}
                 </div>
               </div>
 
-              <div className="border-hairline flex justify-end gap-3 border-t pt-5">
+              <div className="border-hairline flex flex-col-reverse gap-3 border-t pt-5 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="border-hairline text-ink hover:bg-canvas-soft text-body-sm flex items-center gap-1.5 rounded-md border px-4 py-2 font-medium transition-normal"
+                  className={`${actionBtn} border-hairline text-ink hover:bg-canvas-soft border`}
                 >
                   <X size={14} /> Cancel
                 </button>
@@ -154,7 +163,7 @@ export default function ProfileSettings({ currentUser, onSave }: ProfileProps) {
                 <button
                   type="submit"
                   disabled={!isDirty}
-                  className="bg-primary text-body-sm flex items-center gap-1.5 rounded-md px-4 py-2 font-medium text-white transition-normal hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className={`${actionBtn} bg-primary text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50`}
                 >
                   <Check size={14} />
                   Save changes

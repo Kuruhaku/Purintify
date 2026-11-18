@@ -35,7 +35,7 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
 
   if (!isReady) {
     return (
-      <div className="bg-canvas border-hairline max-2 max-h-[80vh] w-full max-w-7xl overflow-y-auto rounded-lg border p-10">
+      <div className="bg-canvas border-hairline max-h-[90vh] w-full max-w-7xl overflow-y-auto rounded-lg border p-4 sm:max-h-[85vh] sm:p-6 lg:p-10">
         Loading…
       </div>
     );
@@ -68,14 +68,14 @@ export default function BoardTask({ projectId, boardId, issueId, onClose }: Boar
   };
 
   return (
-    <div className="bg-canvas border-hairline max-h-[85vh] w-full max-w-7xl overflow-y-auto rounded-lg border p-10">
-      <div className="ticket-Header flex flex-row items-center justify-between">
+    <div className="bg-canvas border-hairline max-h-[90vh] w-full max-w-7xl overflow-y-auto rounded-lg border p-4 sm:max-h-[85vh] sm:p-6 lg:p-10">
+      <div className="ticket-Header flex flex-row items-center justify-between gap-3">
         <h1>
           {issue.id} / {issue.issueKey}
         </h1>
         <button
           onClick={onClose}
-          className="border-hairline hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal hover:-translate-y-px"
+          className="border-hairline hover:bg-canvas-soft hover:text-ink shrink-0 rounded-md border p-2 transition-normal hover:-translate-y-px"
         >
           <X size={18} />
         </button>

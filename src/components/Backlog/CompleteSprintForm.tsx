@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { useCompleteSprint, useSprint } from "../../hooks/useProjectQueries";
-import { X } from "lucide-react";
+import { Modal, ModalActions } from "./Modal";
+
+const base =
+  "text-body-sm transition-normal flex min-h-11 items-center justify-center rounded-md px-4 py-2 font-medium hover:-translate-y-px sm:min-h-0";
+
+export const secondaryBtn = `${base} border-hairline text-ink hover:bg-canvas-soft border`;
+
+export const primaryBtn = `${base} bg-primary text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0`;
 
 interface CompleteSprintFormProps {
   projectId: number;
@@ -10,6 +17,9 @@ interface CompleteSprintFormProps {
   incompleteCount: number;
   onClose: () => void;
 }
+
+const optionClass =
+  "border-hairline hover:bg-canvas-soft text-body-sm flex min-h-11 cursor-pointer flex-wrap items-center gap-3 rounded-md border p-3";
 
 export default function CompleteSprintForm({
   projectId,
@@ -36,81 +46,66 @@ export default function CompleteSprintForm({
   }
 
   return (
-    <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/70">
-      <div className="bg-canvas border-hairline w-140 rounded-lg p-8">
-        <div className="flex items-start justify-between">
-          <h1 className="font-display text-display-sm text-ink font-semibold">Complete {sprintName}</h1>
-          <button
-            onClick={onClose}
-            className="border-hairline text-muted hover:bg-canvas-soft hover:text-ink rounded-md border p-2 transition-normal"
-          >
-            <X size={16} />
-          </button>
-        </div>
+    <Modal title={`Complete ${sprintName}`} onClose={onClose}>
+      <p className="text-body-sm text-muted mt-3">
+        {incompleteCount === 0
+          ? "All issues in this sprint are done."
+          : `${incompleteCount} incomplete issue${incompleteCount === 1 ? "" : "s"} will be moved to:`}
+      </p>
 
-        <p className="text-body-sm text-muted mt-3">
-          {incompleteCount === 0
-            ? "All issues in this sprint are done."
-            : `${incompleteCount} incomplete issue${incompleteCount === 1 ? "" : "s"} will move to.`}
-        </p>
+      {incompleteCount > 0 && (
+        <div className="mt-4 flex flex-col gap-2">
+          <label className={optionClass}>
+            <input
+              type="radio"
+              name="target"
+              className="h-5 w-5 shrink-0"
+              checked={target === "backlog"}
+              onChange={() => setTarget("backlog")}
+            />
+            Backlog
+          </label>
 
-        {incompleteCount > 0 && (
-          <div className="mt-4 flex flex-col gap-2">
-            <label className="border-hairline hover:bg-canvas-soft text-body-sm flex cursor-pointer items-center gap-3 rounded-md border p-3">
-              <input type="radio" name="target" checked={target === "backlog"} onChange={() => setTarget("backlog")} />
-              Backlog
+          {hasPlannedSprint && (
+            <label className={optionClass}>
+              <input
+                type="radio"
+                name="target"
+                className="h-5 w-5 shrink-0"
+                checked={target !== "backlog"}
+                onChange={() => setTarget(plannedSprints[0].id)}
+              />
+              <span>New Sprint:</span>
+              <select
+                value={target !== "backlog" ? target : plannedSprints[0].id}
+                onChange={(e) => setTarget(Number(e.target.value))}
+                className="border-hairline bg-canvas-soft min-w-0 flex-1 rounded-md border px-2 py-2 text-base sm:py-1 sm:text-sm"
+              >
+                {plannedSprints.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
             </label>
-
-            {hasPlannedSprint && (
-              <label className="border-hairline hover:bg-canvas-soft text-body-sm flex cursor-pointer items-center gap-3 rounded-md border p-3">
-                <input
-                  type="radio"
-                  name="target"
-                  checked={target !== "backlog"}
-                  onChange={() => setTarget(plannedSprints[0].id)}
-                />
-                <span>New Sprint:</span>
-                <select
-                  value={target != "backlog" ? target : plannedSprints[0].id}
-                  onChange={(e) => setTarget(Number(e.target.value))}
-                  className="border-hairline bg-canvas-soft rounded-md border px-2 py-1"
-                >
-                  {plannedSprints.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
-        )}
-
-        {completeSprint.isError && (
-          <p className="text-semantic-error text-body-sm mt-3">
-            {completeSprint.error instanceof Error ? completeSprint.error.message : "Couldn't complete the sprint."}
-          </p>
-        )}
-
-        <div className="mt-8 flex justify-end gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="border-hairline text-ink hover:bg-canvas-soft text-body-sm rounded-md border px-4 py-2 font-medium transition-normal hover:-translate-y-px"
-          >
-            Cancel
-          </button>
-
-          <button
-            type="button"
-            onClick={handleComplete}
-            disabled={completeSprint.isPending}
-            className="bg-primary text-body-sm rounded-md px-4 py-2 font-medium text-white transition-normal hover:-translate-y-px hover:opacity-90 disabled:opacity-50"
-          >
-            {completeSprint.isPending ? "Completing..." : "Complete Sprint"}
-          </button>
+          )}
         </div>
-      </div>
-    </div>
+      )}
+
+      {completeSprint.isError && (
+        <p role="alert" className="text-semantic-error text-body-sm mt-3">
+          {completeSprint.error instanceof Error ? completeSprint.error.message : "Couldn't complete the sprint."}
+        </p>
+      )}
+
+      <ModalActions>
+        <button type="button" onClick={onClose} className={secondaryBtn}>
+          Cancel
+        </button>
+        <button type="button" onClick={handleComplete} disabled={completeSprint.isPending} className={primaryBtn}>
+          {completeSprint.isPending ? "Completing…" : "Complete Sprint"}
+        </button>
+      </ModalActions>
+    </Modal>
   );
 }
