@@ -35,9 +35,9 @@ const nullableNumber = {
 };
 
 const FormDesign =
-  "detail-input w-35 min-w-0 rounded-md border border-hairline bg-canvas-soft p-2 " +
+  "detail-input w-40 min-w-0 rounded-md border border-hairline bg-canvas-soft p-2 " +
   "font-body text-body-sm text-ink outline-none transition-colors duration-200 " +
-  "hover:border-hairline-strong focus:border-primary focus:ring-1 focus:ring-primary/30";
+  "hover:border-hairline-strong focus:border-primary focus:ring-1 focus:ring-primary/30 md:w-50 lg:w-35";
 
 function FormRow({ label, required, children }: FormRowParam) {
   return (
