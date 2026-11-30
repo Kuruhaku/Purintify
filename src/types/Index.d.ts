@@ -15,6 +15,15 @@ export interface AllProject {
   role: ProjectRole;
 }
 
+export interface ProjectDetail {
+  id: number;
+  projectKey: string;
+  name: string;
+  description: string | null;
+  projectType: string;
+  leadId: number;
+}
+
 export interface SpecificProject {
   id: number;
   projectKey: string;

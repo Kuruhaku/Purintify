@@ -28,7 +28,6 @@ function ProjectForm({ project, leadId, onClose }: ProjectFormProps) {
   const isEdit = project !== undefined;
   const createProject = useCreateProject();
   const updateProject = useUpdateProject();
-  console.log(updateProject);
 
   const {
     register,
@@ -78,7 +77,7 @@ function ProjectForm({ project, leadId, onClose }: ProjectFormProps) {
             id="projectName"
             type="text"
             placeholder="Purintify"
-            {...register("name", { required: "Name is required", validate: (v) => v.trim.length > 0 || "Name is required" })}
+            {...register("name", { validate: (v) => v.trim().length > 0 || "Name is required" })}
             className={inputClass}
           />
           {errors.name && <p className="text-semantic-error text-body-sm mt-1">{errors.name.message}</p>}
@@ -168,8 +167,6 @@ export default function ProjectFormModal({ projectId, onClose }: ProjectFormModa
   const isEdit = projectId !== undefined;
   const { user } = useAuth();
   const { data: project, isLoading } = useSpecificProject(projectId);
-  console.log(projectId);
-  console.log(project);
 
   return (
     <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/70" onClick={onClose}>
