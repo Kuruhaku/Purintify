@@ -34,10 +34,10 @@ import type {
 } from "../types/Index";
 
 // Personal Machine
-// const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
+const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
 
 // Docker
-const API_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:32770/api";
+// const API_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:32770/api";
 
 function getToken(): string | null {
   return localStorage.getItem("token");
