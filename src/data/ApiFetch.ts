@@ -34,7 +34,12 @@ import type {
 } from "../types/Index";
 
 // Personal Machine
-const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
+// const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7043/api";
+// console.log(API_URL);
+
+// Render Deployed Backend
+const API_URL = import.meta.env.VITE_API_BASE_URL ?? "https://purintify-backend.onrender.com/api";
+console.log(API_URL);
 
 // Docker
 // const API_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:32770/api";
